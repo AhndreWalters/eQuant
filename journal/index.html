@@ -3,6 +3,10 @@
     <head>
         <meta charset="utf-8">
         <script>
+            // On the eQuant site the journal lives in a /journal/ folder and the main eQuant homepage (one level up)
+            // is its homepage, so send visitors there. A copy hosted on its own (not in a "journal" folder) keeps this page.
+            if (/\/journal\/(index(\.html)?)?$/.test(location.pathname)) location.replace('../' + location.search + location.hash);
+            else if (/\/journal$/.test(location.pathname)) location.replace('./' + location.search + location.hash);
             // Opened as /journal (no trailing slash)? Add it so the page's styles and images load on every server.
             (function () {
                 var p = location.pathname;
@@ -313,7 +317,7 @@
                     <div>
                         <h4>Related</h4>
                         <ul>
-                            <li><a href="../">eQuant resource hub</a></li>
+                            <li><a href="../">eQuant homepage</a></li>
                             <li><a href="https://github.com/AhndreWalters" target="_blank" rel="noopener">Ahndre Walters on GitHub</a></li>
                         </ul>
                     </div>

@@ -4,9 +4,9 @@
 
 ### eQuant
 
-**Start trading with knowledge.**
+**Every trade, reviewed properly.**
 
-A free forex resource hub for beginners, with the eQuant Trade Journal, an open-source trading journal, built in. Charting tools, broker setup guides, education, a getting-started checklist and a private journal to track every trade.
+The home of the eQuant Trade Journal, a free, open-source trading journal that runs entirely in your browser, with free forex education for beginners: guides, the tools we use and a getting-started checklist.
 
 [Trade Journal source code](https://github.com/AhndreWalters/eQuant/tree/main/journal) · [Report an issue](https://github.com/AhndreWalters/eQuant/issues) · [Licence](LICENSE)
 
@@ -49,25 +49,27 @@ A free forex resource hub for beginners, with the eQuant Trade Journal, an open-
 
 ### What's inside
 
-- **`/`**: eQuant, the forex resource hub
-- **`/journal/`**: the eQuant Trade Journal homepage, with features, screenshots, privacy and FAQ
-- **`/journal/app.html`**: the journal itself, where you log trades and review your performance
+- **`/`**: the eQuant homepage. One page that leads with the Trade Journal, then the tools we use, then free education.
+- **`/journal/app.html`**: the journal itself, where you log trades and review your performance.
+- **`/journal/`**: on the eQuant site this sends visitors to the homepage. In a copy of the journal hosted on its own, it's the journal's own homepage.
 
-The hub and the journal live in one repository. The journal is self-contained in the [`journal/`](journal) folder, and it's the open-source part of eQuant: you can download it and host it on your own.
+The homepage and the journal live in one repository. The journal is self-contained in the [`journal/`](journal) folder, and it's the open-source part of eQuant: you can download it and host it on your own.
 
 It's a plain static site: no build step, no server code and no host-specific configuration. Every link and file path is relative, so it works at the root of a domain or inside a subfolder (like a GitHub Pages project site), on any host that serves HTML files.
 
 ### Features
 
-#### eQuant hub
+#### eQuant homepage
 
-- **Live market chart**: an interactive GBPJPY chart powered by TradingView.
-- **Trading tools**: TradingView, Blueberry Markets, Forex Factory and the eQuant Trade Journal, each with a short explanation of what it's for.
-- **Setup guides**: step-by-step help for creating a free TradingView account, opening a Blueberry Markets account and connecting Blueberry to TradingView.
-- **Education**: the Candlestick Trading Bible and a candlestick patterns cheat sheet you can view and download.
-- **Getting-started checklist**: nine steps from learning the basics to tracking your trades, with progress saved in your browser.
-- **FAQ**: quick answers to common beginner questions.
-- **Built for mobile**: responsive layout, an animated menu and large tap targets.
+One page, in this order:
+
+1. **Intro**: what the journal is, an "Open the journal" button and a live GBPJPY chart from TradingView.
+2. **Trade Journal**: a dashboard screenshot (tap to enlarge) and the journal's main features.
+3. **Tools**: TradingView, Blueberry Markets and Forex Factory, with partner links labelled.
+4. **Learn**: the Candlestick Trading Bible, a candlestick patterns cheat sheet to view or download, and a nine-step getting-started checklist that's saved in your browser.
+5. **Privacy** and **FAQ**.
+
+Every section uses the same building blocks (a section heading, cards and list panels), and the layout is built for phones first: cards turn into compact rows, buttons go full width and tap targets are large.
 
 #### eQuant Trade Journal
 
@@ -85,7 +87,7 @@ It's a plain static site: no build step, no server code and no host-specific con
 | Part | Licence | What you can do |
 |---|---|---|
 | **eQuant Trade Journal** (`journal/`) | [MIT](journal/LICENSE) | Use, copy, change, host and share it freely, even commercially. Keep the copyright notice and licence text. |
-| **Everything else** (the eQuant hub: its code, design, text and images) | [All rights reserved](LICENSE) | View it here on GitHub. You can't copy, host or reuse it without written permission. |
+| **Everything else** (the eQuant homepage: its code, design, text and images) | [All rights reserved](LICENSE) | View it here on GitHub. You can't copy, host or reuse it without written permission. |
 
 The eQuant name and logo aren't covered by the MIT License. If you host your own copy of the journal, give it your own name and logo. See [`LICENSE`](LICENSE) for the full terms.
 
@@ -129,7 +131,7 @@ Use a small local server rather than double-clicking the files. Browsers limit s
 - **Node.js:** `npx serve .`, then open http://localhost:3000
 - **VS Code:** right-click `index.html` and choose **Open with Live Server** (needs the Live Server extension)
 
-From the hub, click **Open the Trade Journal**, or go straight to `/journal/` for the journal's homepage and `/journal/app.html` for the journal.
+From the homepage, click **Open the journal**, or go straight to `/journal/app.html`.
 
 **Only the journal** (from inside the `journal` folder):
 
@@ -184,7 +186,8 @@ This part is open to everyone. Upload the **contents** of the `journal` folder, 
 If you host your own copy of the journal, change these first:
 
 - **Name and logo (required):** the MIT License doesn't cover the eQuant name or logo, so replace them. Swap `journal/assets/images/logo.png` for your own square PNG (it's used for the browser tab icon, the header, the footer and the loading screen), and change the name in `journal/index.html` (homepage) and `journal/app.html` (page title, loading screen and footer).
-- **Links:** in `journal/index.html`, update the GitHub links and the "eQuant resource hub" link in the footer to point to your own pages, or remove them.
+- **Links:** in `journal/index.html`, update the GitHub links and the "eQuant homepage" link in the footer to point to your own pages, or remove them.
+- **Folder name:** if the journal's page is served from a folder named `journal` (for example `yoursite.com/journal/`), `journal/index.html` sends visitors one level up, because that's how the eQuant site uses it. Serve the journal from the top level of its own site, or rename the folder, to keep the journal's homepage.
 - **Screenshots:** the homepage screenshots are in `journal/assets/images/`. They show fictional sample data.
 - **After editing CSS or JavaScript:** bump the `?v=` number on the `<link>` and `<script>` tags in `journal/index.html` and `journal/app.html`, so visitors get the new files instead of cached ones.
 
@@ -208,7 +211,7 @@ The journal loads a few resources from the internet:
 
 These services may receive ordinary network information and the requested symbols or currency/date parameters. They never receive your journal. If a rate can't be fetched, an indicative rate is used and the trade is marked as estimated.
 
-The hub saves your checklist progress in your browser too. It has no tracking scripts.
+The homepage saves your checklist progress in your browser too. It has no tracking scripts; the live chart is embedded from TradingView, which may receive ordinary network information.
 
 ### Browser support
 
@@ -217,7 +220,7 @@ Works in current versions of Chrome, Edge, Firefox and Safari, on desktop and mo
 ### Built with
 
 - Plain HTML, CSS and JavaScript. No frameworks, no build step and no tracking scripts.
-- [Poppins](https://fonts.google.com/specimen/Poppins) from Google Fonts and the [TradingView](https://www.tradingview.com/widget/) advanced chart widget on the hub.
+- System fonts, and the [TradingView](https://www.tradingview.com/widget/) advanced chart widget for the live GBPJPY chart on the homepage.
 - [Chart.js](https://www.chartjs.org) for charts and [SheetJS](https://sheetjs.com) for spreadsheet imports in the journal.
 
 ### Contributing
@@ -243,7 +246,7 @@ The eQuant name and logo aren't licensed for use in other projects. Third-party 
 
 ### Disclosure and risk warning
 
-Some links on the hub are referral links. If you sign up through them, eQuant may earn a reward at no extra cost to you, and new TradingView users get $15 off their first paid plan. eQuant is independently operated and is not a broker or financial adviser.
+Some links on the homepage are referral links. If you sign up through them, eQuant may earn a reward at no extra cost to you, and new TradingView users get $15 off their first paid plan. eQuant is independently operated and is not a broker or financial adviser.
 
 Trading forex and CFDs carries a high level of risk and may not be suitable for everyone. You can lose more than your initial deposit. Everything here is for educational purposes only and is not financial advice. Calculated journal performance may differ from broker statements, and past performance does not guarantee future results.
 
