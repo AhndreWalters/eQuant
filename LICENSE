@@ -1,21 +1,53 @@
-MIT License
+Copyright (c) 2026 Ahndre Walters. All rights reserved.
 
-Copyright (c) 2026 Ahndre Walters
+This repository contains two parts that are licensed differently.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. eQuant Trade Journal (the "journal" folder): MIT License
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+   Everything inside the "journal" folder is free and open source under the
+   MIT License. You may use, copy, modify, host, distribute and sell it, as
+   long as you keep the copyright notice and licence text. See
+   journal/LICENSE for the full terms.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Everything else: all rights reserved
+
+   Everything in this repository outside the "journal" folder, including the
+   eQuant hub's source code, design, text and images, is the property of
+   Ahndre Walters. No licence is granted. This part is published for viewing
+   only. Without prior written permission from the copyright holder, you may
+   not:
+
+     - copy or reproduce it, in whole or in part, for use;
+     - modify it or create derivative works based on it;
+     - host, deploy, publish or distribute it, or any copy of it; or
+     - sell, sublicense or otherwise make it available to others.
+
+   Being able to view this repository on GitHub, or to fork it within GitHub
+   as GitHub's Terms of Service allow, does not grant any right to use, copy,
+   host or distribute this part.
+
+Name and logo
+
+   The MIT License for the journal covers its code, not the eQuant name or
+   logo. If you host your own copy of the journal, give it your own name and
+   logo, and don't present it as the official eQuant. The eQuant logo appears
+   in journal/assets/images/logo.png only so the journal works on its own;
+   replace it in your copy.
+
+Visitors may use the official eQuant website as intended, free of charge.
+
+To request permission, contact Ahndre Walters through GitHub:
+https://github.com/AhndreWalters
+
+Third-party components remain under their own licences. These include the
+Edge Score calculation adapted from LuxAlgo Global, LLC (MIT License; its
+notice is kept in journal/js/app.js), Lucide icon geometry (ISC License),
+Chart.js (MIT License) and SheetJS Community Edition (Apache-2.0 License), as
+well as third-party names and logos such as TradingView, Blueberry Markets and
+Forex Factory. Nothing in this notice restricts your rights under those
+licences for those components.
+
+THE PARTS OF THIS REPOSITORY OUTSIDE THE "journal" FOLDER ARE PROVIDED "AS
+IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THEM OR THEIR USE.

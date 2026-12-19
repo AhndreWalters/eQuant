@@ -8,7 +8,7 @@
 
 A free forex resource hub for beginners, with the eQuant Trade Journal, an open-source trading journal, built in. Charting tools, broker setup guides, education, a getting-started checklist and a private journal to track every trade.
 
-[Source code](https://github.com/AhndreWalters/eQuant) · [Report an issue](https://github.com/AhndreWalters/eQuant/issues) · [MIT licence](LICENSE)
+[Trade Journal source code](https://github.com/AhndreWalters/eQuant/tree/main/journal) · [Report an issue](https://github.com/AhndreWalters/eQuant/issues) · [Licence](LICENSE)
 
 </div>
 
@@ -16,7 +16,7 @@ A free forex resource hub for beginners, with the eQuant Trade Journal, an open-
 
 - [What's inside](#whats-inside)
 - [Features](#features)
-- [Get the code](#get-the-code)
+- [Licensing at a glance](#licensing-at-a-glance)
 - [Get only the Trade Journal](#get-only-the-trade-journal)
 - [Run it locally](#run-it-locally)
 - [Deploy](#deploy)
@@ -37,9 +37,11 @@ A free forex resource hub for beginners, with the eQuant Trade Journal, an open-
 |---|---|
 | `/` | **eQuant**: the forex resource hub |
 | `/journal/` | **eQuant Trade Journal homepage**: features, screenshots, privacy and FAQ |
-| `/journal/app` | **The journal itself**: log trades and review your performance. On hosts without clean URLs, and on most local servers, this is `/journal/app.html`. |
+| `/journal/app.html` | **The journal itself**: log trades and review your performance |
 
-The hub and the journal live in one repository. The journal is self-contained in the [`journal/`](journal) folder, so you can also download and host it on its own.
+The hub and the journal live in one repository. The journal is self-contained in the [`journal/`](journal) folder, and it's the open-source part of eQuant: you can download it and host it on your own.
+
+It's a plain static site: no build step, no server code and no host-specific configuration. Every link and file path is relative, so it works at the root of a domain or inside a subfolder (like a GitHub Pages project site), on any host that serves HTML files.
 
 ### Features
 
@@ -64,22 +66,18 @@ The hub and the journal live in one repository. The journal is self-contained in
 - **Appearance**: dark and light themes, accent colours and a custom dashboard quote.
 - **Private by design**: no account, no server and no tracking. Your journal stays in your browser.
 
-### Get the code
+### Licensing at a glance
 
-**With Git:**
+| Part | Licence | What you can do |
+|---|---|---|
+| **eQuant Trade Journal** (`journal/`) | [MIT](journal/LICENSE) | Use, copy, change, host and share it freely, even commercially. Keep the copyright notice and licence text. |
+| **Everything else** (the eQuant hub: its code, design, text and images) | [All rights reserved](LICENSE) | View it here on GitHub. You can't copy, host or reuse it without written permission. |
 
-```bash
-git clone https://github.com/AhndreWalters/eQuant.git
-cd eQuant
-```
-
-**Without Git:** on the [repository page](https://github.com/AhndreWalters/eQuant), click **Code → Download ZIP**, then unzip it.
-
-There is nothing to install and no build step. Every page is plain HTML, CSS and JavaScript.
+The eQuant name and logo aren't covered by the MIT License. If you host your own copy of the journal, give it your own name and logo. See [`LICENSE`](LICENSE) for the full terms.
 
 ### Get only the Trade Journal
 
-Everything the journal needs (its pages, styles, scripts, logo and screenshots) is inside the `journal/` folder. Pick whichever way suits you.
+The journal is free and open source under the MIT License. Everything it needs (its pages, styles, scripts and screenshots) is inside the `journal/` folder. Pick whichever way suits you.
 
 **Option 1: degit (quickest, needs [Node.js](https://nodejs.org))**
 
@@ -103,7 +101,7 @@ The journal is now in `eQuant/journal`.
 
 **Option 3: Download ZIP**
 
-Click **Code → Download ZIP** on the repository page, unzip it and keep only the `journal` folder.
+Click **Code → Download ZIP** on the repository page, unzip it and keep only the `journal` folder. The rest of the download is all rights reserved, so delete it.
 
 Inside the folder, `index.html` is the journal's homepage and `app.html` is the journal itself. If you only want the journal, you can link straight to `app.html`.
 
@@ -111,17 +109,13 @@ Inside the folder, `index.html` is the journal's homepage and `app.html` is the 
 
 Use a small local server rather than double-clicking the files. Browsers limit some features, such as saving your journal, on pages opened straight from disk.
 
-**The whole site** (from the repository folder):
+**The whole site** (from the repository folder, for working on eQuant itself), using any of these:
 
-```bash
-npx serve .
-```
+- **Python:** `python -m http.server 8000` (on Windows, `py -m http.server 8000`), then open http://localhost:8000
+- **Node.js:** `npx serve .`, then open http://localhost:3000
+- **VS Code:** right-click `index.html` and choose **Open with Live Server** (needs the Live Server extension)
 
-Then open http://localhost:3000 for the hub, http://localhost:3000/journal/ for the journal's homepage, or http://localhost:3000/journal/app.html for the journal.
-
-You can also use Python (`python -m http.server 8000`, then http://localhost:8000) or the **Live Server** extension in VS Code. All links inside the site work on any of these.
-
-> **Getting `Cannot GET /journal/app`?** Simple local servers don't turn `/journal/app` into `/journal/app.html` for you. Open `/journal/app.html` instead, or click **Open the journal** on the journal's homepage. On Vercel and Cloudflare Pages, both addresses work.
+From the hub, click **Open the Trade Journal**, or go straight to `/journal/` for the journal's homepage and `/journal/app.html` for the journal.
 
 **Only the journal** (from inside the `journal` folder):
 
@@ -129,43 +123,58 @@ You can also use Python (`python -m http.server 8000`, then http://localhost:800
 python -m http.server 8000
 ```
 
-On Windows, use `py -m http.server 8000`. Then open http://localhost:8000 for the journal's homepage, or http://localhost:8000/app.html for the journal.
+Then open http://localhost:8000 for the journal's homepage, or http://localhost:8000/app.html for the journal.
 
 ### Deploy
 
-#### The whole site
+eQuant works on any static web host. There's nothing to build and no settings to change.
 
-**Vercel**
+The full eQuant site is all rights reserved, so the steps below are for publishing the official site. **Anyone can host their own copy of the journal**: see [Only the journal](#only-the-journal) and use the same steps with the `journal` folder.
 
-1. Import [AhndreWalters/eQuant](https://github.com/AhndreWalters/eQuant) into Vercel. No build settings are needed.
-2. `vercel.json` turns on clean URLs, so the journal opens at `/journal/app` instead of `/journal/app.html`, and sends `/journal` to `/journal/`.
-3. To use your own domain, open **Settings → Domains** in the Vercel project and add it. If your domain is on Cloudflare, set its DNS records to **DNS only** (grey cloud).
+Upload the **contents** of the repository (not the folder that contains them), so `index.html` sits at the top level of the site.
 
-**Cloudflare Pages**
+#### GitHub Pages
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages**, then connect the repository or upload the folder.
-2. Leave the build command empty and set the output directory to `/`.
-3. Cloudflare Pages serves `journal/app.html` at `/journal/app` automatically.
+1. In the repository, go to **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**, then select `main` and `/ (root)` and click **Save**.
+3. After a minute the site is live at `https://ahndrewalters.github.io/eQuant/`.
+
+#### Vercel
+
+1. In Vercel, click **Add New → Project** and import the repository.
+2. Leave the framework preset as **Other** and the build settings empty, then click **Deploy**.
+
+#### Cloudflare Pages
+
+1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages**.
+2. Connect the repository, or choose **Upload assets** and upload the folder.
+3. Leave the build command empty and the output directory as `/`.
+
+#### InfinityFree (or any host with a file manager or FTP)
+
+1. Open the host's **File Manager** (or connect with FTP) and go into the public folder. On InfinityFree this is `htdocs`.
+2. Delete any placeholder page the host put there, such as `index2.html`.
+3. Upload the contents of the repository into that folder, keeping the `assets`, `css`, `js` and `journal` folders as they are.
+4. Check that every file uploaded completely, especially the images. File names are case-sensitive, so keep them lowercase.
+
+#### Your own domain
+
+Every host above lets you connect a domain you own from its dashboard (look for **Custom domain** or **Domains**). Because all paths are relative, nothing in the code needs to change when the address changes.
 
 #### Only the journal
 
-Upload the **contents** of the `journal` folder, so `index.html` and `app.html` sit at the top level of the site. It works on any static host:
-
-- **Vercel or Netlify:** create a new project from the folder (drag and drop on Netlify Drop, or import a repository that contains it). No build settings are needed.
-- **Cloudflare Pages:** **Workers & Pages → Create → Pages → Upload assets**, then upload the folder.
-- **GitHub Pages:** put the folder's contents in a repository, then go to **Settings → Pages**, choose **Deploy from a branch**, and select `main` and `/ (root)`.
+This part is open to everyone. Upload the **contents** of the `journal` folder, so `index.html` and `app.html` sit at the top level of the site. The steps are the same as above, on any of these hosts. Then follow [Make the journal your own](#make-the-journal-your-own).
 
 ### Make the journal your own
 
-If you host your own copy of the journal, you'll probably want to change a few things:
+If you host your own copy of the journal, change these first:
 
-- **Logo:** replace `journal/assets/images/logo.png` with your own square PNG. It's used for the browser tab icon, the header, the footer and the loading screen.
-- **Name and text:** the journal's name appears in `journal/index.html` (homepage) and `journal/app.html` (page title, loading screen and footer).
+- **Name and logo (required):** the MIT License doesn't cover the eQuant name or logo, so replace them. Swap `journal/assets/images/logo.png` for your own square PNG (it's used for the browser tab icon, the header, the footer and the loading screen), and change the name in `journal/index.html` (homepage) and `journal/app.html` (page title, loading screen and footer).
 - **Links:** in `journal/index.html`, update the GitHub links and the "eQuant resource hub" link in the footer to point to your own pages, or remove them.
 - **Screenshots:** the homepage screenshots are in `journal/assets/images/`. They show fictional sample data.
 - **After editing CSS or JavaScript:** bump the `?v=` number on the `<link>` and `<script>` tags in `journal/index.html` and `journal/app.html`, so visitors get the new files instead of cached ones.
 
-Keep the MIT licence notice and the credits below in your copy.
+Keep `journal/LICENSE` (the MIT licence notice) and the credits below in your copy.
 
 ### Journal data and privacy
 
@@ -201,7 +210,7 @@ Works in current versions of Chrome, Edge, Firefox and Safari, on desktop and mo
 
 Bug reports and ideas are welcome. [Open an issue](https://github.com/AhndreWalters/eQuant/issues) describing what happened, what you expected, and your browser and device.
 
-Pull requests are welcome too. Please keep changes in the same style: plain HTML, CSS and JavaScript with no build step, and nothing that sends a user's journal off their device.
+Pull requests are welcome too. Please keep changes in the same style: plain HTML, CSS and JavaScript with no build step, and nothing that sends a user's journal off their device. By opening a pull request, you agree that your contribution may be used in eQuant: under the MIT License if it's in `journal/`, and by the copyright holder for anything outside it.
 
 ### Credits
 
@@ -211,7 +220,12 @@ Report icons use [Lucide](https://lucide.dev) icon geometry (ISC License).
 
 ### Licence
 
-Original project code is MIT licensed, subject to any applicable upstream licences; see [`LICENSE`](LICENSE). Third-party libraries, logos and trademarks (including TradingView, Blueberry Markets and Forex Factory) remain subject to their own terms. Chart.js is MIT licensed and SheetJS Community Edition is Apache-2.0 licensed.
+eQuant is © 2026 Ahndre Walters.
+
+- **eQuant Trade Journal** (everything in [`journal/`](journal)): free and open source under the [MIT License](journal/LICENSE).
+- **Everything else** in this repository: all rights reserved. It's published for viewing only and may not be copied, hosted or reused without written permission.
+
+The eQuant name and logo aren't licensed for use in other projects. Third-party libraries, logos and trademarks (including TradingView, Blueberry Markets and Forex Factory) remain subject to their own terms. Chart.js is MIT licensed and SheetJS Community Edition is Apache-2.0 licensed. See [`LICENSE`](LICENSE) for the full terms.
 
 ### Disclosure and risk warning
 
