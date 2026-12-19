@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="The eQuant Trade Journal is a free, open-source trading journal that runs in your browser. Log trades, track performance and review your results.">
+        <meta name="theme-color" content="#121316">
+        <title>eQuant Trade Journal</title>
+        <link rel="icon" type="image/png" href="./assets/images/logo.png">
+        <script>
+            try {
+                document.documentElement.dataset.startTheme = localStorage.getItem('equantdb-theme') === 'light' ? 'light' : 'dark';
+            } catch {}
+        </script>
+        <link rel="stylesheet" href="./css/journal.css?v=community-20261218">
+    </head>
+    <body>
+        <script>
+            try {
+                const theme = localStorage.getItem('equantdb-theme') === 'light' ? 'light' : 'dark';
+                document.body.classList.toggle('light', theme === 'light');
+                document.documentElement.style.colorScheme = theme;
+            } catch {}
+        </script>
+
+        <div id="startup-splash" role="status" aria-label="Loading eQuant Trade Journal">
+            <div class="startup-brand" aria-hidden="true">
+                <img class="startup-logo" src="./assets/images/logo.png" alt="" width="76" height="76">
+                <span class="startup-word"><span style="--letter: 0">e</span><span style="--letter: 1">Q</span><span style="--letter: 2">u</span><span style="--letter: 3">a</span><span style="--letter: 4">n</span><span style="--letter: 5">t</span></span>
+            </div>
+        </div>
+        <noscript>
+            <style>#startup-splash { display: none; }</style>
+            <p class="startup-error">The eQuant Trade Journal needs JavaScript to run. Turn it on in your browser settings and reload the page.</p>
+        </noscript>
+
+        <div id="app" hidden>
+            <header class="journal-header">
+                <div class="header-balance">
+                    <button class="balance-total" onclick="settings('Trading Accounts')" title="All trading accounts · USD" aria-label="Account balance in USD">
+                        <strong id="header-total">$0.00</strong>
+                    </button>
+                    <div class="balance-part"><small>Net Deposits</small><span id="header-cash">$0.00</span></div>
+                    <div class="balance-part"><small>Realised P&amp;L</small><span id="header-pnl">$0.00</span></div>
+                </div>
+                <nav>
+                    <button data-page="Dashboard" onclick="page('Dashboard')">Dashboard</button>
+                    <button data-page="Trades" onclick="page('Trades')">Trades</button>
+                    <button data-page="Performance" onclick="page('Performance')">Performance</button>
+                </nav>
+                <div class="header-tools">
+                    <button id="privacy-eye" class="header-icon" onclick="toggleBalance()" aria-label="Hide balance"></button>
+                    <button class="header-icon" onclick="settings()" aria-label="Settings" title="Settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                    <button id="header-avatar" class="header-avatar" onclick="settings('Local Profile')" aria-label="Profile"></button>
+                </div>
+            </header>
+            <main id="main"></main>
+            <footer class="journal-footer">&copy; <span id="copyright-year">2026</span> eQuant. All rights reserved. · <a href="./" style="color:inherit">Home</a></footer>
+        </div>
+
+        <dialog id="modal"></dialog>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+        <script src="./js/app.js?v=community-20261218"></script>
+        <script src="./js/import.js?v=community-20261218"></script>
+        <script src="./js/local.js?v=community-20261218"></script>
+    </body>
+</html>

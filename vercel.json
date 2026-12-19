@@ -1,0 +1,6 @@
+{
+    "cleanUrls": true,
+    "redirects": [
+        { "source": "/journal", "destination": "/journal/", "permanent": true }
+    ]
+}

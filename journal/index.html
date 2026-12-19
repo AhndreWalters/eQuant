@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <script>
+            // Opened as /journal (no trailing slash)? Add it so the page's styles and images load on every server.
+            (function () {
+                var p = location.pathname;
+                if (/\/index$/.test(p)) p = p.slice(0, -5);
+                else if (!/\/$|\.html$/.test(p)) p += '/';
+                if (p !== location.pathname) location.replace(p + location.search + location.hash);
+            })();
+        </script>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>eQuant Trade Journal · Free and open source</title>
+        <meta name="description" content="The eQuant Trade Journal is a free, open-source trading journal that runs entirely in your browser. Log trades, attach screenshots and notes, and review your performance. No sign-up, no server.">
+        <meta name="theme-color" content="#0c0d0f">
+        <meta property="og:title" content="eQuant Trade Journal · Free and open source">
+        <meta property="og:description" content="Log trades, review your performance and keep your data in your own browser. No sign-up, no server, no API keys.">
+        <meta property="og:image" content="./assets/images/dashboard.png">
+        <meta property="og:type" content="website">
+        <link rel="icon" type="image/png" href="./assets/images/logo.png">
+        <link rel="stylesheet" href="./css/home.css?v=community-20261218">
+    </head>
+    <body>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+            <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+            <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+            <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+        </svg>
+
+        <header class="site-header" id="top">
+            <div class="wrap nav">
+                <a class="brand" href="./" aria-label="eQuant Trade Journal home">
+                    <img src="./assets/images/logo.png" alt="" width="30" height="30">
+                    eQuant <span class="ce">Trade Journal</span>
+                </a>
+                <nav class="nav-links" aria-label="Sections">
+                    <a href="#features">Features</a>
+                    <a href="#tour">Tour</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#faq">FAQ</a>
+                </nav>
+                <div class="nav-cta">
+                    <a class="gh-link" href="https://github.com/AhndreWalters/eQuant" target="_blank" rel="noopener" aria-label="eQuant on GitHub"><svg><use href="#i-gh"/></svg></a>
+                    <a class="btn btn-primary btn-sm journal-link" href="./app.html"><span><span class="long">Open </span>Journal</span> <svg><use href="#i-arrow"/></svg></a>
+                    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                        <span></span><span></span>
+                    </button>
+                </div>
+            </div>
+            <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+                <div class="wrap">
+                    <a href="#features">Features</a>
+                    <a href="#tour">Tour</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#faq">FAQ</a>
+                    <div class="mobile-menu-social">
+                        <a class="social-link" href="https://github.com/AhndreWalters/eQuant" target="_blank" rel="noopener"><svg class="social-ico social-gh"><use href="#i-gh"/></svg>GitHub</a>
+                        <a class="social-link" href="https://www.linkedin.com/in/ahndre-walters/" target="_blank" rel="noopener"><svg class="social-ico social-in"><use href="#i-in"/></svg>LinkedIn</a>
+                    </div>
+                    <a class="btn btn-primary journal-link menu-journal" href="./app.html"><span>Continue to journal</span> <svg><use href="#i-arrow"/></svg></a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="wrap">
+                    <span class="pill"><b>FREE</b> Open source · MIT licensed</span>
+                    <h1>Every trade, <span class="grad">reviewed properly.</span></h1>
+                    <p class="lede">The eQuant Trade Journal is a trading journal that runs entirely in your browser. Log your trades, attach screenshots and notes, and see what is really working in your calendar, charts and stats.</p>
+                    <div class="hero-ctas">
+                        <a class="btn btn-primary journal-link" href="./app.html"><span class="journal-label">Open the journal</span> <svg><use href="#i-arrow"/></svg></a>
+                        <a class="btn" href="https://github.com/AhndreWalters/eQuant" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg> View on GitHub</a>
+                    </div>
+                    <div class="hero-note">
+                        <span><svg><use href="#i-check"/></svg> No sign-up</span>
+                        <span><svg><use href="#i-check"/></svg> No server</span>
+                        <span><svg><use href="#i-check"/></svg> No API keys</span>
+                    </div>
+                    <p class="returning" id="returning"><i></i>Your journal is already saved in this browser. Pick up where you left off.</p>
+                </div>
+
+                <div class="showcase">
+                    <div class="float-card fc-1" aria-hidden="true">
+                        <small>Expectancy</small>
+                        <strong>+$15.40</strong>
+                        <svg class="spark" viewBox="0 0 120 30" fill="none"><path d="M0 24 L12 22 L22 25 L34 17 L46 19 L58 12 L70 14 L82 8 L94 10 L106 4 L120 6" stroke="#4da3ff" stroke-width="2" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="float-card fc-2" aria-hidden="true">
+                        <small>Week P&amp;L</small>
+                        <strong class="pos">+$412.60</strong>
+                        <span class="sub">5 closed · 4 green</span>
+                    </div>
+                    <div class="window" id="hero-window"><span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>Tap to enlarge</span>
+                        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">eQuant / Dashboard</span></div>
+                        <img data-zoom src="./assets/images/dashboard.png" width="1920" height="1102" alt="eQuant Trade Journal dashboard showing net P&amp;L, win rate, profit factor and a monthly P&amp;L calendar, filled with sample trades">
+                    </div>
+                </div>
+            </section>
+
+            <div class="strip">
+                <div class="wrap">
+                    <div class="item"><strong>100% in your browser</strong><span>Trades stay on your device</span></div>
+                    <div class="item"><strong>MIT licensed</strong><span>Open source on GitHub</span></div>
+                    <div class="item"><strong>CSV, Excel &amp; TradingView</strong><span>Bring your history with you</span></div>
+                    <div class="item"><strong>Live, demo &amp; prop</strong><span>Track every account in one place</span></div>
+                </div>
+            </div>
+
+            <section class="block" id="features">
+                <div class="wrap">
+                    <div class="section-head reveal">
+                        <span class="eyebrow">Features</span>
+                        <h2>Everything you need to learn from your trades.</h2>
+                        <p>Built for traders who want honest numbers, without spreadsheets, subscriptions or handing their data to someone else.</p>
+                    </div>
+                    <div class="features">
+                        <article class="feature reveal">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+                            <h3>Dashboard</h3>
+                            <p>Net P&amp;L, win rate, profit factor and average win/loss, with a monthly P&amp;L calendar, weekly totals and a full-year activity heatmap.</p>
+                        </article>
+                        <article class="feature reveal">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h4"/></svg></div>
+                            <h3>Detailed trade log</h3>
+                            <p>Entries and partial exits, fees, TP/SL, initial risk, strategy, rating, notes and screenshots. Filter by status, side, symbol and account.</p>
+                        </article>
+                        <article class="feature reveal">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
+                            <h3>Performance analytics</h3>
+                            <p>Cumulative performance and drawdown, daily P&amp;L, rolling expectancy and an Edge Score, broken down by symbol, strategy, side, month or weekday.</p>
+                        </article>
+                        <article class="feature reveal">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12.5h2M2 10h20"/></svg></div>
+                            <h3>Trading accounts</h3>
+                            <p>Live, demo and prop firm accounts with starting balances, deposits and withdrawals, so every number adds up to your real balance.</p>
+                        </article>
+                        <article class="feature reveal">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+                            <h3>Imports &amp; exports</h3>
+                            <p>Import from CSV, Excel or TradingView exports. Export trades, transactions and executions to CSV, or take a full JSON backup.</p>
+                        </article>
+                        <article class="feature reveal">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.1 0 5.6-2.5 5.6-5.6C21.9 6 17.5 2 12 2Z"/></svg></div>
+                            <h3>Make it yours</h3>
+                            <p>Dark and light themes, accent colours and a custom dashboard quote. Try it with sample data first, then clear it in one click.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="block" id="tour" style="padding-top:0">
+                <div class="wrap">
+                    <div class="split">
+                        <div class="copy reveal">
+                            <span class="eyebrow">Trade log</span>
+                            <h3>Every position, with the context that matters.</h3>
+                            <p>Record exactly how you traded: scaled entries, partial closes, fees and the risk you took. Add your strategy, a rating, notes and chart screenshots so you can revisit the decision, not only the result.</p>
+                            <ul class="checks">
+                                <li><svg><use href="#i-check"/></svg>Partial exits, TP/SL and initial risk</li>
+                                <li><svg><use href="#i-check"/></svg>Screenshots and notes on every trade</li>
+                                <li><svg><use href="#i-check"/></svg>Non-USD P&amp;L converted with historical rates</li>
+                            </ul>
+                        </div>
+                        <div class="shot reveal"><span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>Tap to enlarge</span><img data-zoom src="./assets/images/trades.png" width="1920" height="1125" alt="Trades page listing sample forex and gold trades with side, status, entry, exit, duration and P&amp;L"></div>
+                    </div>
+
+                    <div class="split rev">
+                        <div class="copy reveal">
+                            <span class="eyebrow">Performance</span>
+                            <h3>See your edge, and your drawdowns, clearly.</h3>
+                            <p>Cumulative performance plotted against realised drawdown, a daily P&amp;L history and a year-long heatmap show your consistency at a glance. Slice everything by symbol, strategy, account or weekday, then export the report to CSV.</p>
+                            <ul class="checks">
+                                <li><svg><use href="#i-check"/></svg>Profit factor, expectancy, Kelly % and more</li>
+                                <li><svg><use href="#i-check"/></svg>Edge Score and rolling expectancy</li>
+                                <li><svg><use href="#i-check"/></svg>Breakdowns by symbol, strategy and weekday</li>
+                            </ul>
+                        </div>
+                        <div class="stack reveal">
+                            <div class="shot back"><img data-zoom src="./assets/images/performance.png" width="915" height="603" alt="Cumulative performance and drawdown chart over a year of sample trades"></div>
+                            <div class="shot front"><img data-zoom src="./assets/images/heatmap.png" width="1850" height="453" alt="Trading activity heatmap with green profit days and red loss days across the year"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="block" style="padding-top:40px">
+                <div class="wrap">
+                    <div class="section-head center reveal">
+                        <span class="eyebrow">Get started</span>
+                        <h2>Journaling in under a minute.</h2>
+                        <p>No account to create. Open the journal and start logging.</p>
+                    </div>
+                    <div class="steps">
+                        <div class="step reveal">
+                            <h3>Open the journal</h3>
+                            <p>It loads straight in your browser. Add your live, demo or prop firm accounts with their starting balances.</p>
+                        </div>
+                        <div class="step reveal">
+                            <h3>Log or import trades</h3>
+                            <p>Enter trades as you take them, or import your history from CSV, Excel or a TradingView export.</p>
+                        </div>
+                        <div class="step reveal">
+                            <h3>Review and improve</h3>
+                            <p>Use the calendar, charts and breakdowns to find what works, then do more of it.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="block" id="privacy" style="padding-top:40px">
+                <div class="wrap">
+                    <div class="privacy reveal">
+                        <div>
+                            <span class="eyebrow">Data &amp; privacy</span>
+                            <h2>Your journal never leaves your browser.</h2>
+                            <p>Trades, screenshots and settings are stored on your device with IndexedDB. There is no eQuant server and no login, so there is nothing to breach and nobody else reading your results.</p>
+                            <p class="warn-note">Because data lives in one browser profile, clearing site data or private browsing can erase it. Export a JSON backup regularly from Settings → Data &amp; Backups.</p>
+                        </div>
+                        <div class="flow" aria-label="What is sent where">
+                            <div class="flow-row"><span>Your trades, notes &amp; screenshots</span><span class="tag ok">STAYS LOCAL</span></div>
+                            <div class="flow-row"><span>Account balances &amp; settings</span><span class="tag ok">STAYS LOCAL</span></div>
+                            <div class="flow-row"><span>Chart.js &amp; SheetJS libraries</span><span class="tag info">LOADED FROM CDN</span></div>
+                            <div class="flow-row"><span>Symbol logos (TradingView)</span><span class="tag info">SYMBOL ONLY</span></div>
+                            <div class="flow-row"><span>Exchange rates (Frankfurter)</span><span class="tag info">CURRENCY &amp; DATE</span></div>
+                            <div class="flow-row"><span>Your journal, to any server</span><span class="tag warn">NEVER</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="block" id="faq" style="padding-top:40px">
+                <div class="wrap">
+                    <div class="faq-head reveal">
+                        <span class="eyebrow">FAQ</span>
+                        <h2>Questions, answered.</h2>
+                        <p>Short answers to the questions people ask most about the eQuant Trade Journal.</p>
+                    </div>
+                    <div class="accordion reveal">
+                        <div class="accordion-row">
+                            <details class="accordion-item">
+                                <summary>Is the eQuant Trade Journal really free?<span class="chevron" aria-hidden="true">+</span></summary>
+                                <div class="accordion-body"><p>Yes. The eQuant Trade Journal is free and open source under the MIT licence. There are no paid tiers, ads or sign-ups.</p></div>
+                            </details>
+                        </div>
+                        <div class="accordion-row">
+                            <details class="accordion-item">
+                                <summary>Where is my data stored?<span class="chevron" aria-hidden="true">+</span></summary>
+                                <div class="accordion-body"><p>In your browser's IndexedDB on the device you are using. Nothing is uploaded to a journal server. If the journal is open in more than one tab, saving in one refreshes the others automatically.</p></div>
+                            </details>
+                        </div>
+                        <div class="accordion-row">
+                            <details class="accordion-item">
+                                <summary>Can I move my journal to another device?<span class="chevron" aria-hidden="true">+</span></summary>
+                                <div class="accordion-body"><p>Yes. Export a full JSON backup from Settings → Data &amp; Backups and restore it in the journal on your other device. Keep backups private, as they contain your journal in readable form.</p></div>
+                            </details>
+                        </div>
+                        <div class="accordion-row">
+                            <details class="accordion-item">
+                                <summary>Can I try it before entering my own trades?<span class="chevron" aria-hidden="true">+</span></summary>
+                                <div class="accordion-body"><p>Yes. Generate fictional sample trades in Settings to explore every page, then remove them in one click. Your real records are never touched.</p></div>
+                            </details>
+                        </div>
+                        <div class="accordion-row">
+                            <details class="accordion-item">
+                                <summary>Can I host my own copy?<span class="chevron" aria-hidden="true">+</span></summary>
+                                <div class="accordion-body"><p>Yes. Download the <span class="mono">journal</span> folder from the eQuant repository on GitHub, then upload it to any static host such as Vercel, Netlify, Cloudflare Pages or GitHub Pages. To try it on your computer, run <span class="mono">python -m http.server 8000</span> inside the folder and open localhost:8000.</p></div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="wrap">
+                <div class="cta reveal">
+                    <img src="./assets/images/logo.png" alt="" width="64" height="64">
+                    <h2>Start your trading journal today.</h2>
+                    <p>Free, private and ready in your browser. Your future self will thank you for the notes.</p>
+                    <div class="hero-ctas">
+                        <a class="btn btn-primary journal-link" href="./app.html"><span class="journal-label">Open the journal</span> <svg><use href="#i-arrow"/></svg></a>
+                        <a class="btn" href="https://github.com/AhndreWalters/eQuant" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg> Star on GitHub</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="wrap">
+                <div class="foot">
+                    <div>
+                        <a class="brand" href="./"><img src="./assets/images/logo.png" alt="" width="30" height="30"> eQuant <span class="ce">Trade Journal</span></a>
+                        <p style="margin:0;max-width:300px">A free, open-source trading journal that runs entirely in your browser.</p>
+                    </div>
+                    <div>
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a class="journal-link" href="./app.html">Open journal</a></li>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#privacy">Privacy</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Project</h4>
+                        <ul>
+                            <li><a href="https://github.com/AhndreWalters/eQuant" target="_blank" rel="noopener">Source code</a></li>
+                            <li><a href="https://github.com/AhndreWalters/eQuant/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a></li>
+                            <li><a href="https://github.com/AhndreWalters/eQuant/issues" target="_blank" rel="noopener">Report an issue</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Related</h4>
+                        <ul>
+                            <li><a href="../">eQuant resource hub</a></li>
+                            <li><a href="https://github.com/AhndreWalters" target="_blank" rel="noopener">Ahndre Walters on GitHub</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="legal">
+                    <p>For informational purposes only. Calculated performance may differ from broker statements. Trading involves risk, and past performance does not guarantee future results. Screenshots show fictional sample data.</p>
+                    <div class="legal-right">
+                        <span>&copy; <span id="year">2026</span> eQuant</span>
+                        <div class="social">
+                            <span>Made by Ahndre Walters</span>
+                            <a class="social-link" href="https://github.com/AhndreWalters" target="_blank" rel="noopener" aria-label="Ahndre Walters on GitHub"><svg class="social-ico social-gh"><use href="#i-gh"/></svg>GitHub</a>
+                            <a class="social-link" href="https://www.linkedin.com/in/ahndre-walters/" target="_blank" rel="noopener" aria-label="Ahndre Walters on LinkedIn"><svg class="social-ico social-in"><use href="#i-in"/></svg>LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+            <div class="lightbox-media"><img alt=""></div>
+            <div class="lightbox-bar">
+                <span class="lightbox-hint">Scroll sideways to see the whole screenshot.</span>
+                <button type="button" class="btn btn-sm" data-close>Close</button>
+            </div>
+        </dialog>
+
+        <script src="./js/home.js?v=community-20261218"></script>
+    </body>
+</html>
