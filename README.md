@@ -14,30 +14,44 @@ A free forex resource hub for beginners, with the eQuant Trade Journal, an open-
 
 ### Contents
 
-- [What's inside](#whats-inside)
-- [Features](#features)
-- [Licensing at a glance](#licensing-at-a-glance)
-- [Get only the Trade Journal](#get-only-the-trade-journal)
-- [Run it locally](#run-it-locally)
-- [Deploy](#deploy)
-- [Make the journal your own](#make-the-journal-your-own)
-- [Project structure](#project-structure)
-- [Journal data and privacy](#journal-data-and-privacy)
-- [Browser support](#browser-support)
-- [Built with](#built-with)
-- [Contributing](#contributing)
-- [Credits](#credits)
-- [Licence](#licence)
-- [Disclosure and risk warning](#disclosure-and-risk-warning)
-- [Author](#author)
+<table>
+  <tr>
+    <th width="252" align="left">Overview</th>
+    <th width="252" align="left">Get started</th>
+    <th width="252" align="left">Reference</th>
+    <th width="252" align="left">About</th>
+  </tr>
+  <tr>
+    <td><a href="#whats-inside">What's inside</a></td>
+    <td><a href="#get-only-the-trade-journal">Get the journal</a></td>
+    <td><a href="#project-structure">Project structure</a></td>
+    <td><a href="#credits">Credits</a></td>
+  </tr>
+  <tr>
+    <td><a href="#features">Features</a></td>
+    <td><a href="#run-it-locally">Run it locally</a></td>
+    <td><a href="#journal-data-and-privacy">Data and privacy</a></td>
+    <td><a href="#licence">Licence</a></td>
+  </tr>
+  <tr>
+    <td><a href="#licensing-at-a-glance">Licensing</a></td>
+    <td><a href="#deploy">Deploy</a></td>
+    <td><a href="#browser-support">Browser support</a></td>
+    <td><a href="#disclosure-and-risk-warning">Risk warning</a></td>
+  </tr>
+  <tr>
+    <td><a href="#built-with">Built with</a></td>
+    <td><a href="#make-the-journal-your-own">Make it your own</a></td>
+    <td><a href="#contributing">Contributing</a></td>
+    <td><a href="#author">Author</a></td>
+  </tr>
+</table>
 
 ### What's inside
 
-| Address | Page |
-|---|---|
-| `/` | **eQuant**: the forex resource hub |
-| `/journal/` | **eQuant Trade Journal homepage**: features, screenshots, privacy and FAQ |
-| `/journal/app.html` | **The journal itself**: log trades and review your performance |
+- **`/`**: eQuant, the forex resource hub
+- **`/journal/`**: the eQuant Trade Journal homepage, with features, screenshots, privacy and FAQ
+- **`/journal/app.html`**: the journal itself, where you log trades and review your performance
 
 The hub and the journal live in one repository. The journal is self-contained in the [`journal/`](journal) folder, and it's the open-source part of eQuant: you can download it and host it on your own.
 
