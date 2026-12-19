@@ -391,3 +391,12 @@ progress::-moz-progress-bar { background: var(--accent); }
     .shot-note { margin: -16px 0 0; }
     .journal-layout .feature-list { grid-column: 1; grid-row: auto; }
 }
+
+/* Header: "Trade Journal" tag beside the name, and a GitHub icon button. */
+.brand-tag { white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: .4px; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
+.gh-link { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: var(--muted); transition: color .15s, background .15s; }
+.gh-link:hover { color: var(--text); background: var(--panel); }
+.gh-link svg { width: 20px; height: 20px; }
+@media (max-width: 640px) {
+    .site-header .brand-tag, .nav-cta .gh-link { display: none; }
+}
