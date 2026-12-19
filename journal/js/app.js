@@ -362,19 +362,6 @@ function averageBreakdown(win, loss) {
     </span>`;
 }
 // Trade-indexed expectancy: no empty calendar buckets or invented observations.
-function expectancyChart(trades) {
-    const rows = trades.map((trade, i) => {
-        const recent = trades.slice(Math.max(0, i - 19), i + 1);
-        return {
-            label: new Date(trade.closed).toLocaleString('en-GB'),
-            amount: sumMoney(recent.map(t => t.pnl)) / recent.length,
-            pnl: trade.pnl,
-            symbol: trade.symbol,
-            count: recent.length
-        };
-    });
-    return `<div class="eq-native-chart" data-kind="expectancy" data-series="${esc(JSON.stringify(rows))}"><canvas role="img" aria-label="Rolling 20-trade expectancy chart"></canvas></div>`;
-}
 function dashboard(m) {
     const now = new Date();
     const calculated = scopedTrades().map(t => ({ ...calc(t), symbol: t.symbol, side: t.side }));
@@ -1005,12 +992,12 @@ function accountCard(a, i) {
     let deposits = sumMoney(flows.filter(f => f.type === 'Deposit').map(f => f.amount));
     let withdrawals = sumMoney(flows.filter(f => f.type === 'Withdrawal').map(f => f.amount));
     let pnl = sumMoney(data.trades.filter(t => t.account === a).map(t => calc(t).pnl));
-    return `<section class="account-card"><div class="top"><div><div class="account-name-row"><small>${esc(a)}</small>${accountTypeLabel(a)}${data.settings.sampleAccount === a ? '<small class="sample-tag">Sample</small>' : ''}</div>${accountDetails(a)?.broker ? `<small class="account-broker">${esc(accountDetails(a).broker)}</small>` : ''}<h2>${money(sumMoney([startingBalance(a), deposits, -withdrawals, pnl]))}</h2></div><div class="account-card-actions"><button type="button" class="transaction-button" onclick="changeAccountType(${i})">Edit Account</button><button type="button" class="transaction-button" onclick="cashflow(${i})"><span aria-hidden="true">+</span> Transaction</button><button type="button" class="transaction-button delete-trading-account" onclick="deleteTradingAccount(${i})">Delete Account</button></div></div><div class="account-stats account-funding-stats"><span>Starting Balance <b>${money(startingBalance(a))}</b></span><span>Deposits <b>${money(deposits)}</b></span><span>Withdrawals <b>${money(withdrawals)}</b></span><span>Trading P&L <b>${money(pnl)}</b></span></div>${sortedCashflows(
+    return `<section class="account-card"><div class="top"><div><div class="account-name-row"><small>${esc(a)}</small>${accountTypeLabel(a)}</div>${accountDetails(a)?.broker ? `<small class="account-broker">${esc(accountDetails(a).broker)}</small>` : ''}<h2>${money(sumMoney([startingBalance(a), deposits, -withdrawals, pnl]))}</h2></div><div class="account-card-actions"><button type="button" class="transaction-button" onclick="changeAccountType(${i})">Edit Account</button><button type="button" class="transaction-button" onclick="cashflow(${i})"><span aria-hidden="true">+</span> Transaction</button><button type="button" class="transaction-button delete-trading-account" onclick="deleteTradingAccount(${i})">Delete Account</button></div></div><div class="account-stats account-funding-stats"><span>Starting Balance <b>${money(startingBalance(a))}</b></span><span>Deposits <b>${money(deposits)}</b></span><span>Withdrawals <b>${money(withdrawals)}</b></span><span>Net Deposits <b>${money(sumMoney([deposits, -withdrawals]))}</b></span><span>Trading P&L <b>${money(pnl)}</b></span></div>${sortedCashflows(
         flows
     )
         .map(
             f =>
-                `<div class="cash-row"><span>${esc(f.type)}${f.sample ? ' · Sample' : ''} · ${esc(f.date)}</span><span>${money(f.amount)} <button type="button" onclick="editFlow(${data.settings.cashflows.indexOf(f)})">Edit</button> <button type="button" aria-label="Delete transaction" onclick="removeFlowAt(${data.settings.cashflows.indexOf(f)})">×</button></span></div>`
+                `<div class="cash-row"><span>${esc(f.type)} · ${esc(f.date)}</span><span>${money(f.amount)} <button type="button" onclick="editFlow(${data.settings.cashflows.indexOf(f)})">Edit</button> <button type="button" aria-label="Delete transaction" onclick="removeFlowAt(${data.settings.cashflows.indexOf(f)})">×</button></span></div>`
         )
         .join('')}</section>`;
 }
@@ -1435,8 +1422,7 @@ function exportCSV(kind) {
             'R',
             'Strategy / setup',
             'Notes',
-            'Screenshot count',
-            'Sample'
+            'Screenshot count'
         ];
         rows = data.trades.map(t => {
             const c = calc(t);
@@ -1465,8 +1451,7 @@ function exportCSV(kind) {
                 !c.open && t.risk > 0 ? c.pnl / t.risk : null,
                 t.strategy || '',
                 t.notes,
-                (t.screenshots || []).length,
-                t.sample === true
+                (t.screenshots || []).length
             ];
         });
     } else if (kind === 'transactions') {
@@ -1512,149 +1497,18 @@ function exportCSV(kind) {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-// Sample records are explicitly marked; real records are never removed by this tool.
+// Sample data generation was removed. Journals that still contain records from the old
+// generator (explicitly marked sample: true) get a one-click cleanup; real records are kept.
 function samplePanel() {
     const count = data.trades.filter(t => t.sample === true).length;
     const hasSamples =
         count || (data.settings.cashflows || []).some(f => f.sample === true) || data.settings.sampleAccount;
+    if (!hasSamples) return '';
     return `<section class="export-section">
-        <h3>Sample Data</h3>
-        <p>Generate fictional trades from January 1 through today, including Position IDs, strategies and breakeven examples, to explore journal analytics. Sample trades and simulated deposits count towards balances and dashboard totals until removed.</p>
-        <small>${count} sample trades currently saved.</small>
-        <label>Number of trades<input id="sample-count" type="number" min="1" max="500" step="1" value="50"></label>
-        <div class="export-actions">
-            <button type="button" class="primary" onclick="addSamples()">Generate sample data</button>
-            <button type="button" class="negative" onclick="removeSamples()" ${hasSamples ? '' : 'disabled'}>Remove sample data</button>
-        </div>
-        <small>Add up to 500 per batch, as often as needed, within your browser storage limit.</small>
+        <h3>Old Sample Data</h3>
+        <p>This journal still contains ${count} generated sample trade${count === 1 ? '' : 's'}. Remove them to keep only your own records.</p>
+        <div class="export-actions"><button type="button" class="negative" onclick="removeSamples()">Remove sample data</button></div>
     </section>`;
-}
-async function addSamples() {
-    const count = Number($('sample-count').value);
-    if (!Number.isInteger(count) || count < 1 || count > 500) {
-        return error('Enter a whole number between 1 and 500.');
-    }
-    const now = new Date();
-    const yearStart = new Date(now.getFullYear(), 0, 1);
-    const span = now.getTime() - yearStart.getTime();
-    const instruments = [
-        ['EURUSD', 1.08, 0.0001],
-        ['GBPUSD', 1.27, 0.0001],
-        ['AUDUSD', 0.65, 0.0001],
-        ['NZDUSD', 0.59, 0.0001],
-        ['XAUUSD', 2650, 0.1]
-    ];
-    if (
-        await change(d => {
-            // Keep generated records separate from real accounts.
-            let account = d.settings.sampleAccount;
-            if (
-                !account ||
-                !d.settings.accounts.includes(account) ||
-                d.trades.some(t => t.account === account && t.sample !== true) ||
-                (d.settings.cashflows || []).some(f => f.account === account && f.sample !== true)
-            ) {
-                account = 'Sample Trading Account';
-                let suffix = 2;
-                while (d.settings.accounts.includes(account)) account = 'Sample Trading Account ' + suffix++;
-                d.settings.accounts.push(account);
-                d.settings.sampleAccount = account;
-            }
-            setAccountType(d, account, 'Demo');
-            (d.settings.cashflows ??= []).push({
-                id: uid(),
-                sample: true,
-                account,
-                type: 'Deposit',
-                amount: count * 100,
-                date: dateKey(yearStart)
-            });
-            const random = (min, max) => min + Math.random() * (max - min);
-            const pick = values => values[Math.floor(Math.random() * values.length)];
-            // Uneven activity and changing performance regimes create realistic streaks.
-            const clusters = Array.from({ length: Math.max(2, Math.ceil(count / 8)) }, () => Math.random());
-            const dates = Array.from({ length: count }, () =>
-                Math.random() < 0.65 ? Math.max(0, Math.min(1, pick(clusters) + random(-0.035, 0.035))) : Math.random()
-            ).sort((a, b) => a - b);
-            let winChance = random(0.3, 0.7),
-                regimeLeft = 0;
-            for (let i = 0; i < count; i++) {
-                if (regimeLeft-- <= 0) {
-                    winChance = random(0.18, 0.82);
-                    regimeLeft = Math.floor(random(3, 15));
-                }
-                const [symbol, base, pip] = pick(instruments);
-                let positionId;
-                do {
-                    positionId = `${symbol.replace(/\.I$/i, '')}.I:${Math.floor(random(100000000, 1000000000))}`;
-                } while (d.trades.some(t => t.positionId === positionId));
-                const side = Math.random() < 0.5 ? 'Buy' : 'Sell';
-                const direction = side === 'Buy' ? 1 : -1;
-                const qty = pick([0.01, 0.01, 0.02, 0.03, 0.05, 0.08, 0.1, 0.15, 0.2]);
-                const price = n => Number(n.toFixed(5));
-                const entry = price(base + random(-250, 250) * pip);
-                const distance = pip * random(5, 100);
-                const reward = random(0.7, 4);
-                const sl = price(entry - direction * distance);
-                const tp = price(entry + direction * distance * reward);
-                const end = new Date(yearStart.getTime() + span * dates[i]);
-                const duration = pick([random(2, 30), random(30, 240), random(240, 1440), random(1440, 4320)]);
-                const start = new Date(Math.max(yearStart.getTime(), end.getTime() - duration * 60000));
-                const fee = Number((qty * random(0, 5)).toFixed(2));
-                const fills = [{ qty, price: entry, fee, at: start.toISOString() }];
-                const recent = now.getTime() - end.getTime() < 3 * 86400000;
-                // Include marked winning and losing trades, plus an exact zero-P&L example.
-                const example = i < 3 ? i : -1;
-                let breakeven = false,
-                    pnlOverride = null;
-                if (example >= 0 || !(recent && Math.random() < 0.25)) {
-                    const roll = Math.random();
-                    const r =
-                        roll < 0.08
-                            ? 0
-                            : roll < 0.08 + winChance * 0.92
-                              ? Math.random() < 0.35
-                                  ? reward
-                                  : random(0.05, reward)
-                              : Math.random() < 0.55
-                                ? -1
-                                : random(-1, -0.03);
-                    const exitPrice = example >= 0 ? entry : price(entry + direction * distance * r);
-                    fills.push({ qty, price: exitPrice, fee, at: end.toISOString() });
-                    breakeven = example >= 0 || roll < 0.08;
-                    if (example >= 0) pnlOverride = [0.07, -0.07, 0][example];
-                }
-                d.trades.push({
-                    id: uid(),
-                    sample: true,
-                    account,
-                    positionId,
-                    breakeven,
-                    pnlOverride,
-                    strategy: pick(['Breakout and retest', 'Trend continuation', 'Support and resistance', 'Reversal']),
-                    symbol,
-                    side,
-                    multiplier: contractSize(symbol),
-                    risk: Math.abs(entry - sl) * qty * contractSize(symbol),
-                    tp,
-                    sl,
-                    fills,
-                    rating: 1 + Math.floor(Math.random() * 5),
-                    behaviour: {
-                        timing: 45 + Math.floor(Math.random() * 56),
-                        psychology: 40 + Math.floor(Math.random() * 61)
-                    },
-                    notes: 'Fictional sample trade for testing journal features.',
-                    screenshots: []
-                });
-            }
-        })
-    ) {
-        month = new Date();
-        selectedDay = '';
-        page(current);
-        settings('Data & Backups');
-    }
 }
 async function removeSamples() {
     if (!confirm('Remove all generated sample trades and deposits? Your real trades and transactions will be kept.'))
@@ -1728,7 +1582,12 @@ function statsGrid(title, items) {
 function reportOptions(values, selected, all) {
     return `<option value="">${all}</option>${values.map(v => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(v)}</option>`).join('')}`;
 }
-// Standard Lucide calendar, list-filter and trash-2 icon geometry (ISC).
+// Standard Lucide calendar, list-filter and trash-2 icon geometry.
+// Lucide (https://lucide.dev), ISC License. Copyright (c) for portions of Lucide are held by
+// Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by
+// Lucide Contributors 2022. Permission to use, copy, modify, and/or distribute this software for
+// any purpose with or without fee is hereby granted, provided that the above copyright notice
+// and this permission notice appear in all copies.
 function reportIcon(kind) {
     const paths = {
         date: '<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
@@ -1890,7 +1749,7 @@ function edgeScore(c) {
 }
 function edgeCard(c) {
     const e = edgeScore(c);
-    return `<section class="panel edge-card"><div class="edge-heading"><h2>Edge Score</h2><strong title="${e.score === null ? 'Requires five closed trades and three available metrics' : 'Weighted score of available metrics'}">${e.score === null ? 'N/A' : `${e.score.toFixed(2)} <small>/ 100</small>`}</strong></div>${e.values.length > 0 ? `<div class="eq-native-chart edge-bars" data-kind="edge" data-series="${esc(JSON.stringify(e.values))}"><canvas role="img" aria-label="Edge Score horizontal bar chart"></canvas></div>` : `<div class="eq-chart-empty">No calculable Edge Score metrics in this period.</div>`}</section>`;
+    return `<section class="panel edge-card"><div class="edge-heading"><h2>Edge Score</h2><strong title="${e.score === null ? 'Requires five closed trades and three available metrics' : 'Weighted score of available metrics'}">${e.score === null ? 'N/A' : `${e.score.toFixed(2)} <small>/ 100</small>`}</strong></div>${e.values.length > 0 ? `<div class="eq-native-chart edge-bars" data-kind="edge" data-series="${esc(JSON.stringify(e.values))}"><canvas role="img" aria-label="Edge Score bar chart"></canvas></div>` : `<div class="eq-chart-empty">No calculable Edge Score metrics in this period.</div>`}</section>`;
 }
 function analyticsContent(c) {
     const d = dailyStats(c),
@@ -1920,18 +1779,7 @@ function analyticsContent(c) {
         ['Trades with recorded risk', `${risk.length} / ${c.length}`],
         ['Maximum realised drawdown', statMoney(Math.min(0, ...dd))],
         ['Additional charges', statMoney(statSum(c, 'additionalCharges'))]
-    ])}<p class="eq-stat-note">${c.some(t => t.estimated) ? 'Some net results use indicative FX conversion rates. ' : ''}Gross P&L is calculated from recorded fills and may differ from broker overrides; net P&L includes recorded costs and manual overrides. R metrics include only trades with recorded initial risk. MAE, MFE and best exit require historical market prices, which are not stored in this journal.</p><div class="eq-analysis-charts">${[
-        ['Cumulative Performance & Drawdown', cum, c, 'combined', dd],
-        ['Daily P&L', d.map(t => t.pnl), d, 'combineddaily', d.map(t => t.gross)],
-        ['Trading Expectancy', [], c, 'expectancy']
-    ]
-        .map(
-            ([title, v, t, k, secondary]) =>
-                `<section class="panel"><h2>${title}</h2>${t.length ? (k === 'expectancy' ? expectancyChart(t) : analysisChart(v, t, k, secondary)) : '<div class="eq-chart-empty">No closed trades in this period.</div>'}</section>`
-        )
-        .join(
-            ''
-        )}${edgeCard(c)}</div><section class="panel eq-stat-panel"><h2>Strategy performance</h2><div class="scroll"><table><thead><tr><th>Strategy</th><th>Trades</th><th>Win rate</th><th>Net P&L</th><th>Average trade</th></tr></thead><tbody>${[...groups].map(([k, a]) => `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${((100 * a.filter(t => t.status === 'Win').length) / a.length).toFixed(1)}%</td><td>${money(statSum(a))}</td><td>${money(statSum(a) / a.length)}</td></tr>`).join('') || '<tr><td colspan="5">No closed trades.</td></tr>'}</tbody></table></div></section>`;
+    ])}<p class="eq-stat-note">${c.some(t => t.estimated) ? 'Some net results use indicative FX conversion rates. ' : ''}Gross P&L is calculated from recorded fills and may differ from broker overrides; net P&L includes recorded costs and manual overrides. R metrics include only trades with recorded initial risk. MAE, MFE and best exit require historical market prices, which are not stored in this journal.</p>${luxPerformanceCharts(c)}<section class="panel eq-stat-panel"><h2>Strategy performance</h2><div class="scroll"><table><thead><tr><th>Strategy</th><th>Trades</th><th>Win rate</th><th>Net P&L</th><th>Average trade</th></tr></thead><tbody>${[...groups].map(([k, a]) => `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${((100 * a.filter(t => t.status === 'Win').length) / a.length).toFixed(1)}%</td><td>${money(statSum(a))}</td><td>${money(statSum(a) / a.length)}</td></tr>`).join('') || '<tr><td colspan="5">No closed trades.</td></tr>'}</tbody></table></div></section>`;
 }
 let reportGroup = 'symbol',
     reportFrom = '',
@@ -2005,256 +1853,4 @@ function downloadReport() {
     a.download = 'eQuant-Trade-Journal-report.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-// Chart.js owns layout, scaling, rendering and tooltip hit testing.
-function analysisChart(values, trades, kind, secondary) {
-    const daily = kind.endsWith('daily');
-    const rows = trades.map((t, i) => ({
-        label: daily ? dateKey(t.closed) : new Date(t.closed).toLocaleString('en-GB'),
-        amount: values[i],
-        secondary: secondary?.[i]
-    }));
-    if (!daily) rows.unshift({ label: 'Period start', amount: 0, secondary: 0 });
-    return `<div class="eq-native-chart" data-kind="${kind}" data-series="${esc(JSON.stringify(rows))}"><canvas role="img" aria-label="${kind} chart"></canvas></div>`;
-}
-// Draw only the crosshair overlay; Chart.js calculates all data coordinates.
-const performanceCrosshair = {
-    id: 'performanceCrosshair',
-    afterDatasetsDraw(chart) {
-        const active = chart.getActiveElements();
-        if (!active.length) return;
-        const { ctx, chartArea: a, scales } = chart;
-        const hit = active[0],
-            element = hit.element;
-        const value = chart.getDatasetMeta(hit.datasetIndex).controller.getParsed(hit.index).y;
-        const x = element.x,
-            y = scales.y.getPixelForValue(value);
-        if (!Number.isFinite(x) || !Number.isFinite(y) || x < a.left || x > a.right || y < a.top || y > a.bottom)
-            return;
-        const css = getComputedStyle(chart.canvas);
-        const muted = css.getPropertyValue('--muted').trim() || '#888';
-        const panel = css.getPropertyValue('--panel').trim() || '#222';
-        const dataset = chart.data.datasets[hit.datasetIndex];
-        const colour = Array.isArray(dataset.backgroundColor)
-            ? dataset.backgroundColor[hit.index]
-            : dataset.borderColor;
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(a.left, a.top, a.width, a.height);
-        ctx.clip();
-        ctx.strokeStyle = muted;
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(x, a.top);
-        ctx.lineTo(x, a.bottom);
-        ctx.moveTo(a.left, y);
-        ctx.lineTo(a.right, y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = colour;
-        ctx.fill();
-        ctx.strokeStyle = panel;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.restore();
-    }
-};
-function mountAnalyticsCharts(root) {
-    for (const el of root.querySelectorAll('.eq-native-chart')) {
-        if (!window.Chart) {
-            el.textContent = 'Chart library unavailable. Check your internet connection.';
-            continue;
-        }
-        const rows = JSON.parse(el.dataset.series),
-            kind = el.dataset.kind,
-            daily = kind.endsWith('daily');
-        const css = getComputedStyle(el),
-            muted = css.getPropertyValue('--muted').trim(),
-            accent = css.getPropertyValue('--accent').trim() || '#5795ff';
-        const font = { family: css.fontFamily, size: 11, weight: '400' };
-        if (kind === 'edge') {
-            const labels = rows.map(r => r.label);
-            const chart = new Chart(el.querySelector('canvas'), {
-                type: 'bar',
-                data: {
-                    labels,
-                    datasets: [
-                        {
-                            label: 'Score',
-                            data: rows.map(r => r.value),
-                            backgroundColor: accent,
-                            borderRadius: 4,
-                            borderSkipped: false,
-                            maxBarThickness: 32
-                        }
-                    ]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    animation: false,
-                    layout: { padding: { top: 8, right: 12, bottom: 4, left: 4 } },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            titleFont: font,
-                            bodyFont: font,
-                            callbacks: { label: item => `Score: ${item.parsed.x.toFixed(2)} / 100` }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            min: 0,
-                            max: 100,
-                            grid: { color: 'rgba(128,128,128,.15)' },
-                            ticks: { color: muted, font, stepSize: 20 }
-                        },
-                        y: { grid: { display: false }, ticks: { color: muted, font, autoSkip: false } }
-                    }
-                }
-            });
-            const observer = new MutationObserver(() => {
-                if (!el.isConnected) {
-                    chart.destroy();
-                    observer.disconnect();
-                }
-            });
-            observer.observe(root, { childList: true });
-            continue;
-        }
-        const expectancy = kind === 'expectancy',
-            combined = kind === 'combined' || kind === 'combineddaily';
-        const chart = new Chart(el.querySelector('canvas'), {
-            type: daily ? 'bar' : 'line',
-            plugins: [performanceCrosshair],
-            data: {
-                labels: rows.map(r => r.label),
-                datasets: [
-                    {
-                        data: rows.map(r => r.amount),
-                        borderColor: kind === 'drawdown' ? '#ff334e' : accent,
-                        backgroundColor: daily ? rows.map(r => (r.amount < 0 ? '#ff334e' : '#00b879')) : accent,
-                        borderWidth: daily ? 0 : 1.5,
-                        pointRadius: daily ? 0 : rows.length < 45 ? 2 : 0,
-                        pointHoverRadius: 4,
-                        pointHitRadius: 8,
-                        tension: 0,
-                        maxBarThickness: 24,
-                        label: expectancy
-                            ? 'Rolling 20-trade expectancy'
-                            : combined
-                              ? daily
-                                  ? 'Net P&L'
-                                  : 'Cumulative performance'
-                              : undefined,
-                        order: 0
-                    },
-                    ...(combined
-                        ? [
-                              {
-                                  label: daily ? 'Gross P&L' : 'Realised drawdown',
-                                  data: rows.map(r => r.secondary),
-                                  borderColor: daily ? accent : '#ff334e',
-                                  backgroundColor: daily ? accent : '#ff334e',
-                                  borderWidth: daily ? 0 : 1.5,
-                                  pointRadius: daily ? 0 : rows.length < 45 ? 2 : 0,
-                                  pointHoverRadius: 4,
-                                  maxBarThickness: 24,
-                                  tension: 0
-                              }
-                          ]
-                        : []),
-                    ...(expectancy
-                        ? [
-                              {
-                                  type: 'bar',
-                                  label: 'Trade P&L',
-                                  data: rows.map(r => r.pnl),
-                                  backgroundColor: rows.map(r =>
-                                      r.pnl < 0 ? 'rgba(255,51,78,.28)' : 'rgba(0,184,121,.28)'
-                                  ),
-                                  maxBarThickness: 14,
-                                  order: 1
-                              }
-                          ]
-                        : [])
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: false,
-                layout: { padding: { top: 8, right: 10, bottom: 4, left: 4 } },
-                interaction: { mode: 'index', intersect: false },
-                plugins: {
-                    legend: { display: combined, labels: { color: muted, font, boxWidth: 12, boxHeight: 8 } },
-                    tooltip: {
-                        titleFont: font,
-                        bodyFont: font,
-                        callbacks: {
-                            label: c =>
-                                expectancy || combined ? `${c.dataset.label}: ${money(c.parsed.y)}` : money(c.parsed.y),
-                            afterBody: items =>
-                                expectancy && items.length
-                                    ? [
-                                          `${rows[items[0].dataIndex].symbol || ''} · Rolling sample: ${rows[items[0].dataIndex].count} trades`
-                                      ]
-                                    : []
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        offset: true,
-                        grid: { display: true, offset: false, color: 'rgba(128,128,128,.15)', tickLength: 4 },
-                        ticks: {
-                            font,
-                            color: muted,
-                            maxTicksLimit: 7,
-                            maxRotation: 0,
-                            autoSkip: true,
-                            padding: 3,
-                            callback: function (v) {
-                                const label = this.getLabelForValue(v);
-                                return label === 'Period start'
-                                    ? 'Start'
-                                    : daily
-                                      ? label.slice(5)
-                                      : label.split(',')[0];
-                            }
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        grace: '8%',
-                        grid: { color: ctx => (ctx.tick.value === 0 ? muted : 'rgba(128,128,128,.12)'), tickLength: 3 },
-                        ticks: {
-                            font,
-                            color: muted,
-                            maxTicksLimit: 7,
-                            padding: 4,
-                            callback: v =>
-                                new Intl.NumberFormat('en-US', {
-                                    style: 'currency',
-                                    currency: 'USD',
-                                    notation: 'compact',
-                                    maximumFractionDigits: 2
-                                }).format(v)
-                        }
-                    }
-                }
-            }
-        });
-        const observer = new MutationObserver(() => {
-            if (!el.isConnected) {
-                chart.destroy();
-                observer.disconnect();
-            }
-        });
-        observer.observe(root, { childList: true });
-    }
 }

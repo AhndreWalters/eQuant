@@ -1,255 +1,203 @@
 <div align="center">
 
-<img src="assets/images/logo.png" alt="eQuant logo" width="96" height="96">
+<img src="assets/images/logo.png" alt="eQuant logo" width="88" height="88">
 
-### eQuant
+# eQuant
 
 **Every trade, reviewed properly.**
 
-The home of the eQuant Trade Journal, a free, open-source trading journal that runs entirely in your browser, with free forex education for beginners: guides, the tools we use and a getting-started checklist.
-
-[Trade Journal source code](https://github.com/AhndreWalters/eQuant/tree/main/journal) · [Report an issue](https://github.com/AhndreWalters/eQuant/issues) · [Licence](LICENSE)
+A free, open-source trade journal that runs entirely in your browser,<br>
+plus free forex education for beginners.
 
 </div>
 
-### Contents
+## Contents
 
 <table>
   <tr>
-    <th width="252" align="left">Overview</th>
-    <th width="252" align="left">Get started</th>
-    <th width="252" align="left">Reference</th>
-    <th width="252" align="left">About</th>
+    <th width="250" align="left">Overview</th>
+    <th width="250" align="left">Get started</th>
+    <th width="250" align="left">Reference</th>
+    <th width="250" align="left">About</th>
   </tr>
   <tr>
-    <td><a href="#whats-inside">What's inside</a></td>
-    <td><a href="#get-only-the-trade-journal">Get the journal</a></td>
-    <td><a href="#project-structure">Project structure</a></td>
+    <td><a href="#overview">What's in this repository</a></td>
+    <td><a href="#get-the-journal">Get the journal</a></td>
+    <td><a href="#your-data">Your data</a></td>
     <td><a href="#credits">Credits</a></td>
   </tr>
   <tr>
     <td><a href="#features">Features</a></td>
-    <td><a href="#run-it-locally">Run it locally</a></td>
-    <td><a href="#journal-data-and-privacy">Data and privacy</a></td>
+    <td><a href="#run-locally">Run locally</a></td>
     <td><a href="#licence">Licence</a></td>
-  </tr>
-  <tr>
-    <td><a href="#licensing-at-a-glance">Licensing</a></td>
-    <td><a href="#deploy">Deploy</a></td>
-    <td><a href="#browser-support">Browser support</a></td>
-    <td><a href="#disclosure-and-risk-warning">Risk warning</a></td>
-  </tr>
-  <tr>
-    <td><a href="#built-with">Built with</a></td>
-    <td><a href="#make-the-journal-your-own">Make it your own</a></td>
     <td><a href="#contributing">Contributing</a></td>
-    <td><a href="#author">Author</a></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td><a href="#deploy">Deploy</a></td>
+    <td><a href="#host-your-own-copy">Host your own copy</a></td>
+    <td><a href="#risk-warning">Risk warning</a></td>
   </tr>
 </table>
 
-### What's inside
+## Overview
 
-- **`/`**: the eQuant homepage. One page that leads with the Trade Journal, then the tools we use, then free education.
-- **`/journal/app.html`**: the journal itself, where you log trades and review your performance.
-- **`/journal/`**: on the eQuant site this sends visitors to the homepage. In a copy of the journal hosted on its own, it's the journal's own homepage.
+<table>
+  <tr>
+    <th width="250" align="left">Path</th>
+    <th width="750" align="left">Description</th>
+  </tr>
+  <tr>
+    <td><code>/</code></td>
+    <td>The eQuant homepage: the Trade Journal, the tools we use and free education.</td>
+  </tr>
+  <tr>
+    <td><code>/journal/app.html</code></td>
+    <td>The Trade Journal.</td>
+  </tr>
+  <tr>
+    <td><code>/journal/</code></td>
+    <td>Everything the journal needs. This folder is the open-source part.</td>
+  </tr>
+</table>
 
-The homepage and the journal live in one repository. The journal is self-contained in the [`journal/`](journal) folder, and it's the open-source part of eQuant: you can download it and host it on your own.
+eQuant is a plain static site built with HTML, CSS and JavaScript. There is no build step, no server and no tracking. All paths are relative, so it runs on any static host, at the root of a domain or in a subfolder.
 
-It's a plain static site: no build step, no server code and no host-specific configuration. Every link and file path is relative, so it works at the root of a domain or inside a subfolder (like a GitHub Pages project site), on any host that serves HTML files.
+## Features
 
-### Features
+<table>
+  <tr>
+    <th width="250" align="left">Feature</th>
+    <th width="750" align="left">What it does</th>
+  </tr>
+  <tr>
+    <td><strong>Dashboard</strong></td>
+    <td>Net P&amp;L, win rate, profit factor and average win/loss, with a monthly P&amp;L calendar and a year heatmap.</td>
+  </tr>
+  <tr>
+    <td><strong>Trade log</strong></td>
+    <td>Entries, partial exits, fees, TP/SL, risk, strategy, rating, notes and chart screenshots.</td>
+  </tr>
+  <tr>
+    <td><strong>Performance</strong></td>
+    <td>Equity and drawdown, daily P&amp;L, expectancy, time of day, weekday, symbol, Trade Explorer, Edge Score and win rates.</td>
+  </tr>
+  <tr>
+    <td><strong>Accounts</strong></td>
+    <td>Live, demo and prop firm accounts with starting balances, deposits and withdrawals.</td>
+  </tr>
+  <tr>
+    <td><strong>Import and export</strong></td>
+    <td>CSV, Excel and TradingView imports, CSV exports, and full JSON backup and restore.</td>
+  </tr>
+  <tr>
+    <td><strong>Privacy</strong></td>
+    <td>No account and no server. Your journal never leaves your browser.</td>
+  </tr>
+</table>
 
-#### eQuant homepage
+## Get the journal
 
-One page, in this order:
-
-1. **Intro**: what the journal is, an "Open the journal" button and a live GBPJPY chart from TradingView.
-2. **Trade Journal**: a dashboard screenshot (tap to enlarge) and the journal's main features.
-3. **Tools**: TradingView, Blueberry Markets and Forex Factory, with partner links labelled.
-4. **Learn**: the Candlestick Trading Bible, a candlestick patterns cheat sheet to view or download, and a nine-step getting-started checklist that's saved in your browser.
-5. **Privacy** and **FAQ**.
-
-Every section uses the same building blocks (a section heading, cards and list panels), and the layout is built for phones first: cards turn into compact rows, buttons go full width and tap targets are large.
-
-#### eQuant Trade Journal
-
-- **Dashboard**: net P&L, win rate, profit factor and average win/loss, with a monthly P&L calendar, weekly totals and a full-year trading activity heatmap.
-- **Trades**: log entries and partial exits, fees, TP/SL, initial risk, strategy, rating, notes and screenshots. Filter by status, side, symbol and account.
-- **Performance**: detailed stats, cumulative performance and drawdown, daily P&L, rolling expectancy, Edge Score, and breakdowns by symbol, strategy, account, side, month or weekday. Export reports to CSV.
-- **Trading accounts**: live, demo and prop firm accounts with starting balances, deposits and withdrawals.
-- **Imports and exports**: import trades from CSV, Excel or TradingView exports; export trades, transactions and executions to CSV; full JSON backup and restore.
-- **Sample data**: generate fictional trades to explore the journal, then remove them in one click.
-- **Appearance**: dark and light themes, accent colours and a custom dashboard quote.
-- **Private by design**: no account, no server and no tracking. Your journal stays in your browser.
-
-### Licensing at a glance
-
-| Part | Licence | What you can do |
-|---|---|---|
-| **eQuant Trade Journal** (`journal/`) | [MIT](journal/LICENSE) | Use, copy, change, host and share it freely, even commercially. Keep the copyright notice and licence text. |
-| **Everything else** (the eQuant homepage: its code, design, text and images) | [All rights reserved](LICENSE) | View it here on GitHub. You can't copy, host or reuse it without written permission. |
-
-The eQuant name and logo aren't covered by the MIT License. If you host your own copy of the journal, give it your own name and logo. See [`LICENSE`](LICENSE) for the full terms.
-
-### Get only the Trade Journal
-
-The journal is free and open source under the MIT License. Everything it needs (its pages, styles, scripts and screenshots) is inside the `journal/` folder. Pick whichever way suits you.
-
-**Option 1: degit (quickest, needs [Node.js](https://nodejs.org))**
-
-Copies just the folder, without any Git history:
+The journal is MIT licensed and self-contained in the `journal/` folder.
 
 ```bash
 npx degit AhndreWalters/eQuant/journal eQuant-Trade-Journal
 ```
 
-**Option 2: Git sparse checkout**
+Without Node.js, choose **Code > Download ZIP**, unzip it and keep only the `journal` folder. The rest of the repository is all rights reserved.
 
-Downloads only the `journal/` folder but keeps it linked to this repository, so you can pull updates later with `git pull`:
+## Run locally
 
-```bash
-git clone --filter=blob:none --sparse https://github.com/AhndreWalters/eQuant.git
-cd eQuant
-git sparse-checkout set journal
-```
-
-The journal is now in `eQuant/journal`.
-
-**Option 3: Download ZIP**
-
-Click **Code → Download ZIP** on the repository page, unzip it and keep only the `journal` folder. The rest of the download is all rights reserved, so delete it.
-
-Inside the folder, `index.html` is the journal's homepage and `app.html` is the journal itself. If you only want the journal, you can link straight to `app.html`.
-
-### Run it locally
-
-Use a small local server rather than double-clicking the files. Browsers limit some features, such as saving your journal, on pages opened straight from disk.
-
-**The whole site** (from the repository folder, for working on eQuant itself), using any of these:
-
-- **Python:** `python -m http.server 8000` (on Windows, `py -m http.server 8000`), then open http://localhost:8000
-- **Node.js:** `npx serve .`, then open http://localhost:3000
-- **VS Code:** right-click `index.html` and choose **Open with Live Server** (needs the Live Server extension)
-
-From the homepage, click **Open the journal**, or go straight to `/journal/app.html`.
-
-**Only the journal** (from inside the `journal` folder):
+Serve the files from a local server. Browsers restrict storage on pages opened directly from disk.
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000 for the journal's homepage, or http://localhost:8000/app.html for the journal.
+Open <http://localhost:8000>. Run the command in the repository folder for the whole site, or in the `journal` folder for the journal on its own. `npx serve .` and the VS Code **Live Server** extension also work.
 
-### Deploy
+## Deploy
 
-eQuant works on any static web host. There's nothing to build and no settings to change.
+Upload the **contents** of the folder so that `index.html` sits at the top level. There is nothing to build or configure.
 
-The full eQuant site is all rights reserved, so the steps below are for publishing the official site. **Anyone can host their own copy of the journal**: see [Only the journal](#only-the-journal) and use the same steps with the `journal` folder.
+<table>
+  <tr>
+    <th width="250" align="left">Host</th>
+    <th width="750" align="left">Steps</th>
+  </tr>
+  <tr>
+    <td><strong>GitHub Pages</strong></td>
+    <td>Settings &gt; Pages &gt; Deploy from a branch &gt; <code>main</code> and <code>/ (root)</code></td>
+  </tr>
+  <tr>
+    <td><strong>Vercel</strong></td>
+    <td>Import the repository, framework preset <strong>Other</strong>, no build command</td>
+  </tr>
+  <tr>
+    <td><strong>Cloudflare Pages</strong></td>
+    <td>Connect the repository or upload the folder, no build command, output <code>/</code></td>
+  </tr>
+  <tr>
+    <td><strong>InfinityFree / FTP</strong></td>
+    <td>Upload into the public folder (<code>htdocs</code>), keeping the folder structure</td>
+  </tr>
+</table>
 
-Upload the **contents** of the repository (not the folder that contains them), so `index.html` sits at the top level of the site.
+## Host your own copy
 
-#### GitHub Pages
+1. **Use your own name and logo.** The MIT License does not cover the eQuant name or logo. Replace `journal/assets/images/logo.png` and the name in `journal/index.html` and `journal/app.html`.
+2. **Serve the journal from the top level of its own site**, or rename the `journal` folder. On the eQuant site, `journal/index.html` redirects to the main homepage.
+3. **Bump the `?v=` number** on the `<link>` and `<script>` tags after editing CSS or JavaScript, so visitors receive the new files.
+4. **Keep `journal/LICENSE`** and the [credits](#credits).
 
-1. In the repository, go to **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**, then select `main` and `/ (root)` and click **Save**.
-3. After a minute the site is live at `https://ahndrewalters.github.io/eQuant/`.
+## Your data
 
-#### Vercel
+Trades, screenshots and settings are stored in your browser using IndexedDB. There is no account, and nothing is sent to a journal server.
 
-1. In Vercel, click **Add New → Project** and import the repository.
-2. Leave the framework preset as **Other** and the build settings empty, then click **Deploy**.
+- Your journal belongs to one browser on one device. Clearing site data or using private browsing can delete it, so export a JSON backup regularly from **Settings > Data & Backups**.
+- To move to another device, export a backup and import it there. Importing replaces the journal in that browser.
+- The journal loads Chart.js and SheetJS from jsDelivr, symbol logos from TradingView and exchange rates from Frankfurter. None of these receive your journal.
 
-#### Cloudflare Pages
+Supported in current versions of Chrome, Edge, Firefox and Safari, on desktop and mobile.
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages**.
-2. Connect the repository, or choose **Upload assets** and upload the folder.
-3. Leave the build command empty and the output directory as `/`.
+## Licence
 
-#### InfinityFree (or any host with a file manager or FTP)
+<table>
+  <tr>
+    <th width="250" align="left">Part</th>
+    <th width="750" align="left">Licence</th>
+  </tr>
+  <tr>
+    <td><strong>eQuant Trade Journal</strong> (<code>journal/</code>)</td>
+    <td><a href="journal/LICENSE">MIT</a>. Use, modify, host and share it freely, keeping the notice.</td>
+  </tr>
+  <tr>
+    <td><strong>Everything else</strong></td>
+    <td><a href="LICENSE">All rights reserved</a>. View only.</td>
+  </tr>
+</table>
 
-1. Open the host's **File Manager** (or connect with FTP) and go into the public folder. On InfinityFree this is `htdocs`.
-2. Delete any placeholder page the host put there, such as `index2.html`.
-3. Upload the contents of the repository into that folder, keeping the `assets`, `css`, `js` and `journal` folders as they are.
-4. Check that every file uploaded completely, especially the images. File names are case-sensitive, so keep them lowercase.
+© 2026 Ahndre Walters. TradingView, Blueberry Markets and Forex Factory are trademarks of their respective owners. Chart.js is MIT licensed and SheetJS Community Edition is Apache-2.0 licensed.
 
-#### Your own domain
+## Credits
 
-Every host above lets you connect a domain you own from its dashboard (look for **Custom domain** or **Domains**). Because all paths are relative, nothing in the code needs to change when the address changes.
+- The Edge Score calculation and Performance chart designs are adapted from LuxAlgo's open-source [Trade Journal](https://github.com/LuxAlgo/trade-journal) under the MIT License. eQuant is not affiliated with or endorsed by LuxAlgo. The notices are kept in `journal/js/app.js` and `journal/js/perf-charts.js`.
+- Icons from [Lucide](https://lucide.dev) (ISC License).
 
-#### Only the journal
+## Contributing
 
-This part is open to everyone. Upload the **contents** of the `journal` folder, so `index.html` and `app.html` sit at the top level of the site. The steps are the same as above, on any of these hosts. Then follow [Make the journal your own](#make-the-journal-your-own).
+Bug reports and ideas are welcome. [Open an issue](https://github.com/AhndreWalters/eQuant/issues) and include your browser and device.
 
-### Make the journal your own
+Pull requests should keep to plain HTML, CSS and JavaScript, with no build step and nothing that sends a user's journal off their device.
 
-If you host your own copy of the journal, change these first:
+## Risk warning
 
-- **Name and logo (required):** the MIT License doesn't cover the eQuant name or logo, so replace them. Swap `journal/assets/images/logo.png` for your own square PNG (it's used for the browser tab icon, the header, the footer and the loading screen), and change the name in `journal/index.html` (homepage) and `journal/app.html` (page title, loading screen and footer).
-- **Links:** in `journal/index.html`, update the GitHub links and the "eQuant homepage" link in the footer to point to your own pages, or remove them.
-- **Folder name:** if the journal's page is served from a folder named `journal` (for example `yoursite.com/journal/`), `journal/index.html` sends visitors one level up, because that's how the eQuant site uses it. Serve the journal from the top level of its own site, or rename the folder, to keep the journal's homepage.
-- **Screenshots:** the homepage screenshots are in `journal/assets/images/`. They show fictional sample data.
-- **After editing CSS or JavaScript:** bump the `?v=` number on the `<link>` and `<script>` tags in `journal/index.html` and `journal/app.html`, so visitors get the new files instead of cached ones.
+Some links on the homepage are referral links, and eQuant may earn a reward at no extra cost to you. eQuant is not a broker or financial adviser, and nothing here is financial advice.
 
-Keep `journal/LICENSE` (the MIT licence notice) and the credits below in your copy.
+Trading forex and CFDs carries a high level of risk, and you can lose more than your deposit. Journal figures may differ from broker statements, and past performance does not guarantee future results. Screenshots show fictional demo data.
 
-### Journal data and privacy
+<div align="center">
 
-Trades, screenshots and settings are stored in your browser using IndexedDB. Nothing is sent to a journal server, and there is no account or login.
+Made by **Ahndre Walters** · [GitHub](https://github.com/AhndreWalters) · [LinkedIn](https://www.linkedin.com/in/ahndre-walters/)
 
-- **Your data stays on one device.** It belongs to one browser profile, at one web address. Clearing site data, private browsing, storage eviction or device failure can delete it.
-- **Export a JSON backup regularly** from **Settings → Data & Backups**. Backups contain your journal in readable form, so keep them private.
-- **Moving to another device, browser or web address?** Export a JSON backup on the old one, then import it on the new one from **Settings → Data & Backups**. This includes moving from an older address of the journal.
-- **Several tabs open?** Saving in one tab refreshes the others automatically, so one tab never overwrites another.
-
-The journal loads a few resources from the internet:
-
-- **Chart.js** (jsDelivr) for Performance charts
-- **SheetJS** (jsDelivr) for spreadsheet imports
-- **Symbol logos** from TradingView
-- **Historical exchange rates** from Frankfurter, to convert non-USD P&L
-
-These services may receive ordinary network information and the requested symbols or currency/date parameters. They never receive your journal. If a rate can't be fetched, an indicative rate is used and the trade is marked as estimated.
-
-The homepage saves your checklist progress in your browser too. It has no tracking scripts; the live chart is embedded from TradingView, which may receive ordinary network information.
-
-### Browser support
-
-Works in current versions of Chrome, Edge, Firefox and Safari, on desktop and mobile. JavaScript must be turned on, and the journal needs browser storage (IndexedDB), which private or incognito windows may clear when they close.
-
-### Built with
-
-- Plain HTML, CSS and JavaScript. No frameworks, no build step and no tracking scripts.
-- System fonts, and the [TradingView](https://www.tradingview.com/widget/) advanced chart widget for the live GBPJPY chart on the homepage.
-- [Chart.js](https://www.chartjs.org) for charts and [SheetJS](https://sheetjs.com) for spreadsheet imports in the journal.
-
-### Contributing
-
-Bug reports and ideas are welcome. [Open an issue](https://github.com/AhndreWalters/eQuant/issues) describing what happened, what you expected, and your browser and device.
-
-Pull requests are welcome too. Please keep changes in the same style: plain HTML, CSS and JavaScript with no build step, and nothing that sends a user's journal off their device. By opening a pull request, you agree that your contribution may be used in eQuant: under the MIT License if it's in `journal/`, and by the copyright holder for anything outside it.
-
-### Credits
-
-The Edge Score calculation is adapted from code by LuxAlgo Global, LLC, used under the MIT License. Its copyright notice is kept in `journal/js/app.js`.
-
-Report icons use [Lucide](https://lucide.dev) icon geometry (ISC License).
-
-### Licence
-
-eQuant is © 2026 Ahndre Walters.
-
-- **eQuant Trade Journal** (everything in [`journal/`](journal)): free and open source under the [MIT License](journal/LICENSE).
-- **Everything else** in this repository: all rights reserved. It's published for viewing only and may not be copied, hosted or reused without written permission.
-
-The eQuant name and logo aren't licensed for use in other projects. Third-party libraries, logos and trademarks (including TradingView, Blueberry Markets and Forex Factory) remain subject to their own terms. Chart.js is MIT licensed and SheetJS Community Edition is Apache-2.0 licensed. See [`LICENSE`](LICENSE) for the full terms.
-
-### Disclosure and risk warning
-
-Some links on the homepage are referral links. If you sign up through them, eQuant may earn a reward at no extra cost to you, and new TradingView users get $15 off their first paid plan. eQuant is independently operated and is not a broker or financial adviser.
-
-Trading forex and CFDs carries a high level of risk and may not be suitable for everyone. You can lose more than your initial deposit. Everything here is for educational purposes only and is not financial advice. Calculated journal performance may differ from broker statements, and past performance does not guarantee future results.
-
-### Author
-
-Made by **Ahndre Walters**. [GitHub](https://github.com/AhndreWalters) · [LinkedIn](https://www.linkedin.com/in/ahndre-walters/)
+</div>

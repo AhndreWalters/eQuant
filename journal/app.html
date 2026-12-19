@@ -12,7 +12,7 @@
                 document.documentElement.dataset.startTheme = localStorage.getItem('equantdb-theme') === 'light' ? 'light' : 'dark';
             } catch {}
         </script>
-        <link rel="stylesheet" href="./css/journal.css?v=community-20261218">
+        <link rel="stylesheet" href="./css/journal.css?v=community-20261219h">
     </head>
     <body>
         <script>
@@ -40,7 +40,6 @@
                     <button class="balance-total" onclick="settings('Trading Accounts')" title="All trading accounts · USD" aria-label="Account balance in USD">
                         <strong id="header-total">$0.00</strong>
                     </button>
-                    <div class="balance-part"><small>Net Deposits</small><span id="header-cash">$0.00</span></div>
                     <div class="balance-part"><small>Realised P&amp;L</small><span id="header-pnl">$0.00</span></div>
                 </div>
                 <nav>
@@ -67,8 +66,9 @@
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
         <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-        <script src="./js/app.js?v=community-20261218"></script>
-        <script src="./js/import.js?v=community-20261218"></script>
-        <script src="./js/local.js?v=community-20261218"></script>
+        <script src="./js/app.js?v=community-20261219h"></script>
+        <script src="./js/perf-charts.js?v=community-20261219h"></script>
+        <script src="./js/import.js?v=community-20261219h"></script>
+        <script src="./js/local.js?v=community-20261219h"></script>
     </body>
 </html>

@@ -22,17 +22,48 @@
     matchMedia('(min-width: 981px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
     // Dialogs
-    const openDialog = dialog => {
-        dialog.showModal();
+    // Enlarged images open fitted to the screen and are never stretched past their real
+    // size (no blur). When the image is larger than the screen, tapping it toggles actual
+    // size (every pixel sharp, pan to look around) and back to fit.
+    const sizeLightbox = dialog => {
         const media = dialog.querySelector('.lightbox-media');
+        const img = media.querySelector('img');
+        const hint = dialog.querySelector('.lightbox-hint');
+        if (!img.naturalWidth) return;
+        dialog.classList.remove('is-wide', 'is-actual');
+        img.style.width = '';
+        const fits = img.naturalWidth <= media.clientWidth - 32 && img.naturalHeight <= window.innerHeight - 110;
+        dialog.classList.toggle('can-zoom', !fits);
+        if (hint) hint.textContent = fits ? '' : 'Tap the image for full size.';
         media.scrollLeft = 0;
         media.scrollTop = 0;
+    };
+    const toggleActual = (dialog, e) => {
+        if (!dialog.classList.contains('can-zoom')) return;
+        const media = dialog.querySelector('.lightbox-media');
+        const img = media.querySelector('img');
+        const hint = dialog.querySelector('.lightbox-hint');
+        const box = img.getBoundingClientRect();
+        // Keep the tapped spot in view when zooming in.
+        const fx = Math.min(Math.max((e.clientX - box.left) / box.width, 0), 1);
+        const fy = Math.min(Math.max((e.clientY - box.top) / box.height, 0), 1);
+        const actual = dialog.classList.toggle('is-actual');
+        if (hint) hint.textContent = actual ? 'Drag or scroll to look around. Tap to fit.' : 'Tap the image for full size.';
+        media.scrollLeft = actual ? Math.max(0, img.naturalWidth * fx - media.clientWidth / 2) : 0;
+        media.scrollTop = actual ? Math.max(0, img.naturalHeight * fy - media.clientHeight / 2) : 0;
+    };
+    const openDialog = dialog => {
+        dialog.showModal();
+        const img = dialog.querySelector('.lightbox-media img');
+        if (img.complete) sizeLightbox(dialog);
+        else img.addEventListener('load', () => sizeLightbox(dialog), { once: true });
     };
     document.querySelectorAll('dialog.lightbox').forEach(dialog => {
         dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', e => {
             if (e.target === dialog || e.target.classList.contains('lightbox-media')) dialog.close();
         });
+        dialog.querySelector('.lightbox-media img').addEventListener('click', e => toggleActual(dialog, e));
     });
 
     // Tap a screenshot to see it full size

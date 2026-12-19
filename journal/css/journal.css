@@ -3099,7 +3099,7 @@ body .report-toolbar .report-fields input {
 }
 
 .account-funding-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .account-broker {
     display: block;
@@ -3406,4 +3406,276 @@ body.light .win-rate-counts .breakeven-count .outcome-letter {
 .win-rate-counts .outcome-letter,
 body.light .win-rate-counts .breakeven-count .outcome-letter {
     color: inherit !important;
+}
+
+/* ---------- Performance charts (design adapted from LuxAlgo Trade Journal, MIT) ---------- */
+body {
+    --profit: #0ca30c;
+    --profit-fill: #0ca30c;
+    --loss: #d03b3b;
+    --gridline: #26272b;
+    --baseline: #3a3b40;
+}
+body.light {
+    --profit: #006300;
+    --profit-fill: #0ca30c;
+    --loss: #d03b3b;
+    --gridline: #e8e8ea;
+    --baseline: #c8c8cc;
+}
+.lux-gauges {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 18px 12px 14px;
+    border-radius: 16px;
+}
+.lux-gauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+}
+.lux-gauge svg {
+    width: 112px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+.lux-gauge strong {
+    margin-top: -22px;
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.lux-gauge span {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.lux-gauge small {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+    .lux-gauges {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 18px;
+    }
+}
+.eq-analysis-charts .lux-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 30px;
+    margin: 0 4px 8px;
+    flex-wrap: wrap;
+}
+.eq-analysis-charts .lux-heading h2 {
+    margin: 0;
+    min-height: 0;
+}
+.lux-side {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.lux-side strong {
+    font-size: 15px;
+}
+.lux-side select {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+.lux-subhead {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 4px 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.lux-scatter-panel canvas {
+    cursor: default;
+}
+
+/* Uniform card geometry: every Performance card is the same height, the plot
+   fills whatever the header and sub-panes leave, so edges and baselines align. */
+.eq-analysis-charts {
+    grid-auto-rows: auto;
+    gap: 16px;
+}
+.eq-analysis-charts > .panel {
+    height: 468px;
+    padding: 16px 16px 12px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.eq-analysis-charts > .panel > .eq-native-chart,
+.eq-analysis-charts > .panel > .eq-chart-empty {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+}
+.eq-analysis-charts > .panel > .eq-native-chart.lux-pane-sub {
+    flex: 0 0 118px;
+}
+.eq-analysis-charts .lux-heading,
+.eq-analysis-charts .edge-heading {
+    flex: 0 0 auto;
+    min-height: 32px;
+    margin: 0 0 10px;
+    padding: 0;
+}
+.lux-side b {
+    font-weight: 600;
+}
+.lux-subhead {
+    flex: 0 0 auto;
+    margin: 8px 0 0;
+}
+@media (max-width: 700px) {
+    .eq-analysis-charts > .panel {
+        height: 400px;
+        padding: 12px 12px 10px;
+    }
+    .eq-analysis-charts > .panel > .eq-native-chart.lux-pane-sub {
+        flex-basis: 100px;
+    }
+}
+
+/* Even breathing room on all four sides of every Performance card
+   (bottom is 3px less because axis labels carry their own line spacing). */
+.eq-analysis-charts > .panel {
+    padding: 16px 16px 13px;
+}
+.eq-analysis-charts .lux-heading,
+.eq-analysis-charts .edge-heading {
+    min-height: 24px;
+    margin: 0 0 12px;
+    align-items: center;
+}
+.eq-analysis-charts .lux-heading h2,
+.eq-analysis-charts .edge-heading h2 {
+    line-height: 24px;
+}
+@media (max-width: 700px) {
+    .eq-analysis-charts > .panel {
+        padding: 12px;
+    }
+}
+
+/* Account type badge in the Trades table (Demo, Live, Funded…). */
+.trade-account-meta .trade-account-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border: 1px solid color-mix(in srgb, var(--muted) 55%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--muted) 8%, transparent);
+    color: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    opacity: 0.9;
+}
+.trade-account-meta {
+    align-items: center;
+}
+
+/* Inline legend for cards that overlay two series on one plot. */
+.lux-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 6px;
+    white-space: nowrap;
+}
+.lux-key i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.lux-key .lux-key-bar {
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--profit-fill) 50%, var(--loss) 50%) !important;
+}
+
+/* Three cards per row on wide screens, two on laptops/tablets, one on phones. */
+.eq-analysis-charts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.eq-analysis-charts > .panel {
+    height: 400px;
+}
+.eq-analysis-charts .lux-side {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+.lux-scatter-panel .lux-side select {
+    padding: 3px 6px;
+    max-width: 104px;
+}
+@media (max-width: 1200px) {
+    .eq-analysis-charts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 700px) {
+    .eq-analysis-charts {
+        grid-template-columns: 1fr;
+    }
+    .eq-analysis-charts > .panel {
+        height: 360px;
+    }
+}
+/* Win Rates card: four gauges in a 2 x 2 grid filling the card. */
+.lux-gauge-grid {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: center;
+}
+.lux-gauge-grid .lux-gauge svg {
+    width: 120px;
+}
+.eq-analysis-charts .lux-heading {
+    flex-wrap: nowrap;
+}
+.eq-analysis-charts .lux-heading h2 {
+    white-space: nowrap;
+}
+.eq-analysis-charts .lux-side {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    min-width: 0;
+}
+.lux-scatter-panel .lux-side select {
+    width: auto;
+    max-width: 100px;
+    font-size: 12px;
 }

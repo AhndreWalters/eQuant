@@ -92,7 +92,6 @@ function renderHeader() {
     const pnl = data.trades.map(calc).reduce((sum, t) => sum + t.pnl, 0);
     for (const [id, value] of [
         ['header-total', cash + pnl + data.settings.accounts.reduce((sum, a) => sum + startingBalance(a), 0)],
-        ['header-cash', cash],
         ['header-pnl', pnl]
     ]) {
         $(id).textContent = hidden ? '••••••' : money(value);
@@ -154,7 +153,7 @@ async function removeAvatar() {
     if (await change(d => delete d.preferences.avatar)) settings('Local Profile');
 }
 function fitHeaderAmounts() {
-    for (const id of ['header-total', 'header-cash', 'header-pnl']) {
+    for (const id of ['header-total', 'header-pnl']) {
         const el = $(id);
         if (!el) continue;
         el.style.fontSize = '';

@@ -14,13 +14,14 @@
     <meta name="theme-color" content="#0c0d0f">
     <link rel="icon" type="image/png" href="./assets/images/logo.png">
     <link rel="apple-touch-icon" href="./assets/images/logo.png">
-    <link rel="stylesheet" href="./css/style.css?v=home-20261219k">
+    <link rel="stylesheet" href="./css/style.css?v=home-20261219u">
 </head>
 <body>
+    <!-- Icons: Lucide (https://lucide.dev), ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
-        <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-        <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
         <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
         <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
     </svg>
@@ -38,8 +39,8 @@
                 <a href="#faq">FAQ</a>
             </nav>
             <div class="nav-cta">
-                <a class="btn btn-primary btn-sm" href="./journal/app.html"><span><span class="long">Open </span>Journal</span><svg><use href="#i-arrow"/></svg></a>
-                <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+                <a class="btn btn-primary btn-sm" href="./journal/app.html"><img class="btn-logo" src="./assets/images/logo.png" alt="" width="20" height="20"><span><span class="long">Open </span>Journal</span></a>
+                <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button>
             </div>
         </div>
         <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
@@ -51,7 +52,7 @@
                     <a href="#privacy"><span class="menu-num">04</span><span class="menu-text"><strong>Privacy</strong><small>Where your journal is stored</small></span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
                     <a href="#faq"><span class="menu-num">05</span><span class="menu-text"><strong>FAQ</strong><small>Quick answers</small></span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
                 </div>
-                <a class="btn btn-primary menu-cta" href="./journal/app.html"><span>Open Journal</span><svg><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-primary menu-cta" href="./journal/app.html"><img class="btn-logo" src="./assets/images/logo.png" alt="" width="20" height="20"><span>Open Journal</span></a>
                 <div class="menu-foot">
                     <span>Made by Ahndre Walters</span>
                     <div class="social">
@@ -69,13 +70,11 @@
         <section class="hero">
             <div class="wrap hero-grid">
                 <div class="hero-copy">
-                    <div class="hero-brand"><img src="./assets/images/logo.png" alt="" width="44" height="44"><span>eQuant</span></div>
                     <span class="tag tag-accent">Free · Open Source Trade Journal</span>
                     <h1>Every Trade, <span class="grad">Reviewed Properly.</span></h1>
                     <p class="lede">The eQuant Trade Journal runs entirely in your browser. Log your trades, add screenshots and notes, and see what is really working.</p>
                     <div class="actions">
-                        <a class="btn btn-primary" href="./journal/app.html"><span>Open Journal</span><svg><use href="#i-arrow"/></svg></a>
-                        <a class="btn" href="#journal">See What's Inside</a>
+                        <a class="btn btn-primary" href="./journal/app.html"><img class="btn-logo" src="./assets/images/logo.png" alt="" width="20" height="20"><span>Open Journal</span></a>
                     </div>
                 </div>
                 <div class="hero-chart" aria-label="Interactive Blueberry GBPJPY chart from TradingView">
@@ -117,41 +116,35 @@
                 <div class="section-head">
                     <span class="eyebrow">Trade Journal</span>
                     <h2>Everything You Need To Learn From Your Trades.</h2>
-                    <p>No spreadsheets, no subscription and no account. Try it with sample trades first, then clear them in one click.</p>
+                    <p>No spreadsheets, no subscription and no account. Everything stays in your browser.</p>
                 </div>
 
-                <figure class="shot">
-                    <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-                    <img data-zoom src="./journal/assets/images/dashboard.png" width="1920" height="1102" alt="eQuant Trade Journal dashboard showing net P&amp;L, win rate, profit factor and a monthly P&amp;L calendar, filled with sample trades">
-                    <span class="zoom-hint" aria-hidden="true"><svg><use href="#i-zoom"/></svg>Tap to enlarge</span>
-                </figure>
-
-                <div class="grid">
-                    <article class="card card-text">
-                        <h3>Dashboard</h3>
-                        <p>Net P&amp;L, win rate, profit factor and average win/loss, with a P&amp;L calendar, weekly totals and a year heatmap.</p>
-                    </article>
-                    <article class="card card-text">
-                        <h3>Detailed Trade Log</h3>
-                        <p>Partial exits, fees, TP/SL, risk, strategy, rating, notes and chart screenshots on every trade.</p>
-                    </article>
-                    <article class="card card-text">
-                        <h3>Performance Analytics</h3>
-                        <p>Equity and drawdown, rolling expectancy and an Edge Score, broken down by symbol, strategy or weekday.</p>
-                    </article>
-                    <article class="card card-text">
-                        <h3>Every Account</h3>
-                        <p>Live, demo and prop firm accounts with deposits and withdrawals, so your numbers match your balance.</p>
-                    </article>
-                    <article class="card card-text">
-                        <h3>Imports &amp; Backups</h3>
-                        <p>Bring your history from CSV, Excel or TradingView. Export to CSV or take a full JSON backup.</p>
-                    </article>
-                    <article class="card card-text">
-                        <h3>Open Source</h3>
-                        <p>MIT licensed. Read the code or suggest improvements.</p>
-                        <a class="card-link" href="https://github.com/AhndreWalters/eQuant/tree/main/journal" target="_blank" rel="noopener noreferrer">View On GitHub<svg><use href="#i-ext"/></svg></a>
-                    </article>
+                <div class="journal-layout">
+                    <!-- Overlapping screenshots: dashboard at the back, equity chart and trade log in front. -->
+                    <div class="shot-stack">
+                        <figure class="shot shot-main">
+                            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <img data-zoom src="./journal/assets/images/dashboard.png" width="1919" height="966" alt="eQuant Trade Journal dashboard showing net P&amp;L, win rate, profit factor, average win/loss and a monthly P&amp;L calendar, filled with demo trades">
+                            <span class="zoom-hint" aria-hidden="true"><svg><use href="#i-zoom"/></svg>Tap to enlarge</span>
+                        </figure>
+                        <figure class="shot shot-float shot-equity">
+                            <img data-zoom src="./journal/assets/images/performance.png" width="607" height="436" loading="lazy" alt="Equity and drawdown chart over a year of demo trades">
+                            <span class="zoom-hint" aria-hidden="true"><svg><use href="#i-zoom"/></svg>Tap to enlarge</span>
+                        </figure>
+                        <figure class="shot shot-float shot-trades">
+                            <img data-zoom src="./journal/assets/images/trades.png" width="1858" height="604" loading="lazy" alt="Trades page listing demo forex trades with account type, side, status, quantity, entry, exit, duration, commission and P&amp;L">
+                            <span class="zoom-hint" aria-hidden="true"><svg><use href="#i-zoom"/></svg>Tap to enlarge</span>
+                        </figure>
+                    </div>
+                    <p class="shot-note">Screenshots show fictional demo data, not real trading results.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-num">01</span><div><h3>Dashboard</h3><p>Net P&amp;L, win rate, profit factor and average win/loss, with a P&amp;L calendar, weekly totals and a year heatmap.</p></div></li>
+                        <li><span class="feature-num">02</span><div><h3>Detailed Trade Log</h3><p>Partial exits, fees, TP/SL, risk, strategy, rating, notes and chart screenshots on every trade.</p></div></li>
+                        <li><span class="feature-num">03</span><div><h3>Performance Analytics</h3><p>Equity and drawdown, rolling expectancy and an Edge Score, broken down by symbol, strategy or weekday.</p></div></li>
+                        <li><span class="feature-num">04</span><div><h3>Every Account</h3><p>Live, demo and prop firm accounts with deposits and withdrawals, so your numbers match your balance.</p></div></li>
+                        <li><span class="feature-num">05</span><div><h3>Imports &amp; Backups</h3><p>Bring your history from CSV, Excel or TradingView. Export to CSV or take a full JSON backup.</p></div></li>
+                        <li><span class="feature-num">06</span><div><h3>Open Source</h3><p>MIT licensed. Read the code or suggest improvements.</p><a class="card-link" href="https://github.com/AhndreWalters/eQuant/tree/main/journal" target="_blank" rel="noopener noreferrer">View On GitHub<svg><use href="#i-ext"/></svg></a></div></li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -168,7 +161,7 @@
                     <a class="card" href="https://www.tradingview.com/pricing/?share_your_love=Ahndre" rel="noopener noreferrer sponsored" target="_blank">
                         <div class="card-media"><img src="./assets/images/tradingview.png" alt="" width="44" height="44"></div>
                         <h3>TradingView <span class="tag">Referral Link</span></h3>
-                        <p>Charts and analysis tools. Start free, and if you sign up through our link you get $15 off your first paid plan.</p>
+                        <p>Charts and analysis tools. Start free. If you sign up through our link and later buy a paid plan, TradingView gives you a $15 coupon.</p>
                         <span class="card-link">Sign Up Free<svg><use href="#i-ext"/></svg></span>
                     </a>
                     <a class="card" href="https://portal.blueberrymarkets.com/rc/up4852xppt" rel="noopener noreferrer sponsored" target="_blank">
@@ -178,7 +171,7 @@
                         <span class="card-link">Open Account<svg><use href="#i-ext"/></svg></span>
                     </a>
                     <a class="card" href="https://www.forexfactory.com" rel="noopener noreferrer" target="_blank">
-                        <div class="card-media"><img src="./assets/images/forex-factory.png" alt="" width="44" height="44"></div>
+                        <div class="card-media icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></div>
                         <h3>Forex Factory <span class="tag">Free</span></h3>
                         <p>An economic calendar showing the news releases that move the market, so nothing catches you out.</p>
                         <span class="card-link">View Calendar<svg><use href="#i-ext"/></svg></span>
@@ -228,7 +221,7 @@
                         <label class="check"><input type="checkbox" data-step="02" aria-label="Mark Set Up TradingView complete"></label>
                         <details>
                             <summary>Set Up TradingView<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Create a free account through <a href="https://www.tradingview.com/pricing/?share_your_love=Ahndre" rel="noopener noreferrer sponsored" target="_blank">our referral link</a> and stay on the free Basic plan while you learn. If you upgrade later, buy on the TradingView website, not in the app, so the discount applies.</p></div>
+                            <div class="row-body"><p>Create a free account through <a href="https://www.tradingview.com/pricing/?share_your_love=Ahndre" rel="noopener noreferrer sponsored" target="_blank">our referral link</a> and stay on the free Basic plan while you learn. If you upgrade later, buy on the TradingView website, not in the app, so the referral reward applies.</p></div>
                         </details>
                     </div>
                     <div class="row">
@@ -307,8 +300,9 @@
                     <div class="row row-static"><span>Chart.js &amp; SheetJS Libraries</span><span class="tag">From CDN</span></div>
                     <div class="row row-static"><span>Symbol Logos (TradingView)</span><span class="tag">Symbol Only</span></div>
                     <div class="row row-static"><span>Exchange Rates (Frankfurter)</span><span class="tag">Currency &amp; Date</span></div>
+                    <div class="row row-static"><span>Live Chart On This Page (TradingView)</span><span class="tag">From TradingView</span></div>
                     <div class="row row-static"><span>Your Journal, To Any Server</span><span class="tag tag-warn">Never</span></div>
-                    <p class="panel-foot">Clearing site data or using private browsing can erase your journal, so export a backup regularly.</p>
+                    <p class="panel-foot">Clearing site data or using private browsing can erase your journal, so export a backup regularly. The live chart is embedded from TradingView, which may set its own cookies, and like any website our host may keep standard server logs such as IP addresses. eQuant uses no analytics or ads.</p>
                 </div>
             </div>
         </section>
@@ -330,7 +324,7 @@
                     <div class="row">
                         <details>
                             <summary>Can I Move My Journal To Another Device?<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Yes. Export a JSON backup from Settings → Data &amp; Backups and import it on the other device. Keep backups private, as they contain your journal in readable form.</p></div>
+                            <div class="row-body"><p>Yes. Export a JSON backup from Settings &gt; Data &amp; Backups and import it on the other device. Keep backups private, as they contain your journal in readable form.</p></div>
                         </details>
                     </div>
                     <div class="row">
@@ -373,11 +367,11 @@
             </div>
 
             <div class="legal">
-                <p><strong>Risk Warning:</strong> Leveraged forex and CFDs carry a high risk of loss and are not suitable for everyone. You may lose all funds committed to trading. Demo results do not predict live results, and journal figures may differ from broker statements. eQuant provides general education and a journaling tool only, not financial advice. Screenshots show fictional sample data.</p>
+                <p><strong>Risk Warning:</strong> Leveraged forex and CFDs carry a high risk of loss and are not suitable for everyone. You may lose all funds committed to trading. Demo results do not predict live results, and journal figures may differ from broker statements. eQuant provides general education and a journaling tool only, not financial advice. Screenshots show fictional demo data.</p>
                 <details>
                     <summary>Full Disclosures<span class="plus" aria-hidden="true"></span></summary>
                     <div class="legal-body">
-                        <p><strong>Independence And Commercial Interests:</strong> eQuant is independently operated and is not a broker or agent of any listed provider. We participate in Blueberry’s affiliate programme and may receive compensation for qualifying referrals. New TradingView users who buy their first paid plan through our referral link get $15 off, and we receive a $15 reward. No purchase, deposit or live trade is required to use eQuant. Blueberry does not assess your individual circumstances in its general dealings; its information is not a personal suitability recommendation. Our views are our own and are not approved or endorsed by Blueberry or TradingView.</p>
+                        <p><strong>Independence And Commercial Interests:</strong> eQuant is independently operated and is not a broker or agent of any listed provider. We participate in Blueberry’s affiliate programme and may receive compensation for qualifying referrals. When a new TradingView user signs up through our referral link and buys a first paid plan, TradingView gives them a $15 coupon and gives us a $15 reward. No purchase, deposit or live trade is required to use eQuant. Blueberry does not assess your individual circumstances in its general dealings; its information is not a personal suitability recommendation. Our views are our own and are not approved or endorsed by Blueberry or TradingView.</p>
                         <p><strong>Eligibility:</strong> Broker-related resources are intended for adults aged 18 or older in jurisdictions where access and promotion are lawful. Check provider eligibility, local law, fees and risk disclosures before opening any account. We do not accept client funds or access trading accounts.</p>
                         <p><strong>External Links:</strong> eQuant never asks for account credentials or payment information. External websites and hosting providers have their own terms and privacy practices.</p>
                         <p><strong>Official Policies:</strong> <a href="https://blueberrymarkets.com/legal-documents/" rel="noopener noreferrer" target="_blank">Blueberry legal documents</a> · <a href="https://www.tradingview.com/policies/#referral_program_rules" rel="noopener noreferrer" target="_blank">TradingView referral rules</a> · <a href="https://www.tradingview.com/partner-rules/" rel="noopener noreferrer" target="_blank">TradingView partner rules</a></p>
@@ -413,6 +407,6 @@
         </div>
     </dialog>
 
-    <script src="./js/main.js?v=home-20261219k"></script>
+    <script src="./js/main.js?v=home-20261219n"></script>
 </body>
 </html>
