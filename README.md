@@ -146,7 +146,7 @@ Upload the **contents** of the folder so that `index.html` sits at the top level
 ## Host your own copy
 
 1. **Use your own name and logo.** The MIT License does not cover the eQuant name or logo. Replace the logo files in `journal/assets/images/` (`logo.svg`, `logo.png`, `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`) and the name in `journal/index.html` and `journal/app.html`.
-2. **Serve the journal from the top level of its own site**, or rename the `journal` folder. On the eQuant site, `journal/index.html` redirects to the main homepage.
+2. **The journal has no homepage of its own.** In a folder named `journal`, `journal/index.html` sends visitors to the main homepage one level up; anywhere else it opens the journal (`app.html`).
 3. **Bump the `?v=` number** on the `<link>` and `<script>` tags after editing CSS or JavaScript, so visitors receive the new files.
 4. **Keep `journal/LICENSE`** and the [credits](#credits).
 
