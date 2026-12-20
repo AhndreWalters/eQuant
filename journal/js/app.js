@@ -606,7 +606,7 @@ function clearDay() {
     page('Trades');
 }
 function trades(m) {
-    m.innerHTML = `<div class="top"><div><h1>Trades</h1><p><span id="tradecount"></span></p></div><button class="primary" onclick="addTrade()">+ Add trade</button></div>${selectedDay ? `<div class="date-filter">Trading day: ${esc(selectedDay)} <button onclick="clearDay()">Clear date ×</button></div>` : ''}<div class="report-toolbar trades-toolbar"><div class="trade-extremes" id="trade-extremes"></div><div class="report-fields"><label><select aria-label="Status" id="filter" onchange="rows()"><option>All statuses</option><option>Open</option><option>Win</option><option>Loss</option><option>Breakeven</option></select></label><label><select aria-label="Side" id="sidefilter" onchange="rows()"><option>Both sides</option><option>Long</option><option>Short</option></select></label><label><input aria-label="Symbol" id="symbolfilter" placeholder="Filter symbol" oninput="rows()"></label>${accountSelector()}</div></div><div class="panel scroll trade-table"><table><thead><tr>${['Trade', 'Opened', 'Side', 'Status', 'Quantity', 'Entry', 'Exit', 'Duration', 'Commission', 'P&L'].map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody id="rows"></tbody></table></div>`;
+    m.innerHTML = `<div class="top"><div><h1>Trades</h1><p><span id="tradecount"></span></p></div><button class="primary" onclick="addTrade()">+ Add trade</button></div>${selectedDay ? `<div class="date-filter">Trading day: ${esc(selectedDay)} <button onclick="clearDay()">Clear date ×</button></div>` : ''}<div class="report-toolbar trades-toolbar"><div class="trade-extremes" id="trade-extremes"></div><div class="report-fields"><label><select aria-label="Status" id="filter" onchange="rows()"><option>All statuses</option><option>Open</option><option>Win</option><option>Loss</option><option>Breakeven</option></select></label><label><select aria-label="Side" id="sidefilter" onchange="rows()"><option>Both sides</option><option>Long</option><option>Short</option></select></label><label><input aria-label="Symbol" id="symbolfilter" placeholder="Filter symbol" oninput="rows()"></label>${accountSelector()}</div></div><div class="panel scroll trade-table"><table><thead><tr>${['Trade', 'Opened', 'Side', 'Status', '<span class="th-full">Quantity</span><span class="th-short">Lots</span>', 'Entry', 'Exit', 'Duration', 'Commission', 'P&L'].map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody id="rows"></tbody></table></div>`;
     $('filter').value = filters.status;
     $('sidefilter').value = filters.side;
     $('symbolfilter').value = filters.symbol;
@@ -652,7 +652,7 @@ function rows() {
                 if (!c.open && c.pnl < 0 && (!worst || c.pnl < worst.pnl)) {
                     worst = { symbol: t.symbol, pnl: c.pnl };
                 }
-                return `<tr class="clickable-trade" tabindex="0" aria-label="Open ${esc(t.symbol)} trade details" onclick="tradeDetail('${t.id}')" onkeydown="if(event.target===this && (event.key==='Enter'||event.key===' ')){event.preventDefault();tradeDetail('${t.id}')}"><td><span class="trade-link">${pairLogo(t.symbol)}<span class="trade-symbol-info"><span class="trade-symbol-name">${esc(t.symbol)}</span><span class="trade-account-meta">${tradeAccountTypeLabel(t.account)}${String(t.positionId ?? '').trim() ? `<small class="sample-tag trade-position-id">${esc(t.positionId)}</small>` : ''}${t.sample === true ? ' <small class="sample-tag">Sample</small>' : ''}</span></span></span></td><td>${new Date(t.fills[0].at).toLocaleString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(',', '&nbsp;&nbsp;')}</td><td><span class="tag ${side === 'Long' ? 'long' : 'negative'}">${side.toUpperCase()}</span></td><td><span class="tag ${s === 'Win' ? 'positive' : s === 'Loss' ? 'negative' : ''}">${s.toUpperCase()}</span>${c.breakeven && s !== 'Breakeven' ? ' <span class="tag">BE</span>' : ''} ${c.open ? `<button onclick="event.stopPropagation();closeTrade('${t.id}')">Close</button>` : ''}</td><td>${num(c.q)}</td><td>${num(c.entry).replace(/,/g, '')}</td><td>${c.exit === null ? 'N/A' : num(c.exit).replace(/,/g, '')}</td><td class="trade-duration">${tradeDuration(t, c)}</td><td class="trade-commission">${money(c.fees)}</td><td class="${c.open && !c.out ? '' : c.pnl >= 0 ? 'positive' : 'negative'}">${c.open && !c.out ? 'N/A' : money(c.pnl)}</td></tr>`;
+                return `<tr class="clickable-trade" tabindex="0" aria-label="Open ${esc(t.symbol)} trade details" onclick="tradeDetail('${t.id}')" onkeydown="if(event.target===this && (event.key==='Enter'||event.key===' ')){event.preventDefault();tradeDetail('${t.id}')}"><td><span class="trade-link">${pairLogo(t.symbol)}<span class="trade-symbol-info"><span class="trade-symbol-name">${esc(t.symbol).replace(/([_./-])/g, '$1<wbr>')}</span><span class="trade-mobile-side"><span class="tag ${side === 'Long' ? 'long' : 'negative'}">${side.toUpperCase()}</span></span><span class="trade-account-meta">${tradeAccountTypeLabel(t.account)}${String(t.positionId ?? '').trim() ? `<small class="sample-tag trade-position-id">${esc(t.positionId)}</small>` : ''}${t.sample === true ? ' <small class="sample-tag">Sample</small>' : ''}</span></span></span></td><td>${new Date(t.fills[0].at).toLocaleString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(',', '&nbsp;&nbsp;')}</td><td><span class="tag ${side === 'Long' ? 'long' : 'negative'}">${side.toUpperCase()}</span></td><td><span class="tag ${s === 'Win' ? 'positive' : s === 'Loss' ? 'negative' : ''}">${s.toUpperCase()}</span>${c.breakeven && s !== 'Breakeven' ? ' <span class="tag">BE</span>' : ''} ${c.open ? `<button onclick="event.stopPropagation();closeTrade('${t.id}')">Close</button>` : ''}</td><td>${num(c.q)}</td><td>${num(c.entry).replace(/,/g, '')}</td><td>${c.exit === null ? 'N/A' : num(c.exit).replace(/,/g, '')}</td><td class="trade-duration">${tradeDuration(t, c)}</td><td class="trade-commission">${money(c.fees)}</td><td class="${c.open && !c.out ? '' : c.pnl >= 0 ? 'positive' : 'negative'}">${c.open && !c.out ? '<span class="pnl-na">N/A</span>' : money(c.pnl)}${c.open ? `<button class="mobile-close" onclick="event.stopPropagation();closeTrade('${t.id}')">Close</button>` : ''}</td></tr>`;
             })
             .join('') || '<tr><td colspan="10">No trades found.</td></tr>';
     $('trade-extremes').innerHTML = [
@@ -1242,12 +1242,24 @@ async function deleteTrade(id) {
         $('modal').close();
 }
 // TradingView CDN logo identifiers; unknown instruments retain a neutral ticker badge.
+// Instrument logos in TradingView's style, using TradingView's own logo files.
+// Pairs (forex, metals and crypto against a currency) show two overlapping circles,
+// base top-left and quote bottom-right; everything else shows one circle.
+const TV_LOGO = 'https://s3-symbol-logo.tradingview.com/';
+function cleanTicker(symbol) {
+    let t = String(symbol).trim().toUpperCase().split(':').pop().replace(/^[#.]+/, '');
+    // Broker suffixes: EURUSD.r, US30.cash, XAUUSD.edge, GER40_SPOT, EURUSDm, EURUSD+, NAS100#
+    for (let i = 0; i < 3; i++) {
+        const next = t
+            .replace(/[+#!*]+$/, '')
+            .replace(/[._-](CASH|SPOT|EDGE|MINI|MICRO|PRO|RAW|ECN|STD|STP|VIP|ZERO|CFD|FX|C|M|I|P|R|A|B|E|X|Z|SB|F|N|S)$/, '');
+        if (next === t) break;
+        t = next;
+    }
+    return t;
+}
 function pairLogo(symbol) {
-    const ticker = String(symbol)
-        .toUpperCase()
-        .split(':')
-        .pop()
-        .replace(/\.(I|M|PRO|RAW|P)$/i, '');
+    const raw = cleanTicker(symbol);
     const countries = {
         USD: 'US',
         EUR: 'EU',
@@ -1356,29 +1368,84 @@ function pairLogo(symbol) {
         'SUI',
         'SHIB'
     ];
+    const flag = c => ({ p: 'country/' + c });
+    const index = (slug, country) => ({ p: 'indices/' + slug, fb: 'country/' + country });
+    const aliases = [
+        [['US30', 'DJ30', 'DJI', 'WS30', 'DOW', 'DOWJONES', 'US30USD', 'YM', 'MYM'], index('dow-30', 'US')],
+        [['US500', 'SPX500', 'SP500', 'SPX', 'SPXUSD', 'S&P500', 'ES', 'MES', 'USA500'], index('s-and-p-500', 'US')],
+        [['NAS100', 'US100', 'USTEC', 'USTECH', 'NDX', 'NQ', 'MNQ', 'NSXUSD', 'NASDAQ', 'NAS', 'TECH100'], index('nasdaq-100', 'US')],
+        [['US2000', 'RUSSELL', 'RUSSELL2000', 'RTY', 'M2K', 'RUT'], index('russell-2000', 'US')],
+        [['VIX', 'VOLX', 'VIXX'], index('volatility-s-and-p-500', 'US')],
+        [['GER40', 'GER30', 'DE40', 'DE30', 'DAX', 'DAX40', 'GERMANY40', 'GERMANY30', 'FDAX', 'DEU40'], index('dax', 'DE')],
+        [['UK100', 'FTSE', 'FTSE100', 'UKX', 'GB100'], index('uk-100', 'GB')],
+        [['JP225', 'JPN225', 'NIKKEI', 'NIKKEI225', 'NI225', 'JAPAN225', 'J225'], index('nikkei-225', 'JP')],
+        [['HK50', 'HSI', 'HK33', 'HKG33', 'HANGSENG'], index('hang-seng', 'HK')],
+        [['FRA40', 'FR40', 'CAC', 'CAC40', 'F40', 'FRANCE40'], index('cac-40', 'FR')],
+        [['EU50', 'EUSTX50', 'STOXX50', 'ESTX50', 'SX5E', 'EUROSTOXX50', 'EUR50'], index('euro-stoxx-50', 'EU')],
+        [['AUS200', 'AU200', 'ASX200', 'XJO', 'SPI200'], index('asx-200', 'AU')],
+        [['ESP35', 'SPA35', 'IBEX', 'IBEX35', 'ES35'], index('ibex-35', 'ES')],
+        [['NETH25', 'NL25', 'AEX'], index('aex', 'NL')],
+        [['SWI20', 'SMI', 'CH20', 'SUI20'], index('smi', 'CH')],
+        [['CHINA50', 'CN50', 'CHINAA50', 'A50'], index('ftse-china-a50', 'CN')],
+        [['IND50', 'NIFTY', 'NIFTY50'], index('nifty-50', 'IN')],
+        [['DXY', 'USDX', 'USDINDEX', 'DX'], flag('US')],
+        [['XTIUSD', 'USOIL', 'WTI', 'CL', 'MCL', 'CRUDE', 'CRUDEOIL', 'OIL', 'OILUSD', 'USOUSD', 'SPOTCRUDE', 'WTIUSD'], { p: 'commodity/crude-oil' }],
+        [['XBRUSD', 'UKOIL', 'BRENT', 'BRN', 'UKOUSD', 'SPOTBRENT', 'BRENTOIL'], { p: 'commodity/brent-oil', fb: 'commodity/crude-oil' }],
+        [['XNGUSD', 'NGAS', 'NATGAS', 'NG', 'NATURALGAS', 'GAS'], { p: 'commodity/natural-gas' }],
+        [['GOLD', 'XAU', 'GC', 'MGC'], { p: 'metal/gold' }],
+        [['SILVER', 'XAG', 'SI', 'SIL'], { p: 'metal/silver' }],
+        [['PLATINUM', 'XPT', 'PL'], { p: 'metal/platinum' }],
+        [['PALLADIUM', 'XPD', 'PA'], { p: 'metal/palladium' }],
+        [['COPPER', 'XCU', 'HG'], { p: 'metal/copper' }]
+    ];
+    const lookup = t => aliases.find(([keys]) => keys.includes(t))?.[1];
+    const metals = { XAU: 'gold', XAG: 'silver', XPT: 'platinum', XPD: 'palladium', XCU: 'copper' };
+    const quotes = ['USDT', 'USDC', 'USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'BTC', 'ETH'];
+    // A ticker like EURUSDM or EURUSD2 still counts as EURUSD.
+    const fx6 = raw.slice(0, 6);
+    const isFx = t => t.length === 6 && countries[t.slice(0, 3)] && countries[t.slice(3, 6)];
+    const ticker = isFx(fx6) && raw.length <= 8 ? fx6 : raw;
+    const quoteLogo = q => (countries[q] ? flag(countries[q]) : crypto.includes(q) ? { p: 'crypto/XTVC' + q } : null);
     const underlying =
         ticker.match(/^([A-Z]+)\s*\d{6}[CP]\d+$/)?.[1] || ticker.replace(/(?:[FGHJKMNQUVXZ]\d{1,4}|\d!)$/, '');
-    const first = ticker.slice(0, 3);
-    const second = ticker.slice(3, 6);
-    const coin = crypto.find(
-        c => ticker === c || ['USD', 'USDT', 'USDC', 'EUR', 'BTC', 'JPY'].some(q => ticker === c + q)
-    );
-    let paths = [];
-    if (ticker.length === 6 && countries[first] && countries[second])
-        paths = [first, second].map(c => 'country/' + countries[c]);
-    else if (coin) paths = ['crypto/XTVC' + coin];
-    else if (names[ticker] || names[underlying]) paths = [names[ticker] || names[underlying]];
-    else if (/^XA[UG][A-Z]{3}$/.test(ticker)) paths = [names[first]];
-    else if (/^(US|EU|GB|JP|CA|AU|NZ|CN|DE|FR)(GDP|CPI|INTR|UR|IR|PMI|10Y|02Y)/.test(ticker))
-        paths = ['country/' + ticker.slice(0, 2)];
-    else if (ticker === 'UNRATE' || ticker === 'FEDFUNDS') paths = ['country/US'];
-    return `<span class="pair-logos ${paths.length === 2 ? 'dual-logo' : ''}"><span class="pair-fallback">${esc(ticker.slice(0, 2))}</span>${paths
-        .filter(Boolean)
+    let logos = [];
+    if (isFx(ticker)) logos = [flag(countries[ticker.slice(0, 3)]), flag(countries[ticker.slice(3, 6)])];
+    else if (metals[ticker.slice(0, 3)] && ticker.length === 6 && quoteLogo(ticker.slice(3)))
+        logos = [{ p: 'metal/' + metals[ticker.slice(0, 3)] }, quoteLogo(ticker.slice(3))];
+    else if (lookup(ticker) || lookup(underlying)) logos = [lookup(ticker) || lookup(underlying)];
+    else {
+        const coin = crypto
+            .slice()
+            .sort((a, b) => b.length - a.length)
+            .find(c => ticker === c || quotes.some(q => ticker === c + q));
+        if (coin) {
+            const q = ticker.slice(coin.length);
+            logos = [{ p: 'crypto/XTVC' + coin }];
+            if (q && quoteLogo(q)) logos.push(quoteLogo(q));
+        } else if (names[ticker] || names[underlying]) logos = [{ p: names[ticker] || names[underlying] }];
+        else if (/^(US|EU|GB|JP|CA|AU|NZ|CN|DE|FR)(GDP|CPI|INTR|UR|IR|PMI|10Y|02Y)/.test(ticker))
+            logos = [flag(ticker.slice(0, 2))];
+        else if (ticker === 'UNRATE' || ticker === 'FEDFUNDS') logos = [flag('US')];
+    }
+    const dual = logos.length === 2;
+    const initials = esc(ticker.replace(/[^A-Z0-9]/g, '').slice(0, dual ? 1 : 2) || '?');
+    return `<span class="pair-logos tv-logo ${dual ? 'dual-logo' : 'single-logo'}" aria-hidden="true"><span class="pair-fallback">${initials}</span>${logos
         .map(
-            (p, i) =>
-                `<img class="pair-img pair-img-${i}" src="https://s3-symbol-logo.tradingview.com/${p}.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`
+            (l, i) =>
+                `<img class="pair-img pair-img-${i}" src="${TV_LOGO}${l.p}.svg"${l.fb ? ` data-fb="${TV_LOGO}${l.fb}.svg"` : ''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="pairLogoError(this)">`
         )
         .join('')}</span>`;
+}
+// Try the fallback logo once; if that fails too, drop the image and let the pair show as a single circle.
+function pairLogoError(img) {
+    if (img.dataset.fb) {
+        img.src = img.dataset.fb;
+        img.dataset.fb = '';
+        return;
+    }
+    img.parentNode?.classList.remove('dual-logo');
+    img.parentNode?.classList.add('single-logo');
+    img.remove();
 }
 function tableSymbol(symbol) {
     return `<span class="table-symbol">${pairLogo(symbol)}<span>${esc(String(symbol))}</span></span>`;

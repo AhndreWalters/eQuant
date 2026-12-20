@@ -3686,3 +3686,321 @@ body.light {
 .footer-home:hover { transform: scale(1.08); }
 .footer-home:focus-visible { outline: 2px solid var(--accent, #4da3ff); outline-offset: 3px; }
 .footer-home img { display: block; width: 22px; height: 22px; }
+
+/* ---------- Mobile trades table: Pair/side, Lots, Entry, Exit, P&L with no sideways scroll ---------- */
+.trade-mobile-side,
+.th-short,
+.trade-table .mobile-close {
+    display: none;
+}
+@media (max-width: 650px) {
+    .trade-table {
+        overflow-x: hidden;
+        padding: 0;
+    }
+    .trade-table table {
+        table-layout: fixed;
+        width: 100%;
+        min-width: 0;
+    }
+    /* Hide Opened, Side, Status, Duration and Commission */
+    .trade-table table th:nth-child(2),
+    .trade-table table td:nth-child(2),
+    .trade-table table th:nth-child(3),
+    .trade-table table td:nth-child(3),
+    .trade-table table th:nth-child(4),
+    .trade-table table td:nth-child(4),
+    .trade-table table th:nth-child(8),
+    .trade-table table td:nth-child(8),
+    .trade-table table th:nth-child(9),
+    .trade-table table td:nth-child(9) {
+        display: none;
+    }
+    .trade-table table th:nth-child(n),
+    .trade-table table td:nth-child(n) {
+        padding: 10px 4px;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        box-sizing: border-box;
+    }
+    .trade-table table th:nth-child(1),
+    .trade-table table td:nth-child(1) {
+        width: 27%;
+        padding-left: 8px;
+        text-align: left;
+    }
+    .trade-table table th:nth-child(5),
+    .trade-table table td:nth-child(5) {
+        width: 10%;
+    }
+    .trade-table table th:nth-child(6),
+    .trade-table table td:nth-child(6),
+    .trade-table table th:nth-child(7),
+    .trade-table table td:nth-child(7) {
+        width: 19%;
+    }
+    .trade-table table th:nth-child(10),
+    .trade-table table td:nth-child(10) {
+        width: 25%;
+        padding-right: 8px;
+        text-align: right;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        text-overflow: clip;
+    }
+    .trade-table table td[colspan] {
+        width: auto;
+        text-align: center;
+    }
+    .trade-table .th-full {
+        display: none;
+    }
+    .trade-table .th-short {
+        display: inline;
+    }
+    .trade-table td:first-child .trade-link {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+    }
+    .trade-table .pair-logos {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+    }
+    .trade-table .trade-symbol-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        gap: 3px;
+    }
+    .trade-table .trade-symbol-name {
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .trade-table .trade-account-meta {
+        display: none;
+    }
+    .trade-table .trade-mobile-side {
+        display: flex;
+        gap: 4px;
+        flex-wrap: nowrap;
+    }
+    .trade-table .trade-mobile-side .tag {
+        margin: 0;
+        padding: 1px 5px;
+        font-size: 9.5px;
+        line-height: 1.5;
+        letter-spacing: 0.03em;
+    }
+    .trade-table td:nth-child(10) .pnl-na {
+        display: none;
+    }
+    .trade-table .mobile-close {
+        display: inline-block;
+        margin: 0;
+        padding: 3px 8px;
+        font-size: 11px;
+    }
+}
+
+/* Mobile trades table v2: content-sized columns with equal spacing, full pair names. */
+@media (max-width: 650px) {
+    @supports (grid-template-columns: subgrid) {
+        .trade-table table {
+            display: grid;
+            grid-template-columns: minmax(min-content, max-content) repeat(4, max-content);
+            justify-content: space-between;
+            column-gap: 8px;
+            width: 100%;
+            table-layout: auto;
+        }
+        .trade-table thead,
+        .trade-table tbody {
+            display: contents;
+        }
+        .trade-table tr {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-template-columns: subgrid;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .trade-table tbody tr:last-child {
+            border-bottom: 0;
+        }
+        .trade-table table th:nth-child(n),
+        .trade-table table td:nth-child(n) {
+            width: auto;
+            min-width: 0;
+            padding: 12px 0;
+            border: 0;
+            overflow: visible;
+            text-overflow: clip;
+            font-size: clamp(10px, 3vw, 13px);
+            text-align: right;
+        }
+        .trade-table table th:nth-child(n) {
+            padding: 11px 0;
+            font-size: 11px;
+        }
+        .trade-table table th:nth-child(5),
+        .trade-table table td:nth-child(5) {
+            text-align: center;
+        }
+        .trade-table table th:first-child,
+        .trade-table table td:first-child {
+            padding-left: 10px;
+            text-align: left;
+        }
+        .trade-table table th:last-child,
+        .trade-table table td:last-child {
+            padding-right: 10px;
+            letter-spacing: 0;
+        }
+        .trade-table table td[colspan] {
+            grid-column: 1 / -1;
+            padding: 16px 12px;
+            text-align: center;
+        }
+        .trade-table .trade-symbol-name {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            overflow-wrap: normal;
+            word-break: normal;
+            line-height: 1.25;
+            font-size: clamp(12px, 3.5vw, 14px);
+        }
+        .trade-table td:first-child .trade-link {
+            gap: 8px;
+        }
+        .trade-table .pair-logos {
+            align-self: center;
+        }
+        .trade-table td:last-child {
+            font-weight: 700;
+        }
+        .trade-table .clickable-trade:active {
+            background: rgba(128, 128, 128, 0.14);
+        }
+        /* Safety net: scroll rather than clip if a value is ever too wide. */
+        .trade-table {
+            overflow-x: auto;
+        }
+    }
+}
+@media (max-width: 359px) {
+    .trade-table .pair-logos {
+        display: none;
+    }
+}
+
+/* ---------- Instrument logos, TradingView style ----------
+   One logo: a full circle. A pair: two circles at 2/3 size, base top-left and
+   quote bottom-right, with a transparent ring cut out of the base where the
+   quote overlaps it. */
+.pair-logos.tv-logo {
+    --logo: 24px;
+    --d: calc(var(--logo) * 2 / 3);
+    --o: calc(var(--logo) - var(--d));
+    --gap: 1.5px;
+    position: relative;
+    display: inline-block;
+    width: var(--logo);
+    height: var(--logo);
+    flex: 0 0 var(--logo);
+    align-self: center;
+}
+.trade-table .pair-logos.tv-logo,
+.table-symbol .pair-logos.tv-logo {
+    --logo: 28px;
+    width: var(--logo);
+    height: var(--logo);
+    flex: 0 0 var(--logo);
+}
+.pair-logos.tv-logo .pair-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-size: calc(var(--logo) * 0.36);
+    font-weight: 600;
+    line-height: 1;
+    visibility: visible;
+}
+.pair-logos.tv-logo:has(.pair-img) .pair-fallback {
+    visibility: hidden;
+}
+.pair-logos.tv-logo .pair-img {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    background: transparent;
+    transform: none;
+    margin: 0;
+}
+.pair-logos.tv-logo.single-logo .pair-img,
+.trade-table .pair-logos.tv-logo.single-logo .pair-img,
+.table-symbol .pair-logos.tv-logo.single-logo .pair-img {
+    transform: none;
+    inset: 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+.pair-logos.tv-logo.dual-logo .pair-img,
+.trade-table .pair-logos.tv-logo.dual-logo .pair-img {
+    transform: none;
+    width: var(--d);
+    height: var(--d);
+}
+.pair-logos.tv-logo.dual-logo .pair-img-0 {
+    left: 0;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    z-index: 1;
+    -webkit-mask-image: radial-gradient(
+        circle at calc(var(--o) + var(--d) / 2) calc(var(--o) + var(--d) / 2),
+        transparent calc(var(--d) / 2 + var(--gap)),
+        #000 calc(var(--d) / 2 + var(--gap) + 0.5px)
+    );
+    mask-image: radial-gradient(
+        circle at calc(var(--o) + var(--d) / 2) calc(var(--o) + var(--d) / 2),
+        transparent calc(var(--d) / 2 + var(--gap)),
+        #000 calc(var(--d) / 2 + var(--gap) + 0.5px)
+    );
+}
+.pair-logos.tv-logo.dual-logo .pair-img-1 {
+    left: auto;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+}
+@media (max-width: 650px) {
+    .trade-table .pair-logos.tv-logo {
+        --logo: 26px;
+    }
+}
+@media (max-width: 359px) {
+    .trade-table .pair-logos.tv-logo {
+        display: none;
+    }
+}
