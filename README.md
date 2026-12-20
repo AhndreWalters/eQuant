@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/images/logo.png" alt="eQuant logo" width="88" height="88">
+<img src="assets/images/logo.svg" alt="eQuant logo" width="96" height="96">
 
 # eQuant
 
