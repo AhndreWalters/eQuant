@@ -586,7 +586,7 @@ function metricCard(label, value, sub, visual = '', cls = '', change = null, ext
 function ring(win, loss, flat = 0, be = flat) {
     let total = win + loss + be;
     if (!total) return `<span class="metric-ring empty-ring" aria-label="No closed trades"></span>`;
-    return `<span class="metric-ring" style="--win:${total ? (100 * win) / total : 0}%;--loss:${total ? (100 * (win + loss)) / total : 0}%" aria-label="Green ${total ? Math.round((100 * win) / total) : 0} percent, red ${total ? Math.round((100 * loss) / total) : 0} percent"></span>`;
+    return `<span class="metric-ring" style="--win:${total ? (100 * win) / total : 0}%;--loss:${total ? (100 * (win + loss)) / total : 0}%" aria-label="Green ${total ? Math.round((100 * win) / total) : 0} per cent, red ${total ? Math.round((100 * loss) / total) : 0} per cent"></span>`;
 }
 function comparison(w, l) {
     let total = w + l;

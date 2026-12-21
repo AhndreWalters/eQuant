@@ -114,12 +114,52 @@
             el.querySelector('.start-node').setAttribute('aria-pressed', String(isDone));
         });
     };
+    const saveStart = () => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneSteps)); } catch { /* storage blocked */ }
+        renderStart();
+    };
+    // Links opened per step, so a step with two links ticks off only once both are opened.
+    const LINKS_KEY = 'equant-start-links';
+    let openedLinks = {};
+    try {
+        openedLinks = JSON.parse(localStorage.getItem(LINKS_KEY) || '{}');
+        if (!openedLinks || typeof openedLinks !== 'object' || Array.isArray(openedLinks)) openedLinks = {};
+    } catch {
+        openedLinks = {};
+    }
+    const saveLinks = () => {
+        try { localStorage.setItem(LINKS_KEY, JSON.stringify(openedLinks)); } catch { /* storage blocked */ }
+    };
     startSteps.forEach(el => {
+        const id = el.dataset.step;
+        const links = [...el.querySelectorAll('.start-links a')];
+        // Manual: the numbered circle still ticks a step on or off at any time.
         el.querySelector('.start-node').addEventListener('click', () => {
-            const id = el.dataset.step;
-            doneSteps = doneSteps.includes(id) ? doneSteps.filter(x => x !== id) : [...doneSteps, id];
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneSteps)); } catch { /* storage blocked */ }
-            renderStart();
+            if (doneSteps.includes(id)) {
+                doneSteps = doneSteps.filter(x => x !== id);
+                // Unticked by hand: its links must be opened again to tick it automatically.
+                delete openedLinks[id];
+                saveLinks();
+            } else {
+                doneSteps = [...doneSteps, id];
+            }
+            saveStart();
+        });
+        // Automatic: the step ticks off once every one of its links has been opened (never unticks it).
+        links.forEach((a, i) => {
+            const opened = e => {
+                if (e.type === 'auxclick' && e.button !== 1) return;
+                const seen = new Set(openedLinks[id] || []);
+                seen.add(i);
+                openedLinks[id] = [...seen];
+                saveLinks();
+                if (!doneSteps.includes(id) && links.every((_, j) => seen.has(j))) {
+                    doneSteps = [...doneSteps, id];
+                    saveStart();
+                }
+            };
+            a.addEventListener('click', opened);
+            a.addEventListener('auxclick', opened);
         });
     });
     renderStart();
