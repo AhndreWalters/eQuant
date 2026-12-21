@@ -59,12 +59,6 @@ journalChannel?.addEventListener('message', function syncFromOtherTab() {
     if (busy) return setTimeout(syncFromOtherTab, 300);
     loadLocal().catch(error);
 });
-function profilePanel() {
-    return `<div class="profile-rows"><div class="profile-row"><div><small>Profile picture</small><strong>Custom avatar</strong></div><div><button onclick="chooseAvatar()">Upload picture</button> <button onclick="removeAvatar()">Remove</button></div></div></div><form>${field('Display name', 'username', 'text', data.preferences.username || '', 'maxlength="100"')}${actions('Save changes')}</form>`;
-}
-function accountActions() {
-    return `<section class="export-section"><h3>Local Data</h3><div class="export-actions"><button class="negative" onclick="eraseJournal()">Erase Journal</button></div></section>`;
-}
 async function eraseJournal() {
     if (
         prompt(
@@ -78,7 +72,6 @@ async function eraseJournal() {
             Object.assign(d, fresh());
         })
     ) {
-        document.body.classList.remove('light');
         settings('Data & Backups');
     }
 }

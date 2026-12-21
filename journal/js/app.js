@@ -690,7 +690,14 @@ function rows() {
 let modalBack = null;
 let modalScroll = 0;
 let modalContext = '';
+const closeIcon =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+// Settings scrolls its content pane; every other dialog scrolls as a whole.
+function modalScroller() {
+    return $('modal').querySelector('.set-pane') || $('modal');
+}
 function dismissModal() {
+    if (modalContext === 'Settings') return closeSettings();
     if (busy) return;
     if (modalBack) {
         const back = modalBack;
@@ -704,16 +711,17 @@ $('modal').addEventListener('cancel', e => {
 });
 function modal(title, body, handler, back = null) {
     let d = $('modal');
-    const previousScroll = d.open && modalContext === title ? d.scrollTop : 0;
-    if (d.open && modalContext === 'Settings' && title !== 'Settings') modalScroll = d.scrollTop;
+    const isSettings = title === 'Settings';
+    const previousScroll = d.open && modalContext === title ? modalScroller().scrollTop : 0;
+    if (d.open && modalContext === 'Settings' && !isSettings) modalScroll = modalScroller().scrollTop;
     modalBack =
-        back ||
-        (d.open && modalContext === 'Settings' && title !== 'Settings' ? () => settings(activeSettingsTab) : null);
+        back || (d.open && modalContext === 'Settings' && !isSettings ? () => settings(activeSettingsTab) : null);
     modalContext = title;
-    d.classList.toggle('settings-modal', title === 'Settings');
-    d.innerHTML = `<div class="top"><h2>${title.replace(/\b[a-z][a-z]+\b/g, (word, offset) => (offset && /^(a|an|the|and|or|of|to|in|for|with|by|on)$/.test(word) ? word : word[0].toUpperCase() + word.slice(1)))}</h2><button onclick="dismissModal()">×</button></div>${body}`;
+    d.classList.toggle('settings-modal', isSettings);
+    d.setAttribute('aria-labelledby', 'modal-title');
+    d.innerHTML = `<div class="top"><h2 id="modal-title">${isSettings ? settingsIcon('gear') : ''}${title.replace(/\b[a-z][a-z]+\b/g, (word, offset) => (offset && /^(a|an|the|and|or|of|to|in|for|with|by|on)$/.test(word) ? word : word[0].toUpperCase() + word.slice(1)))}</h2><button type="button" class="modal-close" aria-label="Close" onclick="dismissModal()">${closeIcon}</button></div>${body}`;
     if (!d.open) d.showModal();
-    d.scrollTop = title === 'Settings' ? previousScroll || modalScroll : previousScroll;
+    modalScroller().scrollTop = isSettings ? previousScroll || modalScroll : previousScroll;
     let f = d.querySelector('form');
     if (f && handler)
         f.onsubmit = async e => {
@@ -853,67 +861,6 @@ function closeTrade(id) {
         }
     );
 }
-let activeSettingsTab = 'Trading Accounts';
-function settings(tab = 'Trading Accounts') {
-    if (!$('modal').open || tab !== activeSettingsTab) modalScroll = 0;
-    activeSettingsTab = tab;
-    let tabs = ['Trading Accounts', 'Local Profile', 'Appearance', 'Data & Backups'];
-    let body = '';
-    if (tab === tabs[0])
-        body = `<p>Manage balances, deposits and withdrawals. Balances exclude unrealised P&L.</p>${data.settings.accounts.map((a, i) => (!activeAccount || a === activeAccount ? accountCard(a, i) : '')).join('')}<form>${field('Account name or number', 'account', 'text', '', 'required')}${accountTypeField()}${accountDetailsFields()}${actions('Add account')}</form>`;
-    if (tab === tabs[1]) body = profilePanel();
-    if (tab === tabs[2])
-        body = `<form><label>Theme<select name="theme"><option value="dark">Dark</option><option value="light" ${data.preferences.theme === 'light' ? 'selected' : ''}>Light</option></select></label><label>Accent colour<input id="accent-picker" name="accent" type="color" value="${accentColour(data.preferences.accent)}"></label><div class="accent-presets" aria-label="Accent colour presets">${['#4da3ff', '#8b5cf6', '#ec4899', '#f59e0b', '#14b8a6', '#6366f1', '#ef4444'].map(colour => `<button type="button" class="accent-swatch" style="--swatch:${colour}" aria-label="Choose ${colour}" title="${colour}" onclick="$('accent-picker').value='${colour}'"></button>`).join('')}<button type="button" onclick="$('accent-picker').value='#4da3ff'">Reset</button></div><small>Accent colours do not change positive and negative net P&L colours.</small><label>Dashboard Quote<textarea name="dashboardQuote" rows="3" maxlength="300" placeholder="Enter your custom quote">${esc(data.preferences.dashboardQuote ?? defaultDashboardQuote)}</textarea></label><small>Leave blank to hide the quote.</small>${actions('Apply')}</form>`;
-    if (tab === tabs[3])
-        body = `<p>Journal data is saved in this browser. Export backups regularly.</p>
-    <section class="export-section">
-        <h3>Export Data</h3>
-        <p>Download a complete backup or spreadsheet-ready records.</p>
-        <div class="export-actions">
-            <button type="button" class="primary" onclick="backup()">Export JSON backup</button>
-            <button type="button" onclick="exportCSV('trades')">Trades CSV</button>
-            <button type="button" onclick="exportCSV('transactions')">Transactions CSV</button>
-            <button type="button" onclick="exportCSV('fills')">Executions CSV</button>
-        </div>
-        <small>CSV includes text notes, not screenshot images. Use JSON to restore the full journal.</small>
-    </section>
-    <section class="export-section">
-        <h3>Restore &amp; Reload</h3>
-        <div class="export-actions"><button type="button" onclick="$('import').click()">Import JSON backup</button><button type="button" onclick="$('sheet-import').click()">Import CSV / Excel / TradingView</button><button type="button" onclick="reload()">Reload journal</button></div>
-    </section>${samplePanel()}${accountActions()}<input hidden id="import" type="file" accept=".json" onchange="restore(this)"><input hidden id="sheet-import" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls,.ods" onchange="openSheetImport(this)">`;
-    modal(
-        'Settings',
-        `<div class="tabs settings-tabs">${tabs.map(t => `<button onclick="settings('${t}')" class="${t === tab ? 'primary' : ''}">${t}</button>`).join('')}</div>${body}<p class="risk-disclaimer">For informational purposes only. Not financial advice. Trading involves risk, and past performance does not guarantee future results.</p>`,
-        async f => {
-            if (tab === tabs[0]) {
-                if (
-                    await change(d => {
-                        let a = f.account.trim();
-                        if (!a || d.settings.accounts.includes(a)) throw Error('Enter a unique account.');
-                        d.settings.accounts.push(a);
-                        setAccountType(d, a, f.accountType);
-                        setAccountDetails(d, a, f);
-                    })
-                )
-                    settings(tab);
-            }
-            if (tab === tabs[1] && (await change(d => (d.preferences.username = f.username.trim())))) settings(tab);
-            if (
-                tab === tabs[2] &&
-                (await change(d => {
-                    d.preferences.theme = f.theme;
-                    d.preferences.accent = accentColour(f.accent);
-                    d.preferences.dashboardQuote = String(f.dashboardQuote ?? defaultDashboardQuote)
-                        .trim()
-                        .slice(0, 300);
-                }))
-            ) {
-                document.body.classList.toggle('light', f.theme === 'light');
-                settings(tab);
-            }
-        }
-    );
-}
 const accountTypes = ['Live', 'Demo', 'Prop Firm'];
 function accountTypeField(selected = '') {
     return `<label>Account Type<select name="accountType" required>
@@ -928,10 +875,6 @@ function setAccountType(d, account, type) {
 function tradeAccountTypeLabel(account) {
     const type = data.settings.accountTypes?.[account];
     return `<small class="sample-tag trade-account-type">${esc(accountTypes.includes(type) ? type : 'Unspecified')}</small>`;
-}
-function accountTypeLabel(account) {
-    const type = data.settings.accountTypes?.[account];
-    return accountTypes.includes(type) ? `<span class="account-type-tag">${type}</span>` : '';
 }
 function accountDetails(account, journal = data) {
     return Object.hasOwn(journal.settings.accountDetails || {}, account)
@@ -959,7 +902,7 @@ function accountDetailsFields(account) {
             details?.startingBalance ?? 0,
             'required min="0" step="0.01"'
         ) +
-        '<small>Enter the opening balance only; do not include deposits already recorded below.</small>'
+        '<small>Enter the opening balance only; record deposits separately as transactions.</small>'
     );
 }
 function setAccountDetails(d, account, f) {
@@ -994,20 +937,6 @@ function changeAccountType(i) {
                 settings('Trading Accounts');
         }
     );
-}
-function accountCard(a, i) {
-    let flows = (data.settings.cashflows || []).filter(f => f.account === a);
-    let deposits = sumMoney(flows.filter(f => f.type === 'Deposit').map(f => f.amount));
-    let withdrawals = sumMoney(flows.filter(f => f.type === 'Withdrawal').map(f => f.amount));
-    let pnl = sumMoney(data.trades.filter(t => t.account === a).map(t => calc(t).pnl));
-    return `<section class="account-card"><div class="top"><div><div class="account-name-row"><small>${esc(a)}</small>${accountTypeLabel(a)}</div>${accountDetails(a)?.broker ? `<small class="account-broker">${esc(accountDetails(a).broker)}</small>` : ''}<h2>${money(sumMoney([startingBalance(a), deposits, -withdrawals, pnl]))}</h2></div><div class="account-card-actions"><button type="button" class="transaction-button" onclick="changeAccountType(${i})">Edit Account</button><button type="button" class="transaction-button" onclick="cashflow(${i})"><span aria-hidden="true">+</span> Transaction</button><button type="button" class="transaction-button delete-trading-account" onclick="deleteTradingAccount(${i})">Delete Account</button></div></div><div class="account-stats account-funding-stats"><span>Starting Balance <b>${money(startingBalance(a))}</b></span><span>Deposits <b>${money(deposits)}</b></span><span>Withdrawals <b>${money(withdrawals)}</b></span><span>Net Deposits <b>${money(sumMoney([deposits, -withdrawals]))}</b></span><span>Trading P&L <b>${money(pnl)}</b></span></div>${sortedCashflows(
-        flows
-    )
-        .map(
-            f =>
-                `<div class="cash-row"><span>${esc(f.type)} · ${esc(f.date)}</span><span>${money(f.amount)} <button type="button" onclick="editFlow(${data.settings.cashflows.indexOf(f)})">Edit</button> <button type="button" aria-label="Delete transaction" onclick="removeFlowAt(${data.settings.cashflows.indexOf(f)})">×</button></span></div>`
-        )
-        .join('')}</section>`;
 }
 async function deleteTradingAccount(i) {
     if (busy || !ready) return;
@@ -1580,11 +1509,14 @@ function samplePanel() {
     const hasSamples =
         count || (data.settings.cashflows || []).some(f => f.sample === true) || data.settings.sampleAccount;
     if (!hasSamples) return '';
-    return `<section class="export-section">
-        <h3>Old Sample Data</h3>
-        <p>This journal still contains ${count} generated sample trade${count === 1 ? '' : 's'}. Remove them to keep only your own records.</p>
-        <div class="export-actions"><button type="button" class="negative" onclick="removeSamples()">Remove sample data</button></div>
-    </section>`;
+    return settingsGroup(
+        'Old sample data',
+        settingsRow(
+            'Remove sample data',
+            `This journal still contains ${count} generated sample trade${count === 1 ? '' : 's'}. Your own records are kept.`,
+            '<button type="button" class="negative" onclick="removeSamples()">Remove</button>'
+        )
+    );
 }
 async function removeSamples() {
     if (!confirm('Remove all generated sample trades and deposits? Your real trades and transactions will be kept.'))
