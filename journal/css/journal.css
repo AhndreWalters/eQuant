@@ -4004,3 +4004,335 @@ body.light {
         display: none;
     }
 }
+
+/* ---------- Mobile trades table v3: open time under the side, "lot" after the size,
+   and entry → exit together in one column (the separate Exit column is hidden). ---------- */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+.trade-mobile-time,
+.mobile-unit,
+.mobile-exit {
+    display: none;
+}
+.trade-mobile-head {
+    display: contents;
+}
+@media (max-width: 650px) {
+    .trade-table table th:nth-child(7),
+    .trade-table table td:nth-child(7) {
+        display: none;
+    }
+    .trade-table .trade-mobile-time {
+        display: inline;
+        font-size: 10.5px;
+        line-height: 1.5;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+    .trade-table .mobile-unit {
+        display: inline;
+        color: var(--muted);
+        font-size: 0.85em;
+    }
+    .trade-table .mobile-exit {
+        display: inline;
+    }
+    .trade-table .mobile-arrow {
+        margin: 0 3px;
+        color: var(--muted);
+    }
+    .trade-table td:nth-child(6) {
+        font-variant-numeric: tabular-nums;
+    }
+    /* Fallback widths for browsers without subgrid: Trade, Size, Entry → Exit, P&L. */
+    .trade-table table th:nth-child(1),
+    .trade-table table td:nth-child(1) {
+        width: 31%;
+    }
+    .trade-table table th:nth-child(5),
+    .trade-table table td:nth-child(5) {
+        width: 15%;
+    }
+    .trade-table table th:nth-child(6),
+    .trade-table table td:nth-child(6) {
+        width: 32%;
+    }
+    .trade-table table th:nth-child(10),
+    .trade-table table td:nth-child(10) {
+        width: 22%;
+    }
+    @supports (grid-template-columns: subgrid) {
+        .trade-table table {
+            grid-template-columns: minmax(min-content, max-content) repeat(3, max-content);
+        }
+        .trade-table table th:nth-child(n),
+        .trade-table table td:nth-child(n) {
+            width: auto;
+        }
+        .trade-table table th:nth-child(6),
+        .trade-table table td:nth-child(6) {
+            text-align: center;
+        }
+    }
+}
+
+/* ---------- Mobile trades table v4: two lines per trade.
+   Line 1: pair and open time. Line 2: side, size, entry → exit and P&L, in aligned columns. ---------- */
+@media (max-width: 650px) {
+    @supports (grid-template-columns: subgrid) {
+        .trade-table table {
+            /* logo | side | size | entry → exit | P&L */
+            grid-template-columns: max-content max-content max-content minmax(max-content, 1fr) max-content;
+            justify-content: stretch;
+            column-gap: 10px;
+        }
+        .trade-table tr {
+            padding: 0 12px;
+        }
+        .trade-table thead th:first-child {
+            grid-column: 1 / 3;
+        }
+        .trade-table table th:first-child,
+        .trade-table table th:last-child {
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .trade-table tbody tr.clickable-trade {
+            grid-template-rows: auto auto;
+            row-gap: 7px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+        /* Unwrap the trade cell so its pieces sit on the row's grid. */
+        .trade-table tbody td:first-child,
+        .trade-table tbody td:first-child .trade-link,
+        .trade-table tbody .trade-symbol-info {
+            display: contents;
+        }
+        .trade-table tbody .pair-logos {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            align-self: center;
+        }
+        .trade-table tbody .trade-mobile-head {
+            grid-column: 2 / -1;
+            grid-row: 1;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            min-width: 0;
+        }
+        .trade-table tbody .trade-symbol-name {
+            white-space: nowrap;
+        }
+        .trade-table tbody .trade-mobile-side {
+            grid-column: 2;
+            grid-row: 2;
+            align-self: center;
+        }
+        .trade-table tbody td:nth-child(5),
+        .trade-table tbody td:nth-child(6),
+        .trade-table tbody td:nth-child(10) {
+            grid-row: 2;
+            padding: 0;
+        }
+        .trade-table tbody td:nth-child(5) {
+            grid-column: 3;
+            text-align: left;
+        }
+        .trade-table tbody td:nth-child(6) {
+            grid-column: 4;
+            text-align: center;
+        }
+        .trade-table tbody td:nth-child(10) {
+            grid-column: 5;
+            text-align: right;
+        }
+        .trade-table thead th:nth-child(5) {
+            text-align: left;
+        }
+        .trade-table tbody td[colspan] {
+            display: block;
+            grid-column: 1 / -1;
+            grid-row: auto;
+            padding: 16px 0;
+        }
+        .trade-table tbody .mobile-close {
+            padding: 2px 8px;
+        }
+    }
+}
+@media (max-width: 359px) {
+    @supports (grid-template-columns: subgrid) {
+        /* Logo hidden: same 12px edge on both sides. */
+        .trade-table tr {
+            padding-left: 12px;
+        }
+    }
+}
+
+/* ---------- Mobile trades table v5: duration beside the time, and line 2 on a strict grid.
+   Columns: logo | side | qty | entry | arrow | exit | P&L, so every arrow, price and P&L
+   lines up from trade to trade. ---------- */
+.trade-mobile-duration {
+    display: none;
+}
+@media (max-width: 650px) {
+    @supports (grid-template-columns: subgrid) {
+        .trade-table table {
+            grid-template-columns: max-content max-content max-content max-content max-content minmax(max-content, 1fr) max-content;
+            column-gap: 0;
+        }
+        /* Spacing between columns, set per column so the arrow can sit close to its prices. */
+        .trade-table tbody .trade-mobile-side { margin-right: 10px; }
+        .trade-table tbody .pair-logos { margin-right: 10px; }
+        .trade-table tbody td:nth-child(5) { padding-right: 12px; }
+        .trade-table tbody td:nth-child(10) { padding-left: 12px; }
+        .trade-table thead th:nth-child(5) { padding-right: 12px; }
+
+        .trade-table thead th:first-child { grid-column: 1 / 3; }
+        .trade-table thead th:nth-child(5) { grid-column: 3; text-align: left; }
+        .trade-table thead th:nth-child(6) { grid-column: 4 / 7; text-align: center; }
+        .trade-table thead th:nth-child(10) { grid-column: 7; }
+
+        .trade-table tbody .trade-mobile-head {
+            grid-column: 2 / -1;
+            flex-wrap: wrap;
+            column-gap: 8px;
+            row-gap: 2px;
+        }
+        .trade-table tbody .trade-mobile-duration {
+            display: inline;
+            font-size: 10.5px;
+            line-height: 1.5;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .trade-table tbody .trade-mobile-duration::before {
+            content: "·";
+            margin-right: 8px;
+        }
+
+        /* Line 2: every item centred on the same line, same height. */
+        .trade-table tbody .trade-mobile-side,
+        .trade-table tbody td:nth-child(5),
+        .trade-table tbody td.trade-prices,
+        .trade-table tbody td:nth-child(10) {
+            grid-row: 2;
+            align-self: center;
+            line-height: 22px;
+            font-variant-numeric: tabular-nums;
+        }
+        .trade-table tbody .trade-mobile-side {
+            display: flex;
+            align-items: center;
+            height: 22px;
+        }
+        .trade-table tbody .trade-mobile-side .tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 46px;
+            height: 20px;
+            box-sizing: border-box;
+            padding: 0 6px;
+            line-height: 1;
+        }
+        .trade-table tbody td:nth-child(5) {
+            grid-column: 3;
+            text-align: left;
+        }
+        /* Entry, arrow and exit: three columns of their own. */
+        .trade-table tbody td.trade-prices {
+            grid-column: 4 / 7;
+            display: grid;
+            grid-template-columns: subgrid;
+            align-items: center;
+            text-align: left;
+        }
+        .trade-table tbody .mobile-entry {
+            grid-column: 1;
+            text-align: right;
+        }
+        .trade-table tbody .mobile-exit {
+            display: contents;
+        }
+        .trade-table tbody .mobile-arrow {
+            grid-column: 2;
+            margin: 0 5px;
+            text-align: center;
+        }
+        .trade-table tbody .mobile-exit-price {
+            grid-column: 3;
+            text-align: left;
+        }
+        .trade-table tbody td:nth-child(10) {
+            grid-column: 7;
+            text-align: right;
+        }
+        .trade-table tbody .mobile-close {
+            height: 22px;
+            padding: 0 9px;
+            line-height: 20px;
+            box-sizing: border-box;
+        }
+    }
+}
+
+/* v6: quantity split into number and unit columns, and the header arrow on the price arrow.
+   Columns: logo | side | qty | unit | entry | arrow | exit | P&L. */
+@media (max-width: 650px) {
+    @supports (grid-template-columns: subgrid) {
+        .trade-table table {
+            grid-template-columns: repeat(6, max-content) minmax(max-content, 1fr) max-content;
+        }
+        .trade-table thead th:nth-child(5) { grid-column: 3 / 5; text-align: left; padding-right: 0; }
+        .trade-table thead th:nth-child(6) {
+            grid-column: 5 / 8;
+            display: grid;
+            grid-template-columns: subgrid;
+        }
+        .trade-table thead th:nth-child(6) .th-prices { display: contents; }
+        .trade-table thead th:nth-child(6) .th-prices > :nth-child(1) { grid-column: 1; text-align: right; }
+        .trade-table thead th:nth-child(6) .th-prices > :nth-child(2) { grid-column: 2; text-align: center; margin: 0 5px; }
+        .trade-table thead th:nth-child(6) .th-prices > :nth-child(3) { grid-column: 3; text-align: left; }
+        .trade-table thead th:nth-child(10) { grid-column: 8; }
+
+        .trade-table tbody td.trade-qty {
+            grid-column: 3 / 5;
+            display: grid;
+            grid-template-columns: subgrid;
+            padding-right: 0;
+        }
+        .trade-table tbody .mobile-qty { grid-column: 1; text-align: right; }
+        .trade-table tbody td.trade-qty .mobile-unit { grid-column: 2; text-align: left; margin-left: 4px; margin-right: 12px; }
+        .trade-table tbody td.trade-prices { grid-column: 5 / 8; }
+        .trade-table tbody td:nth-child(10) { grid-column: 8; }
+    }
+}
+@media (max-width: 650px) {
+    @supports (grid-template-columns: subgrid) {
+        /* Number and unit share one font size, so they sit on the prices' baseline. */
+        .trade-table tbody td.trade-qty { align-items: center; }
+        .trade-table tbody td.trade-qty .mobile-unit { font-size: 1em; line-height: 22px; }
+    }
+}
+
+/* v7: no column headings on phones. Each trade line labels itself (side tag, "Lot",
+   entry → exit, coloured P&L), so the header row only added clutter. */
+@media (max-width: 650px) {
+    .trade-table thead {
+        display: none;
+    }
+}
