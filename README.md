@@ -98,7 +98,7 @@ eQuant is a plain static site built with HTML, CSS and JavaScript. There is no b
 
 ## Get the journal
 
-The journal is MIT licensed and self-contained in the `journal/` folder.
+The journal is MIT licensed and lives in the `journal/` folder. All images (logo, favicons and screenshots) are shared from `assets/images/`.
 
 ```bash
 npx degit AhndreWalters/eQuant/journal eQuant-Trade-Journal
@@ -114,7 +114,7 @@ Serve the files from a local server. Browsers restrict storage on pages opened d
 python -m http.server 8000
 ```
 
-Open <http://localhost:8000>. Run the command in the repository folder for the whole site, or in the `journal` folder for the journal on its own. `npx serve .` and the VS Code **Live Server** extension also work.
+Open <http://localhost:8000>. Run the command in the repository folder; the journal is at <http://localhost:8000/journal/app.html>. `npx serve .` and the VS Code **Live Server** extension also work.
 
 ## Deploy
 
@@ -145,7 +145,7 @@ Upload the **contents** of the folder so that `index.html` sits at the top level
 
 ## Host your own copy
 
-1. **Use your own name and logo.** The MIT License does not cover the eQuant name or logo. Replace the logo files in `journal/assets/images/` (`logo.svg`, `logo.png`, `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`) and the name in `journal/index.html` and `journal/app.html`.
+1. **Use your own name and logo.** The MIT License does not cover the eQuant name or logo. Replace the logo files in `assets/images/` (`logo.svg`, `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`) and keep that folder next to `journal/`, and the name in `journal/index.html` and `journal/app.html`.
 2. **The journal has no homepage of its own.** In a folder named `journal`, `journal/index.html` sends visitors to the main homepage one level up; anywhere else it opens the journal (`app.html`).
 3. **Bump the `?v=` number** on the `<link>` and `<script>` tags after editing CSS or JavaScript, so visitors receive the new files.
 4. **Keep `journal/LICENSE`** and the [credits](#credits).

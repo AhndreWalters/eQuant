@@ -30,9 +30,9 @@ Name and logo
 
    The MIT License for the journal covers its code, not the eQuant name or
    logo. If you host your own copy of the journal, give it your own name and
-   logo, and don't present it as the official eQuant. The eQuant logo appears
-   in journal/assets/images/logo.png only so the journal works on its own;
-   replace it in your copy.
+   logo, and don't present it as the official eQuant. The eQuant logo and
+   favicons in assets/images/ are used by the journal; replace them in your
+   copy.
 
 Visitors may use the official eQuant website as intended, free of charge.
 
