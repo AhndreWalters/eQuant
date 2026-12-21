@@ -197,11 +197,6 @@ svg {
     main {
         padding: 12px;
     }
-    .calendar .day {
-        min-height: 45px;
-        padding: 3px;
-        font-size: 11px;
-    }
 }
 @media (max-width: 420px) {
     .metric strong {
@@ -569,9 +564,6 @@ textarea:focus-visible {
     .trade-table {
         padding: 0;
     }
-    .day {
-        min-height: 48px;
-    }
     .metric {
         min-height: 90px;
     }
@@ -701,13 +693,6 @@ legend {
     }
     .metric-bar {
         width: 30%;
-    }
-    .day b {
-        font-size: 10px;
-        overflow-wrap: anywhere;
-    }
-    .day {
-        padding: 4px;
     }
     .edit-grid {
         grid-template-columns: 1fr;
@@ -870,13 +855,6 @@ header nav {
     .calendar-summary {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 12px;
-    }
-    .calendar-grid .day {
-        min-height: 58px;
-        padding: 3px;
-    }
-    .calendar-grid {
-        gap: 3px;
     }
 }
 /* Dashboard rings and accessible trade rows */
@@ -2967,52 +2945,6 @@ body.light #startup-splash {
 }
 
 /* Phones: fit all seven days on screen and show each week's total as a row underneath. */
-@media (max-width: 700px) {
-    .calendar-body {
-        overflow-x: visible;
-    }
-    .calendar.calendar-grid {
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        min-width: 0;
-        gap: 3px;
-    }
-    .calendar-grid .calendar-weekday:nth-child(8) {
-        display: none;
-    }
-    .calendar-weekday {
-        padding: 6px 0;
-        font-size: 9px;
-        letter-spacing: 0;
-    }
-    .calendar-grid .day {
-        min-height: 52px;
-        padding: 4px 3px;
-        gap: 2px;
-    }
-    .calendar-grid .day b {
-        font-size: 9px;
-        letter-spacing: -0.05em;
-        overflow-wrap: anywhere;
-    }
-    .calendar-grid .day small {
-        display: none;
-    }
-    .week-total {
-        grid-column: 1 / -1;
-        grid-template-columns: minmax(0, 1fr) 84px;
-        margin-bottom: 6px;
-        padding: 6px 10px;
-    }
-    .week-total-info {
-        flex-direction: row;
-        align-items: baseline;
-        gap: 10px;
-    }
-    .week-sparkline {
-        width: 100%;
-        height: 24px;
-    }
-}
 
 /* Fallback in case the script never removes the startup overlay. */
 #startup-splash {
@@ -4334,5 +4266,17 @@ body.light {
 @media (max-width: 650px) {
     .trade-table thead {
         display: none;
+    }
+}
+
+/* Phones: the dashboard calendar keeps the desktop layout (all seven days, Week P&L column
+   with sparklines, trade counts) and scrolls sideways when the screen is narrower. */
+@media (max-width: 800px) {
+    .calendar-body {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .calendar.calendar-grid {
+        min-width: 760px;
     }
 }
