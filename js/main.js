@@ -141,16 +141,6 @@
     });
     document.body.appendChild(dots);
 
-    const hero = document.querySelector('.hero');
-    const next = sections[1];
-    if (hero && next) {
-        const cue = document.createElement('a');
-        cue.className = 'scroll-cue';
-        cue.href = '#' + next.id;
-        cue.innerHTML = 'Scroll<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
-        hero.appendChild(cue);
-    }
-
     const navLinks = [...document.querySelectorAll('.nav-links a')];
     const setActive = id => {
         dots.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.hash === '#' + id));
