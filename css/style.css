@@ -429,3 +429,319 @@ progress::-moz-progress-bar { background: var(--accent); }
     /* Item 01 starts level with the intro line; the rest follow down with normal spacing. */
     .journal-layout .feature-list { grid-area: list; align-self: start; }
 }
+
+
+/* ---------- One section per screen ----------
+   Each section fills the screen below the header and the page snaps to the next one,
+   one at a time. A section taller than the screen (such as Learn with the checklist
+   open) still scrolls normally until its end, then snaps on. */
+html { scroll-padding-top: var(--header); }
+@media (min-height: 520px) {
+    html { scroll-snap-type: y mandatory; }
+    .hero,
+    .section {
+        min-height: calc(100vh - var(--header));
+        min-height: calc(100svh - var(--header));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 56px 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+    .hero > .wrap,
+    .section > .wrap { width: min(1120px, 100% - 48px); }
+    .site-footer { margin-top: 0; scroll-snap-align: end; }
+}
+@media (min-height: 520px) and (max-width: 640px) {
+    .hero,
+    .section { padding: 36px 0; }
+    .hero > .wrap,
+    .section > .wrap { width: calc(100% - 32px); }
+}
+/* No snapping inside open dialogs or the menu. */
+html.menu-open { scroll-snap-type: none; }
+
+/* Fade each section in as it arrives (skipped when reduced motion is on). */
+@media (prefers-reduced-motion: no-preference) {
+    html.snap-ready .section > .wrap {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1);
+    }
+    html.snap-ready .section.is-in > .wrap { opacity: 1; transform: none; }
+}
+
+/* Section dots on the right (desktop): show where you are and jump to any section. */
+.section-dots {
+    position: fixed; right: 22px; top: 50%; z-index: 40; translate: 0 -50%;
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 8px 6px; border-radius: 999px;
+    background: rgba(21,22,24,.7); border: 1px solid var(--border-soft);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.section-dots a {
+    position: relative; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+}
+.section-dots a::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--dim);
+    transition: background .2s, transform .2s;
+}
+.section-dots a:hover::before { background: var(--text); }
+.section-dots a.active::before { background: var(--accent); transform: scale(1.45); }
+.section-dots a span {
+    position: absolute; right: 32px; top: 50%; translate: 0 -50%;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    font-size: 12px; font-weight: 600; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--border);
+    opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.section-dots a:hover span,
+.section-dots a:focus-visible span { opacity: 1; }
+@media (max-width: 980px), (max-height: 519px) { .section-dots { display: none; } }
+
+/* "Scroll" cue at the bottom of the intro screen. */
+.scroll-cue {
+    position: absolute; left: 50%; bottom: 22px; translate: -50% 0;
+    display: grid; justify-items: center; gap: 6px;
+    font: 500 11px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim);
+    transition: color .15s;
+}
+.scroll-cue:hover { color: var(--text); }
+.scroll-cue svg { width: 18px; height: 18px; rotate: 90deg; }
+@media (prefers-reduced-motion: no-preference) {
+    .scroll-cue svg { animation: cue-bob 1.8s ease-in-out infinite; }
+    @keyframes cue-bob { 50% { transform: translateX(5px); } }
+}
+@media (max-height: 519px), (max-width: 640px) and (max-height: 700px) { .scroll-cue { display: none; } }
+
+/* Header links light up for the section on screen. */
+.nav-links a.active { color: var(--text); background: var(--panel); }
+
+
+/* ---------- Consistency fixes ---------- */
+/* Tablets and phones: the label (Referral Link, Free, ...) always sits on its own line under the
+   card title, so all cards line up the same way. */
+@media (max-width: 980px) {
+    .card h3 { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+/* Privacy rows: label and tag stay level, long labels wrap neatly beside the tag. */
+.row-static > span:first-child { flex: 1; min-width: 0; }
+.row-static .tag { flex: none; }
+
+/* Footer on phones: Explore and Project become compact rows of pills instead of long lists. */
+@media (max-width: 640px) {
+    .site-footer { padding-top: 40px; }
+    .foot { grid-template-columns: 1fr; gap: 24px; }
+    .foot-col { display: flex; flex-wrap: wrap; gap: 8px; }
+    .foot-col h4 { flex: 0 0 100%; margin: 0 0 2px; }
+    .foot-col a {
+        display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
+        border-radius: 999px; border: 1px solid var(--border-soft); background: var(--panel);
+        font-size: 13.5px; color: var(--muted);
+    }
+    .foot-col a:active { background: var(--panel-2); color: var(--text); }
+    .legal { margin-top: 28px; }
+}
+
+/* Printing: show every section, even ones not yet scrolled to. */
+@media print {
+    html { scroll-snap-type: none !important; }
+    html.snap-ready .section > .wrap { opacity: 1 !important; transform: none !important; }
+    .section-dots, .scroll-cue, .site-header { display: none !important; }
+    body { padding-top: 0; }
+}
+/* Footer on phones, evened out: Explore is one segmented bar, Project is a 2 x 2 grid. */
+@media (max-width: 640px) {
+    .foot-col { display: grid; gap: 8px; }
+    .foot-col h4 { grid-column: 1 / -1; margin: 0; }
+    .foot-col a { justify-content: center; text-align: center; padding: 0 6px; min-height: 40px; width: auto; }
+    .foot-col[aria-label="Explore"] {
+        grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    }
+    .foot-col[aria-label="Explore"] h4 { margin-bottom: 8px; }
+    .foot-col[aria-label="Explore"] a { border-radius: 0; border-left-width: 0; }
+    .foot-col[aria-label="Explore"] a:nth-of-type(1) { border-left-width: 1px; border-radius: 12px 0 0 12px; }
+    .foot-col[aria-label="Explore"] a:last-of-type { border-radius: 0 12px 12px 0; }
+    .foot-col[aria-label="Project"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot-col[aria-label="Project"] a { border-radius: 12px; }
+}
+@media (max-width: 359px) {
+    .foot-col[aria-label="Explore"] a { font-size: 12px; padding: 0 2px; }
+}
+
+
+/* Smooth scrolling: native scrolling with gentle snapping. The page settles onto a section
+   when you stop near one, but never holds you back, so long sections and the footer scroll
+   freely. */
+@media (min-height: 520px) {
+    html { scroll-snap-type: y proximity; }
+    .hero,
+    .section { scroll-snap-stop: normal; }
+    .site-footer { scroll-snap-align: none; }
+}
+/* Quicker, lighter fade so content is never waiting to appear. */
+@media (prefers-reduced-motion: no-preference) {
+    html.snap-ready .section > .wrap {
+        transform: translateY(16px);
+        transition: opacity .35s ease, transform .35s ease;
+    }
+}
+/* Final: no scroll snapping at all. Each section still fills one screen, but scrolling is
+   the browser's own, so it is never pulled back, held or delayed. */
+html, html.menu-open { scroll-snap-type: none !important; }
+.hero, .section, .site-footer { scroll-snap-align: none !important; scroll-snap-stop: normal !important; }
+
+
+/* ---------- Tools cards ----------
+   Logo on the left, sized to match the name and label stacked beside it;
+   description and link full width underneath. Same layout on every screen size. */
+#tools .card,
+#tools .grid-3 .card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 16px;
+    row-gap: 0;
+    align-items: center;
+    padding: 22px;
+}
+#tools .card-media {
+    grid-column: 1; grid-row: 1;
+    width: 56px; height: 56px; margin: 0; border-radius: 14px;
+}
+#tools .card h3 {
+    grid-column: 2; grid-row: 1;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 6px; margin: 0;
+    font-size: 18px; line-height: 1.2;
+}
+#tools .card h3 .tag { height: 21px; font-size: 10.5px; }
+#tools .card p {
+    grid-column: 1 / -1; grid-row: 2;
+    margin-top: 16px;
+    align-self: start;
+}
+#tools .card .card-link {
+    grid-column: 1 / -1; grid-row: 3;
+    align-self: end;
+    padding-top: 16px;
+}
+@media (max-width: 640px) {
+    #tools .card,
+    #tools .grid-3 .card { grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; padding: 18px; }
+    #tools .card-media { width: 52px; height: 52px; border-radius: 13px; }
+    #tools .card h3 { font-size: 17px; }
+    #tools .card p { margin-top: 14px; font-size: 14.5px; }
+    #tools .card .card-link { padding-top: 12px; }
+}
+/* Tablets: one card per row (like phones), so long names never wrap and the cards stay even. */
+@media (max-width: 980px) {
+    #tools .grid-3 { grid-template-columns: 1fr; gap: 12px; }
+}
+
+
+/* ---------- Getting Started: a four-step path ----------
+   Numbered nodes joined by a line; the number is the tick button. Done steps and the
+   line after them turn green, and the next step to do is highlighted. Left to right on
+   desktop, top to bottom on phones. */
+.start { margin-top: 32px; }
+.start-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.start-head h3 { font-size: 18px; letter-spacing: -0.3px; }
+.start-hint { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+.start-meter { display: grid; justify-items: end; gap: 6px; flex: none; }
+.start-meter span:first-child { font-size: 13px; color: var(--muted); }
+.start-bar { display: block; width: 140px; height: 5px; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+.start-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--green); transition: width .4s cubic-bezier(.2,.8,.2,1); }
+
+.start-steps { --gap: 14px; --node: 38px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.start-step { position: relative; display: flex; flex-direction: column; align-items: center; }
+/* Connector to the next step */
+.start-step:not(:last-child)::after {
+    content: ''; position: absolute; z-index: 0;
+    top: calc(var(--node) / 2 - 1px); left: calc(50% + var(--node) / 2 + 6px);
+    width: calc(100% + var(--gap) - var(--node) - 12px); height: 2px; border-radius: 2px;
+    background: var(--border); transition: background .3s;
+}
+.start-step.is-done:not(:last-child)::after { background: var(--green); }
+
+.start-node {
+    position: relative; z-index: 1; display: grid; place-items: center; flex: none;
+    width: var(--node); height: var(--node); padding: 0; border-radius: 50%; cursor: pointer;
+    border: 1.5px solid var(--border); background: var(--panel); color: var(--muted);
+    font: 600 14px var(--mono);
+    transition: background .2s, border-color .2s, color .2s, transform .15s, box-shadow .2s;
+}
+.start-node svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.start-node:hover { border-color: var(--green); color: var(--text); }
+.start-node:active { transform: scale(.94); }
+.start-step.is-next .start-node { border-color: var(--accent); color: var(--text); box-shadow: 0 0 0 4px rgba(77,163,255,.15); }
+.start-step.is-done .start-node { background: var(--green); border-color: var(--green); color: #04140c; box-shadow: none; }
+.start-step.is-done .start-n { display: none; }
+.start-step.is-done .start-node svg { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+    .start-step.is-done .start-node svg { animation: tick-pop .3s cubic-bezier(.2,.8,.2,1.4); }
+    @keyframes tick-pop { from { transform: scale(.4); opacity: 0; } }
+}
+
+.start-card {
+    flex: 1; width: 100%; margin-top: 14px; padding: 18px; display: flex; flex-direction: column;
+    border-radius: var(--radius); border: 1px solid var(--border-soft); background: var(--panel);
+    transition: border-color .2s, background .2s, opacity .2s;
+}
+.start-badge {
+    display: none; align-self: flex-start; margin-bottom: 10px; padding: 2px 9px; border-radius: 999px;
+    font: 500 11px var(--mono); letter-spacing: .4px; color: var(--accent);
+    background: rgba(77,163,255,.1); border: 1px solid rgba(77,163,255,.25);
+}
+.start-step.is-next .start-badge { display: inline-flex; }
+.start-step.is-next .start-card { border-color: rgba(77,163,255,.35); background: linear-gradient(180deg, rgba(77,163,255,.06), var(--panel) 60%); }
+.start-card h4 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.2px; }
+.start-card p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.start-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: auto; padding-top: 14px; }
+.start-links a { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.start-links svg { width: 13px; height: 13px; }
+.start-step.is-done .start-card { opacity: .7; }
+.start-step.is-done .start-card h4 { text-decoration: line-through; text-decoration-color: var(--dim); }
+.start-foot { margin-top: 12px; font-size: 12.5px; color: var(--dim); }
+
+/* Tablets and phones: the path runs top to bottom, node on the left. */
+@media (max-width: 980px) {
+    .start-steps { grid-template-columns: 1fr; --gap: 10px; }
+    .start-step { display: grid; grid-template-columns: var(--node) minmax(0, 1fr); column-gap: 14px; align-items: start; }
+    .start-card { margin-top: 0; }
+    .start-step:not(:last-child)::after {
+        top: calc(var(--node) + 6px); left: calc(var(--node) / 2 - 1px);
+        width: 2px; height: auto; bottom: calc(var(--gap) * -1 - 6px + 6px);
+        bottom: calc(-1 * var(--gap) + 6px);
+    }
+}
+@media (max-width: 640px) {
+    .start { margin-top: 26px; }
+    .start-head { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 14px; }
+    .start-meter { grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; }
+    .start-meter span:first-child { order: 2; }
+    .start-bar { width: 100%; }
+    .start-steps { --node: 34px; }
+    .start-card { padding: 14px 16px; border-radius: 14px; }
+    .start-card h4 { font-size: 15.5px; }
+    .start-card p { font-size: 13.5px; }
+    .start-links { padding-top: 10px; }
+}
+/* "Up next" sits on the card's top edge, so every title stays level. */
+.start-card { position: relative; }
+.start-badge {
+    position: absolute; top: 0; left: 16px; translate: 0 -50%; margin: 0;
+    background: #0f1a26;
+}
+@media (max-width: 980px) {
+    .start-steps { --gap: 16px; }
+}
+
+/* No heading above the steps: give the path a little room from the guide cards. */
+.start { margin-top: 28px; }
+@media (max-width: 640px) { .start { margin-top: 22px; } }
+
+/* Getting Started has no header or note: the steps sit straight under the guides. */
+.start { margin-top: 28px; }
+@media (max-width: 640px) { .start { margin-top: 20px; } }

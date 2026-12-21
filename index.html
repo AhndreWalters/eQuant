@@ -20,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg?v=green1">
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32.png?v=green1">
     <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png?v=green1">
-    <link rel="stylesheet" href="./css/style.css?v=home-20261219t6">
+    <link rel="stylesheet" href="./css/style.css?v=home-20261220path2">
 </head>
 <body>
     <!-- Icons: Lucide (https://lucide.dev), ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
@@ -190,7 +190,7 @@
                 <div class="section-head">
                     <span class="eyebrow">Learn</span>
                     <h2>New To Trading? Start Here.</h2>
-                    <p>Two free guides and a nine-step checklist that takes you from the basics to your first demo trades.</p>
+                    <p>Two free guides and four simple steps from the basics to your first demo trades.</p>
                 </div>
                 <div class="grid grid-2">
                     <a class="card card-text" href="https://ahndrewalters.github.io/The-Candlestick-Trading-Bible/" rel="noopener noreferrer" target="_blank">
@@ -205,86 +205,45 @@
                     </a>
                 </div>
 
-                <div class="panel checklist" id="getting-started">
-                    <div class="panel-head">
-                        <div>
-                            <h3>Getting Started Checklist</h3>
-                            <span id="progress-text" aria-live="polite">0 of 9 steps completed</span>
-                        </div>
-                        <progress id="progress" max="9" value="0">0 of 9</progress>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="01" aria-label="Mark Learn The Basics complete"></label>
-                        <details>
-                            <summary>Learn The Basics<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Understand pips, leverage, margin, stop-loss orders and risk management before your first demo trade.</p></div>
-                        </details>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="02" aria-label="Mark Set Up TradingView complete"></label>
-                        <details>
-                            <summary>Set Up TradingView<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Create a free account through <a href="https://www.tradingview.com/pricing/?share_your_love=Ahndre" rel="noopener noreferrer sponsored" target="_blank">our referral link</a> and stay on the free Basic plan while you learn. If you upgrade later, buy on the TradingView website, not in the app, so the referral reward applies.</p></div>
-                        </details>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="03" aria-label="Mark Choose A Broker complete"></label>
-                        <details>
-                            <summary>Choose A Broker<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Compare fees, regulation and availability in your country. You can look at <a href="https://portal.blueberrymarkets.com/rc/up4852xppt" rel="noopener noreferrer sponsored" target="_blank">Blueberry Markets</a> or <a href="https://www.forexfactory.com/brokers" rel="noopener noreferrer" target="_blank">compare other brokers</a>.</p></div>
-                        </details>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="04" aria-label="Mark Open A Demo Account complete"></label>
-                        <details>
-                            <summary>Open A Demo Account<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Practise with virtual funds first. Read the fees, account terms and risk disclosures before you ever fund a live account.</p></div>
-                        </details>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="05" aria-label="Mark Connect Your Broker To TradingView complete"></label>
-                        <details>
-                            <summary>Connect Your Broker To TradingView<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body">
-                                <ol>
-                                    <li>In the Blueberry client portal, create a “TradingView (powered by Blueberry.X)” account.</li>
-                                    <li>Blueberry emails you a separate Blueberry.X login.</li>
-                                    <li>In TradingView, open a chart, then the Trading Panel.</li>
-                                    <li>Choose Blueberry and log in with your Blueberry.X details.</li>
-                                </ol>
-                                <p>This route needs a deposit, so it's for live trading. On mobile, add Blueberry to your favourites on desktop first. <a href="https://blueberrymarkets.com/trading/tradingview" rel="noopener noreferrer" target="_blank">Blueberry's full guide</a>.</p>
+                <div class="start" id="getting-started">
+                    <ol class="start-steps">
+                        <li class="start-step" data-step="s1">
+                            <button type="button" class="start-node" aria-pressed="false" aria-label="Step 1: Learn The Basics. Mark as done"><span class="start-n">1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                            <div class="start-card">
+                                <span class="start-badge">Up next</span>
+                                <h4>Learn The Basics</h4>
+                                <p>Understand pips, leverage, stop-losses and risk before you place a trade.</p>
+                                <div class="start-links"><a href="https://ahndrewalters.github.io/The-Candlestick-Trading-Bible/" rel="noopener noreferrer" target="_blank">Candlestick Guide<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
                             </div>
-                        </details>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="06" aria-label="Mark Check The News complete"></label>
-                        <details>
-                            <summary>Check The News<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Look at the Forex Factory calendar before you trade, so a big release doesn't move the market against you.</p></div>
-                        </details>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="07" aria-label="Mark Place Demo Trades complete"></label>
-                        <details>
-                            <summary>Place Demo Trades<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Pick one pair, write down your entry, exit and risk rules, and follow them the same way every time.</p></div>
-                        </details>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="08" aria-label="Mark Journal Every Trade complete"></label>
-                        <details>
-                            <summary>Journal Every Trade<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Log each trade in the <a href="./journal/app.html">eQuant Trade Journal</a> with a screenshot and a note on why you took it.</p></div>
-                        </details>
-                    </div>
-                    <div class="row">
-                        <label class="check"><input type="checkbox" data-step="09" aria-label="Mark Review Every Week complete"></label>
-                        <details>
-                            <summary>Review Every Week<span class="plus" aria-hidden="true"></span></summary>
-                            <div class="row-body"><p>Use the calendar and breakdowns to see what works, then do more of it. Only go live once your demo results are consistent.</p></div>
-                        </details>
-                    </div>
-                    <p class="panel-foot">Your progress is saved in this browser only.</p>
+                        </li>
+                        <li class="start-step" data-step="s2">
+                            <button type="button" class="start-node" aria-pressed="false" aria-label="Step 2: Set Up Free Accounts. Mark as done"><span class="start-n">2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                            <div class="start-card">
+                                <span class="start-badge">Up next</span>
+                                <h4>Set Up Free Accounts</h4>
+                                <p>Get a free TradingView account, then open a demo account with a broker.</p>
+                                <div class="start-links"><a href="https://www.tradingview.com/pricing/?share_your_love=Ahndre" rel="noopener noreferrer sponsored" target="_blank">TradingView (referral)<svg aria-hidden="true"><use href="#i-ext"/></svg></a><a href="https://portal.blueberrymarkets.com/rc/up4852xppt" rel="noopener noreferrer sponsored" target="_blank">Blueberry (affiliate)<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+                            </div>
+                        </li>
+                        <li class="start-step" data-step="s3">
+                            <button type="button" class="start-node" aria-pressed="false" aria-label="Step 3: Practise On Demo. Mark as done"><span class="start-n">3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                            <div class="start-card">
+                                <span class="start-badge">Up next</span>
+                                <h4>Practise On Demo</h4>
+                                <p>Check the news first, pick one pair and follow the same rules every time.</p>
+                                <div class="start-links"><a href="https://www.forexfactory.com" rel="noopener noreferrer" target="_blank">News Calendar<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+                            </div>
+                        </li>
+                        <li class="start-step" data-step="s4">
+                            <button type="button" class="start-node" aria-pressed="false" aria-label="Step 4: Journal And Review. Mark as done"><span class="start-n">4</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                            <div class="start-card">
+                                <span class="start-badge">Up next</span>
+                                <h4>Journal And Review</h4>
+                                <p>Log every trade, review weekly and only go live once results are consistent.</p>
+                                <div class="start-links"><a href="./journal/app.html">Open Journal<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </section>
@@ -326,8 +285,50 @@
                     </div>
                     <div class="row">
                         <details>
+                            <summary>Does It Work On My Phone?<span class="plus" aria-hidden="true"></span></summary>
+                            <div class="row-body"><p>Yes. The journal runs in any modern browser on a phone, tablet or computer, and the layout adapts to small screens. Each browser keeps its own journal, so use a backup to move trades between devices.</p></div>
+                        </details>
+                    </div>
+                    <div class="row">
+                        <details>
                             <summary>Can I Move My Journal To Another Device?<span class="plus" aria-hidden="true"></span></summary>
                             <div class="row-body"><p>Yes. Export a JSON backup from Settings &gt; Data &amp; Backups and import it on the other device. Keep backups private, as they contain your journal in readable form.</p></div>
+                        </details>
+                    </div>
+                    <div class="row">
+                        <details>
+                            <summary>Which Markets Can I Journal?<span class="plus" aria-hidden="true"></span></summary>
+                            <div class="row-body"><p>Any instrument you trade: forex pairs, gold and silver, indices, oil, crypto, stocks and futures. P&amp;L is shown in US dollars, and trades quoted in another currency are converted using daily exchange rates.</p></div>
+                        </details>
+                    </div>
+                    <div class="row">
+                        <details>
+                            <summary>Can I Import Trades From My Broker?<span class="plus" aria-hidden="true"></span></summary>
+                            <div class="row-body"><p>Yes. Export your trade history from your broker or TradingView as a CSV or Excel file, then import it and match each column to the right field. You can check the preview before anything is saved.</p></div>
+                        </details>
+                    </div>
+                    <div class="row">
+                        <details>
+                            <summary>Can I Track Prop Firm And Demo Accounts Separately?<span class="plus" aria-hidden="true"></span></summary>
+                            <div class="row-body"><p>Yes. Add as many accounts as you like and mark each one as Live, Demo or Prop Firm. Record deposits and withdrawals so each balance matches your broker, and filter the dashboard by account.</p></div>
+                        </details>
+                    </div>
+                    <div class="row">
+                        <details>
+                            <summary>What Happens If I Clear My Browser Data?<span class="plus" aria-hidden="true"></span></summary>
+                            <div class="row-body"><p>Your journal is deleted from that browser, along with its screenshots. Private or incognito windows also forget everything when closed. Export a JSON backup from Settings &gt; Data &amp; Backups regularly so you can restore it.</p></div>
+                        </details>
+                    </div>
+                    <div class="row">
+                        <details>
+                            <summary>Does It Work Offline?<span class="plus" aria-hidden="true"></span></summary>
+                            <div class="row-body"><p>You need an internet connection to open the journal and to load charts, spreadsheet imports, symbol logos and exchange rates. Your trades are stored in your browser either way, so nothing is lost when you go offline.</p></div>
+                        </details>
+                    </div>
+                    <div class="row">
+                        <details>
+                            <summary>Does eQuant Give Trading Signals Or Advice?<span class="plus" aria-hidden="true"></span></summary>
+                            <div class="row-body"><p>No. eQuant is a journal and a set of free learning resources. It records and analyses the trades you choose to take, and nothing on the site is financial advice.</p></div>
                         </details>
                     </div>
                     <div class="row">
@@ -410,6 +411,6 @@
         </div>
     </dialog>
 
-    <script src="./js/main.js?v=home-20261219p"></script>
+    <script src="./js/main.js?v=home-20261220path2"></script>
 </body>
 </html>

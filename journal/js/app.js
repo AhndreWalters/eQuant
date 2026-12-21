@@ -1399,34 +1399,35 @@ function pairLogo(symbol) {
         [['COPPER', 'XCU', 'HG'], { p: 'metal/copper' }]
     ];
     const lookup = t => aliases.find(([keys]) => keys.includes(t))?.[1];
-    const metals = { XAU: 'gold', XAG: 'silver', XPT: 'platinum', XPD: 'palladium', XCU: 'copper' };
     const quotes = ['USDT', 'USDC', 'USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'BTC', 'ETH'];
     // A ticker like EURUSDM or EURUSD2 still counts as EURUSD.
     const fx6 = raw.slice(0, 6);
     const isFx = t => t.length === 6 && countries[t.slice(0, 3)] && countries[t.slice(3, 6)];
     const ticker = isFx(fx6) && raw.length <= 8 ? fx6 : raw;
-    const quoteLogo = q => (countries[q] ? flag(countries[q]) : crypto.includes(q) ? { p: 'crypto/XTVC' + q } : null);
     const underlying =
         ticker.match(/^([A-Z]+)\s*\d{6}[CP]\d+$/)?.[1] || ticker.replace(/(?:[FGHJKMNQUVXZ]\d{1,4}|\d!)$/, '');
+    // Only currency pairs show two logos. Metals, crypto, indices and everything else show
+    // one: the instrument itself (XAUUSD is just gold, BTCUSDT is just Bitcoin).
+    const metalCodes = { XAU: 'gold', XAG: 'silver', XPT: 'platinum', XPD: 'palladium', XCU: 'copper', GOLD: 'gold', SILVER: 'silver' };
+    const metalHit = ticker.match(/^(XAU|XAG|XPT|XPD|XCU|GOLD|SILVER)(?:[A-Z]{3,4})?$/);
+    // Index CFDs often carry their currency (NAS100USD, DE30EUR) or a short suffix (US30M).
+    const indexLike = t =>
+        lookup(t) ||
+        lookup(t.replace(/(USD|EUR|GBP|JPY|AUD|CAD|CHF|HKD)$/, '')) ||
+        lookup(t.replace(/(CASH|SPOT|ROLL|M|C)$/, ''));
+    const coin = crypto
+        .slice()
+        .sort((a, b) => b.length - a.length)
+        .find(c => ticker === c || (ticker.startsWith(c) && quotes.some(q => ticker.slice(c.length).startsWith(q))));
     let logos = [];
     if (isFx(ticker)) logos = [flag(countries[ticker.slice(0, 3)]), flag(countries[ticker.slice(3, 6)])];
-    else if (metals[ticker.slice(0, 3)] && ticker.length === 6 && quoteLogo(ticker.slice(3)))
-        logos = [{ p: 'metal/' + metals[ticker.slice(0, 3)] }, quoteLogo(ticker.slice(3))];
-    else if (lookup(ticker) || lookup(underlying)) logos = [lookup(ticker) || lookup(underlying)];
-    else {
-        const coin = crypto
-            .slice()
-            .sort((a, b) => b.length - a.length)
-            .find(c => ticker === c || quotes.some(q => ticker === c + q));
-        if (coin) {
-            const q = ticker.slice(coin.length);
-            logos = [{ p: 'crypto/XTVC' + coin }];
-            if (q && quoteLogo(q)) logos.push(quoteLogo(q));
-        } else if (names[ticker] || names[underlying]) logos = [{ p: names[ticker] || names[underlying] }];
-        else if (/^(US|EU|GB|JP|CA|AU|NZ|CN|DE|FR)(GDP|CPI|INTR|UR|IR|PMI|10Y|02Y)/.test(ticker))
-            logos = [flag(ticker.slice(0, 2))];
-        else if (ticker === 'UNRATE' || ticker === 'FEDFUNDS') logos = [flag('US')];
-    }
+    else if (metalHit) logos = [{ p: 'metal/' + metalCodes[metalHit[1]] }];
+    else if (indexLike(ticker) || lookup(underlying)) logos = [indexLike(ticker) || lookup(underlying)];
+    else if (coin) logos = [{ p: 'crypto/XTVC' + coin }];
+    else if (names[ticker] || names[underlying]) logos = [{ p: names[ticker] || names[underlying] }];
+    else if (/^(US|EU|GB|JP|CA|AU|NZ|CN|DE|FR)(GDP|CPI|INTR|UR|IR|PMI|10Y|02Y)/.test(ticker))
+        logos = [flag(ticker.slice(0, 2))];
+    else if (ticker === 'UNRATE' || ticker === 'FEDFUNDS') logos = [flag('US')];
     const dual = logos.length === 2;
     const initials = esc(ticker.replace(/[^A-Z0-9]/g, '').slice(0, dual ? 1 : 2) || '?');
     return `<span class="pair-logos tv-logo ${dual ? 'dual-logo' : 'single-logo'}" aria-hidden="true"><span class="pair-fallback">${initials}</span>${logos

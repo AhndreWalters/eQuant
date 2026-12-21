@@ -86,34 +86,92 @@
         trigger.addEventListener('click', e => { e.preventDefault(); openDialog(dialog); });
     });
 
-    // Getting started checklist, saved in this browser
-    const STORAGE_KEY = 'aplab-progress';
-    const steps = [...document.querySelectorAll('[data-step]')];
-    const progressBar = document.getElementById('progress');
-    const progressText = document.getElementById('progress-text');
-    let saved = [];
+    // Getting started: four steps, ticked off in place and saved in this browser.
+    const STORAGE_KEY = 'equant-start';
+    const OLD_KEY = 'aplab-progress';
+    const startSteps = [...document.querySelectorAll('.start-step')];
+    let doneSteps = [];
     try {
-        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (!Array.isArray(saved)) saved = [];
-    } catch {
-        saved = [];
-    }
-    const updateProgress = () => {
-        const done = steps.filter(step => step.checked).map(step => step.dataset.step);
-        progressBar.max = steps.length;
-        progressBar.value = done.length;
-        progressText.textContent = `${done.length} of ${steps.length} steps completed`;
-        steps.forEach(step => step.closest('.row').classList.toggle('done', step.checked));
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
-        } catch {
-            // Storage is blocked in some private browsers.
+        const savedNew = localStorage.getItem(STORAGE_KEY);
+        if (savedNew) doneSteps = JSON.parse(savedNew);
+        else {
+            // Carry over progress from the old nine-step checklist.
+            const old = JSON.parse(localStorage.getItem(OLD_KEY) || '[]');
+            const has = ids => Array.isArray(old) && ids.every(id => old.includes(id));
+            doneSteps = [['s1', ['01']], ['s2', ['02', '03', '04']], ['s3', ['06', '07']], ['s4', ['08', '09']]]
+                .filter(([, ids]) => has(ids)).map(([id]) => id);
         }
+        if (!Array.isArray(doneSteps)) doneSteps = [];
+    } catch {
+        doneSteps = [];
+    }
+    const renderStart = () => {
+        const next = startSteps.find(el => !doneSteps.includes(el.dataset.step));
+        startSteps.forEach(el => {
+            const isDone = doneSteps.includes(el.dataset.step);
+            el.classList.toggle('is-done', isDone);
+            el.classList.toggle('is-next', el === next);
+            el.querySelector('.start-node').setAttribute('aria-pressed', String(isDone));
+        });
     };
-    steps.forEach(step => {
-        step.checked = saved.includes(step.dataset.step);
-        step.addEventListener('change', updateProgress);
+    startSteps.forEach(el => {
+        el.querySelector('.start-node').addEventListener('click', () => {
+            const id = el.dataset.step;
+            doneSteps = doneSteps.includes(id) ? doneSteps.filter(x => x !== id) : [...doneSteps, id];
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneSteps)); } catch { /* storage blocked */ }
+            renderStart();
+        });
     });
-    updateProgress();
+    renderStart();
+
+    // One section per screen: dots to jump between sections, highlight the current one,
+    // and fade each section in as it arrives.
+    const sections = [...document.querySelectorAll('main > section')];
+    const labelOf = sec => sec.id ? (sec.querySelector('.eyebrow')?.textContent.trim() || sec.id) : 'Home';
+    const dots = document.createElement('nav');
+    dots.className = 'section-dots';
+    dots.setAttribute('aria-label', 'Page sections');
+    sections.forEach((sec, i) => {
+        if (!sec.id) sec.id = 'top';
+        const a = document.createElement('a');
+        a.href = '#' + sec.id;
+        a.innerHTML = `<span>${labelOf(sec)}</span>`;
+        a.setAttribute('aria-label', labelOf(sec));
+        dots.appendChild(a);
+    });
+    document.body.appendChild(dots);
+
+    const hero = document.querySelector('.hero');
+    const next = sections[1];
+    if (hero && next) {
+        const cue = document.createElement('a');
+        cue.className = 'scroll-cue';
+        cue.href = '#' + next.id;
+        cue.innerHTML = 'Scroll<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+        hero.appendChild(cue);
+    }
+
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const setActive = id => {
+        dots.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.hash === '#' + id));
+        navLinks.forEach(a => a.classList.toggle('active', a.hash === '#' + id));
+    };
+    if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('snap-ready');
+        // Current section: whichever crosses the middle of the screen.
+        const current = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+        }, { rootMargin: '-50% 0px -50% 0px' });
+        // Fade in once a section is a little way on screen.
+        const reveal = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('is-in'); reveal.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        sections.forEach(sec => { current.observe(sec); reveal.observe(sec); });
+    } else {
+        setActive(sections[0].id);
+    }
+
 
 })();
