@@ -297,7 +297,7 @@ td:nth-child(n + 5),
 .trade-table td {
     padding: 14px 20px;
 }
-.trade-table td:nth-child(2) {
+.trade-table td:nth-child(4) {
     color: var(--muted);
 }
 
@@ -1231,23 +1231,23 @@ dialog {
     padding-left: 18px;
     width: 23%;
 }
-.trade-table th:nth-child(2) {
+.trade-table th:nth-child(4) {
     width: 19%;
 }
-.trade-table th:nth-child(3) {
+.trade-table th:nth-child(6) {
     width: 8%;
 }
-.trade-table th:nth-child(4) {
+.trade-table th:nth-child(7) {
     width: 13%;
 }
-.trade-table th:nth-child(5) {
+.trade-table th:nth-child(8) {
     width: 8%;
 }
-.trade-table th:nth-child(6),
-.trade-table th:nth-child(7) {
+.trade-table th:nth-child(9),
+.trade-table th:nth-child(10) {
     width: 9%;
 }
-.trade-table th:nth-child(8) {
+.trade-table th:nth-child(11) {
     width: 11%;
 }
 .trade-table td:first-child .trade-link {
@@ -1277,19 +1277,19 @@ dialog {
 .trade-table td:first-child {
     width: 15%;
 }
-.trade-table th:nth-child(2) {
+.trade-table th:nth-child(4) {
     width: 17%;
 }
-.trade-table th:nth-child(3),
-.trade-table th:nth-child(5) {
+.trade-table th:nth-child(6),
+.trade-table th:nth-child(8) {
     width: 10%;
 }
-.trade-table th:nth-child(4) {
+.trade-table th:nth-child(7) {
     width: 15%;
 }
-.trade-table th:nth-child(6),
-.trade-table th:nth-child(7),
-.trade-table th:nth-child(8) {
+.trade-table th:nth-child(9),
+.trade-table th:nth-child(10),
+.trade-table th:nth-child(11) {
     width: 11%;
 }
 .trade-table th {
@@ -2976,13 +2976,13 @@ body.light .win-rate-counts .breakeven-count .outcome-letter {
         text-align: left;
         padding-left: 10px;
     }
-    .trade-table table th:nth-child(2),
-    .trade-table table td:nth-child(2) {
+    .trade-table table th:nth-child(4),
+    .trade-table table td:nth-child(4) {
         width: 39cqw;
         font-size: 12px;
     }
-    .trade-table table th:nth-child(3),
-    .trade-table table td:nth-child(3) {
+    .trade-table table th:nth-child(6),
+    .trade-table table td:nth-child(6) {
         width: 22cqw;
     }
     .trade-table td:first-child .trade-link {
@@ -3013,7 +3013,7 @@ body.light .win-rate-counts .breakeven-count .outcome-letter {
         overflow-wrap: anywhere;
         white-space: normal;
     }
-    .trade-table td:nth-child(2) {
+    .trade-table td:nth-child(4) {
         white-space: normal;
     }
 }
@@ -3307,8 +3307,7 @@ body.light {
 
 /* ---------- Mobile trades table: Pair/side, Lots, Entry, Exit, P&L with no sideways scroll ---------- */
 .trade-mobile-side,
-.th-short,
-.trade-table .mobile-close {
+.th-short {
     display: none;
 }
 @media (max-width: 650px) {
@@ -3322,16 +3321,16 @@ body.light {
         min-width: 0;
     }
     /* Hide Opened, Side, Status, Duration and Commission */
-    .trade-table table th:nth-child(2),
-    .trade-table table td:nth-child(2),
-    .trade-table table th:nth-child(3),
-    .trade-table table td:nth-child(3),
     .trade-table table th:nth-child(4),
     .trade-table table td:nth-child(4),
-    .trade-table table th:nth-child(8),
-    .trade-table table td:nth-child(8),
-    .trade-table table th:nth-child(9),
-    .trade-table table td:nth-child(9) {
+    .trade-table table th:nth-child(6),
+    .trade-table table td:nth-child(6),
+    .trade-table table th:nth-child(7),
+    .trade-table table td:nth-child(7),
+    .trade-table table th:nth-child(11),
+    .trade-table table td:nth-child(11),
+    .trade-table table th:nth-child(12),
+    .trade-table table td:nth-child(12) {
         display: none;
     }
     .trade-table table th:nth-child(n),
@@ -3349,18 +3348,18 @@ body.light {
         padding-left: 8px;
         text-align: left;
     }
-    .trade-table table th:nth-child(5),
-    .trade-table table td:nth-child(5) {
+    .trade-table table th:nth-child(8),
+    .trade-table table td:nth-child(8) {
         width: 10%;
     }
-    .trade-table table th:nth-child(6),
-    .trade-table table td:nth-child(6),
-    .trade-table table th:nth-child(7),
-    .trade-table table td:nth-child(7) {
-        width: 19%;
-    }
+    .trade-table table th:nth-child(9),
+    .trade-table table td:nth-child(9),
     .trade-table table th:nth-child(10),
     .trade-table table td:nth-child(10) {
+        width: 19%;
+    }
+    .trade-table table th:nth-child(13),
+    .trade-table table td:nth-child(13) {
         width: 25%;
         padding-right: 8px;
         text-align: right;
@@ -3419,10 +3418,10 @@ body.light {
         line-height: 1.5;
         letter-spacing: 0.03em;
     }
-    .trade-table td:nth-child(10) .pnl-na {
+    .trade-table td:nth-child(13) .pnl-na {
         display: none;
     }
-    .trade-table .mobile-close {
+    .trade-table .trade-close {
         display: inline-block;
         margin: 0;
         padding: 3px 8px;
@@ -3470,8 +3469,8 @@ body.light {
             padding: 11px 0;
             font-size: 11px;
         }
-        .trade-table table th:nth-child(5),
-        .trade-table table td:nth-child(5) {
+        .trade-table table th:nth-child(8),
+        .trade-table table td:nth-child(8) {
             text-align: center;
         }
         .trade-table table th:first-child,
@@ -3645,8 +3644,8 @@ body.light {
     display: contents;
 }
 @media (max-width: 650px) {
-    .trade-table table th:nth-child(7),
-    .trade-table table td:nth-child(7) {
+    .trade-table table th:nth-child(10),
+    .trade-table table td:nth-child(10) {
         display: none;
     }
     .trade-table .trade-mobile-time {
@@ -3669,7 +3668,7 @@ body.light {
         margin: 0 3px;
         color: var(--muted);
     }
-    .trade-table td:nth-child(6) {
+    .trade-table td:nth-child(9) {
         font-variant-numeric: tabular-nums;
     }
     /* Fallback widths for browsers without subgrid: Trade, Size, Entry → Exit, P&L. */
@@ -3677,16 +3676,16 @@ body.light {
     .trade-table table td:nth-child(1) {
         width: 31%;
     }
-    .trade-table table th:nth-child(5),
-    .trade-table table td:nth-child(5) {
+    .trade-table table th:nth-child(8),
+    .trade-table table td:nth-child(8) {
         width: 15%;
     }
-    .trade-table table th:nth-child(6),
-    .trade-table table td:nth-child(6) {
+    .trade-table table th:nth-child(9),
+    .trade-table table td:nth-child(9) {
         width: 32%;
     }
-    .trade-table table th:nth-child(10),
-    .trade-table table td:nth-child(10) {
+    .trade-table table th:nth-child(13),
+    .trade-table table td:nth-child(13) {
         width: 22%;
     }
     @supports (grid-template-columns: subgrid) {
@@ -3697,8 +3696,8 @@ body.light {
         .trade-table table td:nth-child(n) {
             width: auto;
         }
-        .trade-table table th:nth-child(6),
-        .trade-table table td:nth-child(6) {
+        .trade-table table th:nth-child(9),
+        .trade-table table td:nth-child(9) {
             text-align: center;
         }
     }
@@ -3758,25 +3757,25 @@ body.light {
             grid-row: 2;
             align-self: center;
         }
-        .trade-table tbody td:nth-child(5),
-        .trade-table tbody td:nth-child(6),
-        .trade-table tbody td:nth-child(10) {
+        .trade-table tbody td:nth-child(8),
+        .trade-table tbody td:nth-child(9),
+        .trade-table tbody td:nth-child(13) {
             grid-row: 2;
             padding: 0;
         }
-        .trade-table tbody td:nth-child(5) {
+        .trade-table tbody td:nth-child(8) {
             grid-column: 3;
             text-align: left;
         }
-        .trade-table tbody td:nth-child(6) {
+        .trade-table tbody td:nth-child(9) {
             grid-column: 4;
             text-align: center;
         }
-        .trade-table tbody td:nth-child(10) {
+        .trade-table tbody td:nth-child(13) {
             grid-column: 5;
             text-align: right;
         }
-        .trade-table thead th:nth-child(5) {
+        .trade-table thead th:nth-child(8) {
             text-align: left;
         }
         .trade-table tbody td[colspan] {
@@ -3785,7 +3784,7 @@ body.light {
             grid-row: auto;
             padding: 16px 0;
         }
-        .trade-table tbody .mobile-close {
+        .trade-table tbody .trade-close {
             padding: 2px 8px;
         }
     }
@@ -3814,14 +3813,14 @@ body.light {
         /* Spacing between columns, set per column so the arrow can sit close to its prices. */
         .trade-table tbody .trade-mobile-side { margin-right: 10px; }
         .trade-table tbody .pair-logos { margin-right: 10px; }
-        .trade-table tbody td:nth-child(5) { padding-right: 12px; }
-        .trade-table tbody td:nth-child(10) { padding-left: 12px; }
-        .trade-table thead th:nth-child(5) { padding-right: 12px; }
+        .trade-table tbody td:nth-child(8) { padding-right: 12px; }
+        .trade-table tbody td:nth-child(13) { padding-left: 12px; }
+        .trade-table thead th:nth-child(8) { padding-right: 12px; }
 
         .trade-table thead th:first-child { grid-column: 1 / 3; }
-        .trade-table thead th:nth-child(5) { grid-column: 3; text-align: left; }
-        .trade-table thead th:nth-child(6) { grid-column: 4 / 7; text-align: center; }
-        .trade-table thead th:nth-child(10) { grid-column: 7; }
+        .trade-table thead th:nth-child(8) { grid-column: 3; text-align: left; }
+        .trade-table thead th:nth-child(9) { grid-column: 4 / 7; text-align: center; }
+        .trade-table thead th:nth-child(13) { grid-column: 7; }
 
         .trade-table tbody .trade-mobile-head {
             grid-column: 2 / -1;
@@ -3844,9 +3843,9 @@ body.light {
 
         /* Line 2: every item centred on the same line, same height. */
         .trade-table tbody .trade-mobile-side,
-        .trade-table tbody td:nth-child(5),
+        .trade-table tbody td:nth-child(8),
         .trade-table tbody td.trade-prices,
-        .trade-table tbody td:nth-child(10) {
+        .trade-table tbody td:nth-child(13) {
             grid-row: 2;
             align-self: center;
             line-height: 22px;
@@ -3867,7 +3866,7 @@ body.light {
             padding: 0 6px;
             line-height: 1;
         }
-        .trade-table tbody td:nth-child(5) {
+        .trade-table tbody td:nth-child(8) {
             grid-column: 3;
             text-align: left;
         }
@@ -3895,11 +3894,11 @@ body.light {
             grid-column: 3;
             text-align: left;
         }
-        .trade-table tbody td:nth-child(10) {
+        .trade-table tbody td:nth-child(13) {
             grid-column: 7;
             text-align: right;
         }
-        .trade-table tbody .mobile-close {
+        .trade-table tbody .trade-close {
             height: 22px;
             padding: 0 9px;
             line-height: 20px;
@@ -3915,17 +3914,17 @@ body.light {
         .trade-table table {
             grid-template-columns: repeat(6, max-content) minmax(max-content, 1fr) max-content;
         }
-        .trade-table thead th:nth-child(5) { grid-column: 3 / 5; text-align: left; padding-right: 0; }
-        .trade-table thead th:nth-child(6) {
+        .trade-table thead th:nth-child(8) { grid-column: 3 / 5; text-align: left; padding-right: 0; }
+        .trade-table thead th:nth-child(9) {
             grid-column: 5 / 8;
             display: grid;
             grid-template-columns: subgrid;
         }
-        .trade-table thead th:nth-child(6) .th-prices { display: contents; }
-        .trade-table thead th:nth-child(6) .th-prices > :nth-child(1) { grid-column: 1; text-align: right; }
-        .trade-table thead th:nth-child(6) .th-prices > :nth-child(2) { grid-column: 2; text-align: center; margin: 0 5px; }
-        .trade-table thead th:nth-child(6) .th-prices > :nth-child(3) { grid-column: 3; text-align: left; }
-        .trade-table thead th:nth-child(10) { grid-column: 8; }
+        .trade-table thead th:nth-child(9) .th-prices { display: contents; }
+        .trade-table thead th:nth-child(9) .th-prices > :nth-child(1) { grid-column: 1; text-align: right; }
+        .trade-table thead th:nth-child(9) .th-prices > :nth-child(2) { grid-column: 2; text-align: center; margin: 0 5px; }
+        .trade-table thead th:nth-child(9) .th-prices > :nth-child(3) { grid-column: 3; text-align: left; }
+        .trade-table thead th:nth-child(13) { grid-column: 8; }
 
         .trade-table tbody td.trade-qty {
             grid-column: 3 / 5;
@@ -3936,7 +3935,7 @@ body.light {
         .trade-table tbody .mobile-qty { grid-column: 1; text-align: right; }
         .trade-table tbody td.trade-qty .mobile-unit { grid-column: 2; text-align: left; margin-left: 4px; margin-right: 12px; }
         .trade-table tbody td.trade-prices { grid-column: 5 / 8; }
-        .trade-table tbody td:nth-child(10) { grid-column: 8; }
+        .trade-table tbody td:nth-child(13) { grid-column: 8; }
     }
 }
 @media (max-width: 650px) {
@@ -4701,5 +4700,95 @@ body.light .set-status.saved {
     .set-switch,
     .set-switch::after {
         transition: none;
+    }
+}
+
+/* Dates and tags use the text font; only figures use the number font. */
+.trade-table table .trade-date,
+.trade-table table td:nth-child(6),
+.trade-table table td:nth-child(7) {
+    font-family: Aeonik, Arial, sans-serif;
+}
+/* Trades table: one detail per column, with every column the same width. */
+@media (min-width: 651px) {
+    .trade-table table {
+        table-layout: fixed;
+        min-width: 1220px;
+    }
+    .trade-table table th:nth-child(n),
+    .trade-table table td:nth-child(n) {
+        padding: 13px 2px 13px 10px;
+        text-align: left;
+        font-size: 13px;
+    }
+    .trade-table table th:nth-child(n) {
+        padding-block: 12px;
+        font-size: 11px;
+        letter-spacing: 0.2px;
+    }
+    .trade-table table td[colspan] {
+        text-align: center;
+    }
+    .trade-table td:first-child .trade-link {
+        gap: 6px;
+        max-width: 100%;
+        vertical-align: middle;
+    }
+    .trade-table .pair-logos.tv-logo {
+        --logo: 20px;
+    }
+    .trade-table .trade-symbol-name,
+    .trade-table .trade-id {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .trade-table .trade-id,
+    .trade-table .trade-date {
+        color: var(--muted);
+    }
+    .trade-pnl > * {
+        vertical-align: middle;
+    }
+    .trade-partial .trade-pnl > span {
+        display: block;
+        margin-bottom: 5px;
+    }
+    .trade-table .trade-close {
+        padding: 4px 12px;
+        border-radius: 6px;
+        color: #eee;
+        font-family: Aeonik, Arial, sans-serif;
+        font-size: 12px;
+    }
+    body.light .trade-table .trade-close {
+        color: #202126;
+    }
+    /* Account name and type badge, matching the account cards in Settings. */
+    .trade-account {
+        display: grid;
+        justify-items: start;
+        gap: 4px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .trade-account strong {
+        min-width: 0;
+        font-weight: 600;
+    }
+}
+@media (min-width: 1440px) {
+    .trade-table .pair-logos.tv-logo {
+        --logo: 24px;
+    }
+}
+/* Phones keep the two-line layout, so the extra columns are hidden. */
+@media (max-width: 650px) {
+    .trade-table table th:nth-child(2),
+    .trade-table table td:nth-child(2),
+    .trade-table table th:nth-child(3),
+    .trade-table table td:nth-child(3),
+    .trade-table table th:nth-child(5),
+    .trade-table table td:nth-child(5) {
+        display: none;
     }
 }
