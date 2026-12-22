@@ -46,10 +46,11 @@ function settingsStatus(text) {
     status.classList.toggle('saved', text === 'Saved');
 }
 async function closeSettings() {
+    const context = modalContext;
     // Leaving a text field commits it, so finish that save before closing.
     if ($('modal').contains(document.activeElement)) document.activeElement.blur();
     await settingsSaves;
-    if (modalContext === 'Settings') $('modal').close();
+    if (modalContext === context) $('modal').close();
 }
 
 const settingsRow = (label, note, control, attrs = '') =>

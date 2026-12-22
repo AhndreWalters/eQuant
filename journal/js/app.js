@@ -200,13 +200,6 @@ async function prepareRates(t) {
     );
 }
 // Phone trades list: when the trade was opened, e.g. "14 Dec 09:32" (24-hour, day before month).
-function mobileTradeTime(at) {
-    const d = new Date(at);
-    if (Number.isNaN(d.getTime())) return '';
-    const day = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
-    return `${day} ${time}`;
-}
 function calc(t) {
     const q = t.fills[0].qty;
     const entry = t.fills[0].price;
@@ -294,7 +287,6 @@ function applyAppearance() {
 function page(p) {
     const samePage = current === p;
     const scroll = samePage ? window.scrollY : 0;
-    const tableScroll = samePage ? document.querySelector('.trade-table')?.scrollLeft || 0 : 0;
     current = p;
     if (ready) {
         try {
@@ -310,8 +302,6 @@ function page(p) {
     if (p === 'Dashboard') dashboard(m);
     if (p === 'Trades') trades(m);
     if (p === 'Performance') renderPerformance(m);
-    const table = m.querySelector('.trade-table');
-    if (table) table.scrollLeft = tableScroll;
     window.scrollTo(0, scroll);
 }
 const defaultDashboardQuote = '';
@@ -614,7 +604,7 @@ function clearDay() {
     page('Trades');
 }
 function trades(m) {
-    m.innerHTML = `<div class="top"><div><h1>Trades</h1><p><span id="tradecount"></span></p></div><button class="primary" onclick="addTrade()">+ Add trade</button></div>${selectedDay ? `<div class="date-filter">Trading day: ${esc(selectedDay)} <button onclick="clearDay()">Clear date ×</button></div>` : ''}<div class="report-toolbar trades-toolbar"><div class="trade-extremes" id="trade-extremes"></div><div class="report-fields"><label><select aria-label="Status" id="filter" onchange="rows()"><option>All statuses</option><option>Open</option><option>Win</option><option>Loss</option><option>Breakeven</option></select></label><label><select aria-label="Side" id="sidefilter" onchange="rows()"><option>Both sides</option><option>Long</option><option>Short</option></select></label><label><input aria-label="Symbol" id="symbolfilter" placeholder="Filter symbol" oninput="rows()"></label>${accountSelector()}</div></div><div class="panel scroll trade-table"><table><thead><tr>${['Symbol', 'Account', 'Position ID', 'Date', 'Time', 'Side', 'Status', '<span class="th-full">Quantity</span><span class="th-short">Qty</span>', '<span class="th-full">Entry</span><span class="th-short th-prices"><span>Entry</span><span aria-hidden="true">→</span><span>Exit</span></span>', 'Exit', 'Duration', 'Commission', 'P&L'].map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody id="rows"></tbody></table></div>`;
+    m.innerHTML = `<div class="top"><div><h1>Trades</h1><p><span id="tradecount"></span></p></div><div class="trades-heading-actions"><button type="button" onclick="chooseColumns()">${columnIcon('columns')}Columns</button><button class="primary" onclick="addTrade()">+ Add trade</button></div></div>${selectedDay ? `<div class="date-filter">Trading day: ${esc(selectedDay)} <button onclick="clearDay()">Clear date ×</button></div>` : ''}<div class="report-toolbar trades-toolbar"><div class="trade-extremes" id="trade-extremes"></div><div class="report-fields"><label><select aria-label="Status" id="filter" onchange="rows()"><option>All statuses</option><option>Open</option><option>Win</option><option>Loss</option><option>Breakeven</option></select></label><label><select aria-label="Side" id="sidefilter" onchange="rows()"><option>Both sides</option><option>Long</option><option>Short</option></select></label><label><input aria-label="Symbol" id="symbolfilter" placeholder="Filter symbol" oninput="rows()"></label>${accountSelector()}</div></div><div class="panel trades-panel"><table><thead id="trade-head"></thead><tbody id="rows"></tbody></table></div>`;
     $('filter').value = filters.status;
     $('sidefilter').value = filters.side;
     $('symbolfilter').value = filters.symbol;
@@ -626,6 +616,11 @@ function rows() {
         side: $('sidefilter').value,
         symbol: $('symbolfilter').value
     };
+    const phone = columnDevice() === 'phone';
+    const columns = phone ? phoneDetails() : visibleColumns();
+    drawnColumns = tradeLayout();
+    $('trade-head').innerHTML = phone ? '' : tradeHead(columns);
+    $('rows').closest('table').classList.toggle('phone-rows', phone);
     let shown = 0;
     const visiblePnL = [];
     let best = null;
@@ -660,10 +655,10 @@ function rows() {
                 if (!c.open && c.pnl < 0 && (!worst || c.pnl < worst.pnl)) {
                     worst = { symbol: t.symbol, pnl: c.pnl };
                 }
-                const opened = new Date(t.fills[0].at);
-                return `<tr class="clickable-trade${c.open && c.out ? ' trade-partial' : ''}" tabindex="0" aria-label="Open ${esc(t.symbol)} trade details" onclick="tradeDetail('${t.id}')" onkeydown="if(event.target===this && (event.key==='Enter'||event.key===' ')){event.preventDefault();tradeDetail('${t.id}')}"><td><span class="trade-link">${pairLogo(t.symbol)}<span class="trade-symbol-info"><span class="trade-mobile-head"><span class="trade-symbol-name">${esc(t.symbol).replace(/([_./-])/g, '$1<wbr>')}</span><time class="trade-mobile-time" datetime="${esc(t.fills[0].at)}">${mobileTradeTime(t.fills[0].at)}</time><span class="trade-mobile-duration">${tradeDuration(t, c)}</span></span><span class="trade-mobile-side"><span class="tag ${side === 'Long' ? 'long' : 'negative'}">${side.toUpperCase()}</span></span></span></span></td><td><span class="trade-account"><strong>${esc(t.account)}</strong>${accountTypeLabel(t.account)}${t.sample === true ? '<small class="sample-tag">Sample</small>' : ''}</span></td><td class="trade-id">${esc(String(t.positionId ?? '').trim() || 'N/A')}</td><td class="trade-date">${opened.toLocaleDateString('en-US')}</td><td class="trade-date">${opened.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</td><td><span class="tag ${side === 'Long' ? 'long' : 'negative'}">${side.toUpperCase()}</span></td><td><span class="tag ${s === 'Win' ? 'positive' : s === 'Loss' ? 'negative' : ''}">${s.toUpperCase()}</span>${c.breakeven && s !== 'Breakeven' ? ' <span class="tag">BE</span>' : ''}</td><td class="trade-qty"><span class="mobile-qty">${num(c.q)}</span><span class="mobile-unit"> ${c.q > 1 ? 'Lots' : 'Lot'}</span></td><td class="trade-prices"><span class="mobile-entry">${num(c.entry).replace(/,/g, '')}</span><span class="mobile-exit"><span class="mobile-arrow" aria-hidden="true">→</span><span class="visually-hidden"> to </span><span class="mobile-exit-price">${c.exit === null ? 'Open' : num(c.exit).replace(/,/g, '')}</span></span></td><td>${c.exit === null ? 'N/A' : num(c.exit).replace(/,/g, '')}</td><td class="trade-duration">${tradeDuration(t, c)}</td><td class="trade-commission">${money(c.fees)}</td><td class="trade-pnl ${c.open && !c.out ? '' : c.pnl >= 0 ? 'positive' : 'negative'}">${c.open && !c.out ? '' : `<span>${money(c.pnl)}</span>`}${c.open ? `<button type="button" class="trade-close" aria-label="Close ${esc(t.symbol)} trade" onclick="event.stopPropagation();closeTrade('${t.id}')">Close</button>` : ''}</td></tr>`;
+                return `<tr class="clickable-trade" tabindex="0" aria-label="Open ${esc(t.symbol)} trade details" onclick="tradeDetail('${t.id}')" onkeydown="if(event.target===this && (event.key==='Enter'||event.key===' ')){event.preventDefault();tradeDetail('${t.id}')}">${phone ? phoneCells(columns, t, c) : tradeCells(columns, t, c)}</tr>`;
             })
-            .join('') || '<tr><td colspan="13">No trades found.</td></tr>';
+            .join('') || `<tr><td colspan="${columns.length + 1}">No trades found.</td></tr>`;
+    fitPhoneRows();
     $('trade-extremes').innerHTML = [
         ['Best Trade', best, 'positive'],
         ['Worst Trade', worst, 'negative']
@@ -698,7 +693,7 @@ function modalScroller() {
     return $('modal').querySelector('.set-pane') || $('modal');
 }
 function dismissModal() {
-    if (modalContext === 'Settings') return closeSettings();
+    if (modalContext === 'Settings' || modalContext === 'Table columns') return closeSettings();
     if (busy) return;
     if (modalBack) {
         const back = modalBack;
