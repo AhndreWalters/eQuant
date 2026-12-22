@@ -657,7 +657,7 @@ function rows() {
                 }
                 return `<tr class="clickable-trade" tabindex="0" aria-label="Open ${esc(t.symbol)} trade details" onclick="tradeDetail('${t.id}')" onkeydown="if(event.target===this && (event.key==='Enter'||event.key===' ')){event.preventDefault();tradeDetail('${t.id}')}">${phone ? phoneCells(columns, t, c) : tradeCells(columns, t, c)}</tr>`;
             })
-            .join('') || `<tr><td colspan="${columns.length + 1}">No trades found.</td></tr>`;
+            .join('') || `<tr><td colspan="${columns.length}">No trades found.</td></tr>`;
     fitPhoneRows();
     $('trade-extremes').innerHTML = [
         ['Best Trade', best, 'positive'],

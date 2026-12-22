@@ -1876,7 +1876,7 @@ body.light {
     overflow-x: auto;
 }
 .scroll table {
-    table-layout: auto;
+    table-layout: fixed;
     width: 100%;
     min-width: 0;
     border-spacing: 0;
@@ -1885,22 +1885,26 @@ body.light {
 .scroll table th,
 .scroll table td {
     width: auto;
-    padding: 13px 14px;
+    height: 54px;
+    padding: 8px 12px;
     text-align: center;
     vertical-align: middle;
     white-space: nowrap;
     overflow-wrap: normal;
+    font-family: Aeonik, Arial, sans-serif;
     font-variant-numeric: tabular-nums;
 }
-.scroll table th:first-child,
-.scroll table td:first-child {
-    text-align: left;
+.scroll table th {
+    height: 42px;
 }
-.scroll table td[colspan] {
-    text-align: center;
+/* Group names can be long, so they wrap instead of running into the next column. */
+.scroll table td:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 .table-symbol {
     display: inline-flex;
+    vertical-align: middle;
     align-items: center;
     gap: 10px;
     width: auto;
@@ -1922,10 +1926,17 @@ body.light {
     left: 50%;
     transform: translateX(-50%);
 }
-@media (max-width: 650px) {
+/* Phones: columns take the width they need and the table scrolls sideways. */
+@media (max-width: 800px) {
+    .scroll table {
+        table-layout: auto;
+    }
     .scroll table th,
     .scroll table td {
-        padding: 11px 12px;
+        padding: 8px 12px;
+    }
+    .scroll table td:first-child {
+        min-width: 130px;
     }
 }
 /* Consistent dashboard spacing and native performance radar. */
@@ -3826,7 +3837,7 @@ body.light .set-status.saved {
     }
 }
 
-/* Trades table: equal columns that always fit the page, on computers and phones. */
+/* Trades table: centred columns that always fit the page, on computers and phones. */
 .trades-heading-actions {
     display: flex;
     gap: 8px;
@@ -3849,13 +3860,14 @@ body.light .set-status.saved {
 }
 .trades-panel table th,
 .trades-panel table td {
-    padding: 13px 4px 13px 10px;
-    text-align: left;
+    height: 60px;
+    padding: 6px;
+    text-align: center;
     vertical-align: middle;
     white-space: normal;
 }
 .trades-panel table th {
-    padding-block: 12px;
+    height: 42px;
     font-size: 11px;
     letter-spacing: 0.2px;
     text-transform: none;
@@ -3892,6 +3904,7 @@ body.light .set-status.saved {
 .cell-symbol {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
 }
 .cell-symbol-name {
@@ -3913,8 +3926,8 @@ body.light .set-status.saved {
 }
 .cell-stack {
     display: grid;
-    justify-items: start;
-    gap: 4px;
+    justify-items: center;
+    gap: 3px;
     overflow-wrap: anywhere;
 }
 .cell-stack strong {
@@ -3924,6 +3937,7 @@ body.light .set-status.saved {
 .cell-tags {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 4px;
 }
 .trades-panel .tag {
@@ -3931,9 +3945,10 @@ body.light .set-status.saved {
     white-space: nowrap;
 }
 .trades-panel .trade-close {
-    padding: 4px 12px;
+    padding: 3px 12px;
     border-radius: 6px;
     font-size: 12px;
+    line-height: 16px;
 }
 @container (max-width: 90px) {
     .cell-tags .tag {
@@ -3975,8 +3990,8 @@ body.light .set-status.saved {
 }
 .trades-panel table.phone-rows {
     display: grid;
-    /* logo | side | size | unit | entry | arrow | exit | P&L */
-    grid-template-columns: repeat(6, max-content) minmax(max-content, 1fr) max-content;
+    /* logo | side | size | unit | entry | arrow | exit | P&L, with the prices centred in the free space */
+    grid-template-columns: repeat(4, max-content) minmax(max-content, 1fr) max-content minmax(max-content, 1fr) max-content;
 }
 .phone-rows thead {
     display: none;
@@ -3998,7 +4013,9 @@ body.light .set-status.saved {
 .trades-panel .phone-rows td {
     grid-row: 2;
     align-self: center;
+    height: auto;
     padding: 0;
+    text-align: left;
     border: 0;
     font-family: 'Geist Mono', ui-monospace, monospace;
     font-size: var(--size);
@@ -4010,6 +4027,7 @@ body.light .set-status.saved {
     grid-row: auto;
     grid-column: 1 / -1;
     padding: 16px 0;
+    text-align: center;
 }
 .trades-panel .phone-rows .line-logo {
     grid-column: 1;
@@ -4101,6 +4119,23 @@ body.light .set-status.saved {
     font-size: 11px;
     font-weight: 600;
     line-height: 20px;
+}
+.phone-rows .line-pnl span + .trade-close {
+    margin-left: 8px;
+}
+.trades-panel .phone-rows.snug .trade-close {
+    padding: 0 6px;
+    font-size: calc(11px * var(--squeeze, 1));
+}
+.phone-rows.snug .line-pnl span + .trade-close {
+    margin-left: 6px;
+}
+.trades-panel .phone-rows .trade-close {
+    color: #eee;
+    vertical-align: top;
+}
+.light .trades-panel .phone-rows .trade-close {
+    color: #17181a;
 }
 @media (max-width: 359px) {
     .trades-panel .phone-rows .line-logo {

@@ -25,6 +25,8 @@ const defaultColumns = ['symbol', 'account', 'id', 'date', 'time', 'side', 'stat
 // When a window is too narrow for the saved layout, the last of these go first.
 const columnPriority = ['symbol', 'pnl', 'side', 'status', 'date', 'entry', 'exit', 'quantity', 'duration', 'account', 'time', 'commission', 'r', 'strategy', 'closed', 'stop', 'target', 'risk', 'id'];
 const narrowestColumn = 92;
+// Share of the table width each column gets, so spacing follows what the column holds.
+const columnWeight = { symbol: 1.22, account: 1.32, id: 0.95, date: 0.98, time: 0.9, closed: 0.98, side: 0.82, status: 1.08, quantity: 0.8, entry: 0.92, exit: 0.92, stop: 0.92, target: 0.95, duration: 1.12, commission: 0.98, risk: 0.95, r: 0.95, strategy: 1.25, pnl: 1.2 };
 
 const columnDevice = () => (matchMedia('(max-width: 650px)').matches ? 'phone' : 'desktop');
 function columnLimit() {
@@ -97,7 +99,7 @@ function phoneCells(shown, t, c) {
         has('entry') ? cell('entry', plainPrice(c.entry)) : '',
         has('entry') && has('exit') ? cell('arrow', '<span aria-hidden="true">→</span><span class="visually-hidden">to</span>') : '',
         has('exit') ? cell('exit', c.exit === null ? 'Open' : plainPrice(c.exit)) : '',
-        has('pnl') ? cell(`pnl ${tone}`, `${tone ? money(c.pnl) : ''}${c.open ? closeButton(t) : ''}`) : ''
+        has('pnl') ? cell(`pnl ${tone}`, `${tone ? `<span>${money(c.pnl)}</span>` : ''}${c.open ? closeButton(t) : ''}`) : ''
     ].join('');
 }
 // Tighten the gaps, then the text, only when a row is wider than the phone.
@@ -108,7 +110,7 @@ function fitPhoneRows() {
     if (columnDevice() !== 'phone') return;
     const tooWide = () => table.scrollWidth > table.clientWidth;
     if (tooWide()) table.classList.add('snug');
-    for (let size = 0.97; tooWide() && size >= 0.76; size -= 0.03) table.style.setProperty('--squeeze', size.toFixed(2));
+    for (let size = 0.97; tooWide() && size >= 0.7; size -= 0.03) table.style.setProperty('--squeeze', size.toFixed(2));
 }
 
 // ---- Cells ----
@@ -136,8 +138,10 @@ function pnlCell(t, c) {
     const result = c.open && !c.out ? '' : fitText(money(c.pnl), `figure ${c.pnl >= 0 ? 'positive' : 'negative'}`);
     return `<span class="cell-stack">${result}${c.open ? closeButton(t) : ''}</span>`;
 }
-const tradeHead = columns =>
-    `<tr>${columns.map(key => `<th scope="col">${tradeColumns[key].label}</th>`).join('')}</tr>`;
+const tradeHead = columns => {
+    const total = columns.reduce((sum, key) => sum + columnWeight[key], 0);
+    return `<tr>${columns.map(key => `<th scope="col" style="width: ${((100 * columnWeight[key]) / total).toFixed(3)}%">${tradeColumns[key].label}</th>`).join('')}</tr>`;
+};
 const tradeCells = (columns, t, c) =>
     columns.map(key => `<td><div class="cell">${tradeColumns[key].cell(t, c)}</div></td>`).join('');
 

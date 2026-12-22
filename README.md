@@ -13,51 +13,51 @@ plus free forex education for beginners.
 
 ## Contents
 
-<table>
+<table align="center">
   <tr>
-    <th width="250" align="left">Overview</th>
-    <th width="250" align="left">Get started</th>
-    <th width="250" align="left">Reference</th>
-    <th width="250" align="left">About</th>
+    <th width="250" align="center">Overview</th>
+    <th width="250" align="center">Get started</th>
+    <th width="250" align="center">Reference</th>
+    <th width="250" align="center">About</th>
   </tr>
   <tr>
-    <td><a href="#overview">What's in this repository</a></td>
-    <td><a href="#get-the-journal">Get the journal</a></td>
-    <td><a href="#your-data">Your data</a></td>
-    <td><a href="#credits">Credits</a></td>
+    <td align="center"><a href="#overview">What's in this repository</a></td>
+    <td align="center"><a href="#get-the-journal">Get the journal</a></td>
+    <td align="center"><a href="#your-data">Your data</a></td>
+    <td align="center"><a href="#credits">Credits</a></td>
   </tr>
   <tr>
-    <td><a href="#features">Features</a></td>
-    <td><a href="#run-locally">Run locally</a></td>
-    <td><a href="#licence">Licence</a></td>
-    <td><a href="#contributing">Contributing</a></td>
+    <td align="center"><a href="#features">Features</a></td>
+    <td align="center"><a href="#run-locally">Run locally</a></td>
+    <td align="center"><a href="#licence">Licence</a></td>
+    <td align="center"><a href="#contributing">Contributing</a></td>
   </tr>
   <tr>
-    <td></td>
-    <td><a href="#deploy">Deploy</a></td>
-    <td><a href="#host-your-own-copy">Host your own copy</a></td>
-    <td><a href="#risk-warning">Risk warning</a></td>
+    <td align="center"></td>
+    <td align="center"><a href="#deploy">Deploy</a></td>
+    <td align="center"><a href="#host-your-own-copy">Host your own copy</a></td>
+    <td align="center"><a href="#risk-warning">Risk warning</a></td>
   </tr>
 </table>
 
 ## Overview
 
-<table>
+<table align="center">
   <tr>
-    <th width="250" align="left">Path</th>
-    <th width="750" align="left">Description</th>
+    <th width="250" align="center">Path</th>
+    <th width="750" align="center">Description</th>
   </tr>
   <tr>
-    <td><code>/</code></td>
-    <td>The eQuant homepage: the Trade Journal, the tools we use and free education.</td>
+    <td align="center"><code>/</code></td>
+    <td align="center">The eQuant homepage: the Trade Journal, the tools we use and free education.</td>
   </tr>
   <tr>
-    <td><code>/journal/app.html</code></td>
-    <td>The Trade Journal.</td>
+    <td align="center"><code>/journal/app.html</code></td>
+    <td align="center">The Trade Journal.</td>
   </tr>
   <tr>
-    <td><code>/journal/</code></td>
-    <td>Everything the journal needs. This folder is the open-source part.</td>
+    <td align="center"><code>/journal/</code></td>
+    <td align="center">Everything the journal needs. This folder is the open-source part.</td>
   </tr>
 </table>
 
@@ -65,34 +65,34 @@ eQuant is a plain static site built with HTML, CSS and JavaScript. There is no b
 
 ## Features
 
-<table>
+<table align="center">
   <tr>
-    <th width="250" align="left">Feature</th>
-    <th width="750" align="left">What it does</th>
+    <th width="250" align="center">Feature</th>
+    <th width="750" align="center">What it does</th>
   </tr>
   <tr>
-    <td><strong>Dashboard</strong></td>
-    <td>Net P&amp;L, win rate, profit factor and average win/loss, with a monthly P&amp;L calendar and a year heatmap.</td>
+    <td align="center"><strong>Dashboard</strong></td>
+    <td align="center">Net P&amp;L, win rate, profit factor and average win/loss, with a monthly P&amp;L calendar and a year heatmap.</td>
   </tr>
   <tr>
-    <td><strong>Trade log</strong></td>
-    <td>Entries, partial exits, fees, TP/SL, risk, strategy, rating, notes and chart screenshots.</td>
+    <td align="center"><strong>Trade log</strong></td>
+    <td align="center">Entries, partial exits, fees, TP/SL, risk, strategy, rating, notes and chart screenshots.</td>
   </tr>
   <tr>
-    <td><strong>Performance</strong></td>
-    <td>Equity and drawdown, daily P&amp;L, expectancy, time of day, weekday, symbol, Trade Explorer, Edge Score and win rates.</td>
+    <td align="center"><strong>Performance</strong></td>
+    <td align="center">Equity and drawdown, daily P&amp;L, expectancy, time of day, weekday, symbol, Trade Explorer, Edge Score and win rates.</td>
   </tr>
   <tr>
-    <td><strong>Accounts</strong></td>
-    <td>Live, demo and prop firm accounts with starting balances, deposits and withdrawals.</td>
+    <td align="center"><strong>Accounts</strong></td>
+    <td align="center">Live, demo and prop firm accounts with starting balances, deposits and withdrawals.</td>
   </tr>
   <tr>
-    <td><strong>Import and export</strong></td>
-    <td>CSV, Excel and TradingView imports, CSV exports, and full JSON backup and restore.</td>
+    <td align="center"><strong>Import and export</strong></td>
+    <td align="center">CSV, Excel and TradingView imports, CSV exports, and full JSON backup and restore.</td>
   </tr>
   <tr>
-    <td><strong>Privacy</strong></td>
-    <td>No account and no server. Your journal never leaves your browser.</td>
+    <td align="center"><strong>Privacy</strong></td>
+    <td align="center">No account and no server. Your journal never leaves your browser.</td>
   </tr>
 </table>
 
@@ -120,26 +120,26 @@ Open <http://localhost:8000>. Run the command in the repository folder; the jour
 
 Upload the **contents** of the folder so that `index.html` sits at the top level. There is nothing to build or configure.
 
-<table>
+<table align="center">
   <tr>
-    <th width="250" align="left">Host</th>
-    <th width="750" align="left">Steps</th>
+    <th width="250" align="center">Host</th>
+    <th width="750" align="center">Steps</th>
   </tr>
   <tr>
-    <td><strong>GitHub Pages</strong></td>
-    <td>Settings &gt; Pages &gt; Deploy from a branch &gt; <code>main</code> and <code>/ (root)</code></td>
+    <td align="center"><strong>GitHub Pages</strong></td>
+    <td align="center">Settings &gt; Pages &gt; Deploy from a branch &gt; <code>main</code> and <code>/ (root)</code></td>
   </tr>
   <tr>
-    <td><strong>Vercel</strong></td>
-    <td>Import the repository, framework preset <strong>Other</strong>, no build command</td>
+    <td align="center"><strong>Vercel</strong></td>
+    <td align="center">Import the repository, framework preset <strong>Other</strong>, no build command</td>
   </tr>
   <tr>
-    <td><strong>Cloudflare Pages</strong></td>
-    <td>Connect the repository or upload the folder, no build command, output <code>/</code></td>
+    <td align="center"><strong>Cloudflare Pages</strong></td>
+    <td align="center">Connect the repository or upload the folder, no build command, output <code>/</code></td>
   </tr>
   <tr>
-    <td><strong>InfinityFree / FTP</strong></td>
-    <td>Upload into the public folder (<code>htdocs</code>), keeping the folder structure</td>
+    <td align="center"><strong>InfinityFree / FTP</strong></td>
+    <td align="center">Upload into the public folder (<code>htdocs</code>), keeping the folder structure</td>
   </tr>
 </table>
 
@@ -162,18 +162,18 @@ Supported in current versions of Chrome, Edge, Firefox and Safari, on desktop an
 
 ## Licence
 
-<table>
+<table align="center">
   <tr>
-    <th width="250" align="left">Part</th>
-    <th width="750" align="left">Licence</th>
+    <th width="250" align="center">Part</th>
+    <th width="750" align="center">Licence</th>
   </tr>
   <tr>
-    <td><strong>eQuant Trade Journal</strong> (<code>journal/</code>)</td>
-    <td><a href="journal/LICENSE">MIT</a>. Use, modify, host and share it freely, keeping the notice.</td>
+    <td align="center"><strong>eQuant Trade Journal</strong> (<code>journal/</code>)</td>
+    <td align="center"><a href="journal/LICENSE">MIT</a>. Use, modify, host and share it freely, keeping the notice.</td>
   </tr>
   <tr>
-    <td><strong>Everything else</strong></td>
-    <td><a href="LICENSE">All rights reserved</a>. View only.</td>
+    <td align="center"><strong>Everything else</strong></td>
+    <td align="center"><a href="LICENSE">All rights reserved</a>. View only.</td>
   </tr>
 </table>
 
