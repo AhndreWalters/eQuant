@@ -458,7 +458,7 @@ function weeklyCalendarSparkline(cells, week, net, count) {
     const label = `Week ${week + 1} cumulative daily net P&L: ${money(net)}`;
     return `<svg class="week-sparkline" viewBox="0 0 114 32" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title><defs><linearGradient id="${id}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="${color}" stop-opacity=".25"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${path} L ${last[0]} 32 L 2 32 Z" fill="url(#${id})"/><path d="${path}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
-// Calendar: realised results by closing date, with opening-day activity.
+// Calendar: every figure uses the closing date. Open trades appear once they are closed.
 function renderCalendar(closedTrades) {
     const year = month.getFullYear();
     const monthIndex = month.getMonth();
@@ -467,13 +467,6 @@ function renderCalendar(closedTrades) {
     const months = Array.from({ length: 12 }, (_, i) =>
         new Date(2000, i, 1).toLocaleDateString('en-US', { month: 'long' })
     );
-    const activity = new Map();
-    for (const t of scopedTrades()) {
-        const c = calc(t);
-        const keys = new Set([dateKey(t.fills[0].at)]);
-        if (!c.open) keys.add(dateKey(c.closed));
-        keys.forEach(k => activity.set(k, (activity.get(k) || 0) + 1));
-    }
     const closedByDay = new Map();
     for (const t of closedTrades) {
         const key = dateKey(t.closed);
@@ -482,11 +475,9 @@ function renderCalendar(closedTrades) {
     const results = Array.from({ length: days }, (_, i) => {
         const key = dateKey(new Date(year, monthIndex, i + 1));
         const closed = closedByDay.get(key) || [];
-        const count = activity.get(key) || 0;
         return {
             key,
             day: i + 1,
-            count,
             closed: closed.length,
             pnl: sumMoney(closed.map(t => t.pnl)),
             wins: closed.filter(t => t.pnl > 0).length
@@ -531,10 +522,10 @@ function renderCalendar(closedTrades) {
                                 .map(d =>
                                     d
                                         ? `
-                            <button class="day ${d.pnl > 0 ? 'day-win' : d.pnl < 0 ? 'day-loss' : ''}" onclick="selectDay('${d.key}')" aria-label="View trades for ${d.key}">
+                            <button class="day ${d.pnl > 0 ? 'day-win' : d.pnl < 0 ? 'day-loss' : ''}" onclick="selectDay('${d.key}')" aria-label="View trades closed on ${d.key}">
                                 <span class="calendar-date">${d.day}</span>
                                 ${d.closed ? `<b class="${tone(d.pnl)}">${amount(d.pnl)}</b>` : ''}
-                                ${d.count ? `<small>${d.count}t${d.closed ? ' · ' + Math.round((100 * d.wins) / d.closed) + '%' : ' · open'}</small>` : ''}
+                                ${d.closed ? `<small>${d.closed}t · ${Math.round((100 * d.wins) / d.closed)}%</small>` : ''}
                             </button>`
                                         : '<div aria-hidden="true"></div>'
                                 )
@@ -604,7 +595,7 @@ function clearDay() {
     page('Trades');
 }
 function trades(m) {
-    m.innerHTML = `<div class="top"><div><h1>Trades</h1><p><span id="tradecount"></span></p></div><div class="trades-heading-actions"><button type="button" onclick="chooseColumns()">${columnIcon('columns')}Columns</button><button class="primary" onclick="addTrade()">+ Add trade</button></div></div>${selectedDay ? `<div class="date-filter">Trading day: ${esc(selectedDay)} <button onclick="clearDay()">Clear date ×</button></div>` : ''}<div class="report-toolbar trades-toolbar"><div class="trade-extremes" id="trade-extremes"></div><div class="report-fields"><label><select aria-label="Status" id="filter" onchange="rows()"><option>All statuses</option><option>Open</option><option>Win</option><option>Loss</option><option>Breakeven</option></select></label><label><select aria-label="Side" id="sidefilter" onchange="rows()"><option>Both sides</option><option>Long</option><option>Short</option></select></label><label><input aria-label="Symbol" id="symbolfilter" placeholder="Filter symbol" oninput="rows()"></label>${accountSelector()}</div></div><div class="panel trades-panel"><table><thead id="trade-head"></thead><tbody id="rows"></tbody></table></div>`;
+    m.innerHTML = `<div class="top"><div><h1>Trades</h1><p><span id="tradecount"></span></p></div><div class="trades-heading-actions"><button type="button" onclick="chooseColumns()">${columnIcon('columns')}Columns</button><button class="primary" onclick="addTrade()">+ Add trade</button></div></div>${selectedDay ? `<div class="date-filter">Closed on: ${esc(selectedDay)} <button onclick="clearDay()">Clear date ×</button></div>` : ''}<div class="report-toolbar trades-toolbar"><div class="trade-extremes" id="trade-extremes"></div><div class="report-fields"><label><select aria-label="Status" id="filter" onchange="rows()"><option>All statuses</option><option>Open</option><option>Win</option><option>Loss</option><option>Breakeven</option></select></label><label><select aria-label="Side" id="sidefilter" onchange="rows()"><option>Both sides</option><option>Long</option><option>Short</option></select></label><label><input aria-label="Symbol" id="symbolfilter" placeholder="Filter symbol" oninput="rows()"></label>${accountSelector()}</div></div><div class="panel trades-panel"><table><thead id="trade-head"></thead><tbody id="rows"></tbody></table></div>`;
     $('filter').value = filters.status;
     $('sidefilter').value = filters.side;
     $('symbolfilter').value = filters.symbol;
@@ -634,12 +625,7 @@ function rows() {
                 let c = calc(t);
                 let s = c.status;
                 let side = t.side === 'Buy' ? 'Long' : 'Short';
-                if (
-                    selectedDay &&
-                    dateKey(t.fills[0].at) !== selectedDay &&
-                    (c.open || dateKey(c.closed) !== selectedDay)
-                )
-                    return '';
+                if (selectedDay && (c.open || dateKey(c.closed) !== selectedDay)) return '';
                 if (
                     ($('filter').value !== 'All statuses' &&
                         ($('filter').value === 'Breakeven' ? !c.breakeven : $('filter').value !== s)) ||
