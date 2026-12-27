@@ -52,7 +52,15 @@ async function loadLocal() {
 }
 function hideSplash() {
     const splash = $('startup-splash');
-    if (splash) setTimeout(() => splash.remove(), Math.max(0, 1200 - performance.now()));
+    if (!splash || splash.dataset.hiding) return;
+    splash.dataset.hiding = 'true';
+    const wait = ms => new Promise(done => setTimeout(done, ms));
+    // Wait for the logo to finish appearing, hold it briefly, then fade out.
+    const logo = splash.querySelector('.startup-logo')?.getAnimations?.()[0];
+    Promise.race([Promise.resolve(logo?.finished).catch(() => {}), wait(3000)])
+        .then(() => wait(650))
+        .then(() => (splash.classList.add('leaving'), wait(300)))
+        .then(() => splash.remove());
 }
 journalChannel?.addEventListener('message', function syncFromOtherTab() {
     if (!ready) return;
