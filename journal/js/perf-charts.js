@@ -1,9 +1,9 @@
 /*
- * eQuant Performance charts.
+ * WALTST Performance charts.
  *
  * Visual design adapted from the open-source Trade Journal by LuxAlgo
  * (https://github.com/LuxAlgo/trade-journal, MIT License, Copyright (c) 2026
- * LuxAlgo Global, LLC). eQuant is an independent project and is not affiliated
+ * LuxAlgo Global, LLC). WALTST is an independent project and is not affiliated
  * with or endorsed by LuxAlgo.
  *
  * Design rules carried over:

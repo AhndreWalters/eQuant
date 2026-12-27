@@ -1,4 +1,4 @@
-/* eQuant homepage
+/* WALTST homepage
    One design system: every section uses .section-head, every item uses .card,
    every list (checklist, privacy, FAQ) uses .panel with .row. */
 
@@ -366,7 +366,7 @@ progress::-moz-progress-bar { background: var(--accent); }
     .feature-list li { padding: 12px 0; }
 }
 
-/* Menu button: two bars echoing the eQuant "=" logo; the short accent bar stretches on hover,
+/* Menu button: two bars; the short accent bar stretches on hover,
    and both swing into an X when the menu opens. */
 .menu-lines { position: absolute; inset: 0; margin: auto; width: 20px; height: 12px; }
 .menu-lines i {
@@ -731,3 +731,11 @@ html, html.menu-open { scroll-snap-type: none !important; }
 /* Getting Started has no header or note: the steps sit straight under the guides. */
 .start { margin-top: 28px; }
 @media (max-width: 640px) { .start { margin-top: 20px; } }
+
+/* WALTST name: ST is raised so its top lines up with the capitals. */
+sup.st { position: relative; top: -0.52em; font-size: 0.58em; line-height: 0; vertical-align: baseline; }
+
+/* WALTST sign logo */
+.brand img, .foot-brand .brand img { width: auto; height: 34px; }
+.foot-brand .brand img { height: 44px; }
+@media (max-width: 640px) { .site-header .brand img { height: 32px; } }

@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 72 72" role="img" aria-label="eQuant">
-  <circle cx="50" cy="50" r="35" fill="#4DA3FF"/>
-  <path d="M75 75L79 79" stroke="#4DA3FF" stroke-width="12" stroke-linecap="round"/>
-  <path d="M35 50H65A15 15 0 1 0 61.5 59.6" fill="none" stroke="#FFD60A" stroke-width="8" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="WALTST"><rect width="512" height="512" rx="96" fill="#0A0A0A"/><rect x="22" y="22" width="468" height="468" rx="76" fill="none" stroke="#fff" stroke-width="26"/><path fill="#fff" d="M162.98 391.66 106 120.34H157.94L187.4 273.05Q188.56 279.26 189.33 284.1Q190.11 288.95 190.69 294.76Q191.47 289.33 192.63 284Q193.79 278.67 195.34 273.05L233.91 120.34H276.93L315.69 272.86Q317.24 278.29 318.21 283.52Q319.18 288.75 319.95 294.18Q320.73 288.95 321.6 284Q322.47 279.06 323.44 273.83L354.26 120.34H406L347.28 391.66H301.74L258.71 228.87Q257.36 224.22 256.48 219.95Q255.61 215.69 254.84 210.07Q253.87 215.88 253 219.95Q252.12 224.02 250.96 228.67L208.91 391.66Z"/></svg>

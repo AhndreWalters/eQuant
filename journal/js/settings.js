@@ -312,7 +312,7 @@ function dataPanel() {
             settingsRow('Executions', 'Every entry and exit', button('Export CSV', "exportCSV('fills')"))
     )}<p class="set-hint">Your journal is saved in this browser only, so export a full backup regularly. CSV files cannot restore a journal.</p>${settingsGroup(
         'Import and reload',
-        settingsRow('Restore a backup', 'From an eQuant JSON backup', button('Import JSON', "$('import').click()")) +
+        settingsRow('Restore a backup', 'From a WALT<sup class="st">ST</sup> JSON backup', button('Import JSON', "$('import').click()")) +
             settingsRow('Import trades', 'From CSV, Excel or TradingView', button('Import file', "$('sheet-import').click()")) +
             settingsRow('Reload journal', 'Read the saved journal again', button('Reload', 'reload()'))
     )}${samplePanel()}${settingsGroup(
