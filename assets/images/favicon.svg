@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="13 13 74 74">
-  <style>
-    g { stroke: #000000; }
-    @media (prefers-color-scheme: dark) { g { stroke: #FFFFFF; } }
-  </style>
-  <g fill="none" stroke-linecap="round">
-    <circle cx="50" cy="50" r="32" stroke-width="9"/>
-    <path d="M77 77L80 80" stroke-width="12"/>
-    <path d="M35.5 50H64.5A14.5 14.5 0 1 0 61.1 59.3" stroke-width="7.5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 72 72" role="img" aria-label="eQuant">
+  <circle cx="50" cy="50" r="35" fill="#4DA3FF"/>
+  <path d="M75 75L79 79" stroke="#4DA3FF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M35 50H65A15 15 0 1 0 61.5 59.6" fill="none" stroke="#FFD60A" stroke-width="8" stroke-linecap="round"/>
 </svg>
