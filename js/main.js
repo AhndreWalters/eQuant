@@ -1,4 +1,4 @@
-// WALTST homepage
+// eQuant homepage
 
 (() => {
     'use strict';

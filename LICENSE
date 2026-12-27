@@ -2,7 +2,7 @@ Copyright (c) 2026 Ahndre Walters. All rights reserved.
 
 This repository contains two parts that are licensed differently.
 
-1. WALTST Trade Journal (the "journal" folder): MIT License
+1. eQuant Trade Journal (the "journal" folder): MIT License
 
    Everything inside the "journal" folder is free and open source under the
    MIT License. You may use, copy, modify, host, distribute and sell it, as
@@ -12,7 +12,7 @@ This repository contains two parts that are licensed differently.
 2. Everything else: all rights reserved
 
    Everything in this repository outside the "journal" folder, including the
-   WALTST homepage's source code, design, text and images, is the property of
+   eQuant homepage's source code, design, text and images, is the property of
    Ahndre Walters. No licence is granted. This part is published for viewing
    only. Without prior written permission from the copyright holder, you may
    not:
@@ -28,13 +28,13 @@ This repository contains two parts that are licensed differently.
 
 Name and logo
 
-   The MIT License for the journal covers its code, not the WALTST name or
+   The MIT License for the journal covers its code, not the eQuant name or
    logo. If you host your own copy of the journal, give it your own name and
-   logo, and don't present it as the official WALTST. The WALTST logo and
+   logo, and don't present it as the official eQuant. The eQuant logo and
    favicons in assets/images/ are used by the journal; replace them in your
    copy.
 
-Visitors may use the official WALTST website as intended, free of charge.
+Visitors may use the official eQuant website as intended, free of charge.
 
 To request permission, contact Ahndre Walters through GitHub:
 https://github.com/AhndreWalters

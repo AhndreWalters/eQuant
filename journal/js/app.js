@@ -924,7 +924,7 @@ async function deleteTradingAccount(i) {
     const transactions = (data.settings.cashflows || []).filter(f => f.account === account).length;
     if (
         !confirm(
-            `Permanently delete trading account "${account}"?\n\nThis removes ${trades} trade(s), including their notes and screenshots, and ${transactions} transaction(s). Other accounts and your WALTST profile will not be affected.\n\nThis cannot be undone.`
+            `Permanently delete trading account "${account}"?\n\nThis removes ${trades} trade(s), including their notes and screenshots, and ${transactions} transaction(s). Other accounts and your eQuant profile will not be affected.\n\nThis cannot be undone.`
         )
     )
         return;
@@ -1039,7 +1039,7 @@ function previewShot(id, i) {
 function backup() {
     let a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-    a.download = `WALTST-Trade-Journal-backup-${dateKey(new Date())}.json`;
+    a.download = `eQuant-Trade-Journal-backup-${dateKey(new Date())}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -1836,7 +1836,7 @@ function downloadReport() {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'WALTST-Trade-Journal-report.csv';
+    a.download = 'eQuant-Trade-Journal-report.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

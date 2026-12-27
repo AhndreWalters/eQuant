@@ -2979,7 +2979,7 @@ body.light {
     font-size: 12px;
 }
 
-/* Footer: the logo links back to the WALTST homepage. */
+/* Footer: the logo links back to the eQuant homepage. */
 .journal-footer { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .footer-home { display: inline-flex; border-radius: 50%; transition: transform .15s ease, opacity .15s ease; }
 .footer-home:hover { transform: scale(1.08); }
@@ -4293,11 +4293,3 @@ label.col-name {
         padding-left: 14px;
     }
 }
-
-/* WALTST name: ST is raised so its top lines up with the capitals. */
-sup.st { position: relative; top: -0.52em; font-size: 0.58em; line-height: 0; vertical-align: baseline; }
-
-/* Loading screen: the WALTST sign, one letter at a time. */
-#startup-splash .startup-sign { display: block; width: clamp(190px, 26vw, 330px); height: auto; }
-.startup-sign path { opacity: 0; animation: startup-letter 180ms ease-out forwards; animation-delay: calc(var(--letter) * 110ms); }
-@media (prefers-reduced-motion: reduce) { .startup-sign path { animation: none; opacity: 1; } }

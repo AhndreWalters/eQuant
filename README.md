@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/images/logo.svg" alt="WALTST logo" width="260">
+<img src="assets/images/logo.svg" alt="eQuant logo" width="96" height="96">
 
-# WALT<sup>ST</sup>
+# eQuant
 
 **Every trade, reviewed properly.**
 
@@ -49,7 +49,7 @@ plus free forex education for beginners.
   </tr>
   <tr>
     <td align="center"><code>/</code></td>
-    <td align="center">The WALT<sup>ST</sup> homepage: the Trade Journal, the tools we use and free education.</td>
+    <td align="center">The eQuant homepage: the Trade Journal, the tools we use and free education.</td>
   </tr>
   <tr>
     <td align="center"><code>/journal/app.html</code></td>
@@ -61,7 +61,7 @@ plus free forex education for beginners.
   </tr>
 </table>
 
-WALT<sup>ST</sup> is a plain static site built with HTML, CSS and JavaScript. There is no build step, no server and no tracking. All paths are relative, so it runs on any static host, at the root of a domain or in a subfolder.
+eQuant is a plain static site built with HTML, CSS and JavaScript. There is no build step, no server and no tracking. All paths are relative, so it runs on any static host, at the root of a domain or in a subfolder.
 
 ## Features
 
@@ -101,7 +101,7 @@ WALT<sup>ST</sup> is a plain static site built with HTML, CSS and JavaScript. Th
 The journal is MIT licensed and lives in the `journal/` folder. All images (logo, favicons and screenshots) are shared from `assets/images/`.
 
 ```bash
-npx degit AhndreWalters/WALTST/journal WALTST-Trade-Journal
+npx degit AhndreWalters/eQuant/journal eQuant-Trade-Journal
 ```
 
 Without Node.js, choose **Code > Download ZIP**, unzip it and keep only the `journal` folder. The rest of the repository is all rights reserved.
@@ -145,7 +145,7 @@ Upload the **contents** of the folder so that `index.html` sits at the top level
 
 ## Host your own copy
 
-1. **Use your own name and logo.** The MIT License does not cover the WALT<sup>ST</sup> name or logo. Replace the logo files in `assets/images/` (`logo.svg`, `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`) and keep that folder next to `journal/`, and the name in `journal/index.html` and `journal/app.html`.
+1. **Use your own name and logo.** The MIT License does not cover the eQuant name or logo. Replace the logo files in `assets/images/` (`logo.svg`, `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`) and keep that folder next to `journal/`, and the name in `journal/index.html` and `journal/app.html`.
 2. **The journal has no homepage of its own.** In a folder named `journal`, `journal/index.html` sends visitors to the main homepage one level up; anywhere else it opens the journal (`app.html`).
 3. **Bump the `?v=` number** on the `<link>` and `<script>` tags after editing CSS or JavaScript, so visitors receive the new files.
 4. **Keep `journal/LICENSE`** and the [credits](#credits).
@@ -168,7 +168,7 @@ Supported in current versions of Chrome, Edge, Firefox and Safari, on desktop an
     <th width="750" align="center">Licence</th>
   </tr>
   <tr>
-    <td align="center"><strong>WALT<sup>ST</sup> Trade Journal</strong> (<code>journal/</code>)</td>
+    <td align="center"><strong>eQuant Trade Journal</strong> (<code>journal/</code>)</td>
     <td align="center"><a href="journal/LICENSE">MIT</a>. Use, modify, host and share it freely, keeping the notice.</td>
   </tr>
   <tr>
@@ -181,18 +181,18 @@ Supported in current versions of Chrome, Edge, Firefox and Safari, on desktop an
 
 ## Credits
 
-- The Edge Score calculation and Performance chart designs are adapted from LuxAlgo's open-source [Trade Journal](https://github.com/LuxAlgo/trade-journal) under the MIT License. WALT<sup>ST</sup> is not affiliated with or endorsed by LuxAlgo. The notices are kept in `journal/js/app.js` and `journal/js/perf-charts.js`.
+- The Edge Score calculation and Performance chart designs are adapted from LuxAlgo's open-source [Trade Journal](https://github.com/LuxAlgo/trade-journal) under the MIT License. eQuant is not affiliated with or endorsed by LuxAlgo. The notices are kept in `journal/js/app.js` and `journal/js/perf-charts.js`.
 - Icons from [Lucide](https://lucide.dev) (ISC License).
 
 ## Contributing
 
-Bug reports and ideas are welcome. [Open an issue](https://github.com/AhndreWalters/WALTST/issues) and include your browser and device.
+Bug reports and ideas are welcome. [Open an issue](https://github.com/AhndreWalters/eQuant/issues) and include your browser and device.
 
 Pull requests should keep to plain HTML, CSS and JavaScript, with no build step and nothing that sends a user's journal off their device.
 
 ## Risk warning
 
-Some links on the homepage are referral links, and WALT<sup>ST</sup> may earn a reward at no extra cost to you. WALT<sup>ST</sup> is not a broker or financial adviser, and nothing here is financial advice.
+Some links on the homepage are referral links, and eQuant may earn a reward at no extra cost to you. eQuant is not a broker or financial adviser, and nothing here is financial advice.
 
 Trading forex and CFDs carries a high level of risk, and you can lose more than your deposit. Journal figures may differ from broker statements, and past performance does not guarantee future results. Screenshots show fictional demo data.
 
