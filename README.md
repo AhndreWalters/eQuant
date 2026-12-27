@@ -101,7 +101,7 @@ WALT<sup>ST</sup> is a plain static site built with HTML, CSS and JavaScript. Th
 The journal is MIT licensed and lives in the `journal/` folder. All images (logo, favicons and screenshots) are shared from `assets/images/`.
 
 ```bash
-npx degit AhndreWalters/eQuant/journal WALTST-Trade-Journal
+npx degit AhndreWalters/WALTST/journal WALTST-Trade-Journal
 ```
 
 Without Node.js, choose **Code > Download ZIP**, unzip it and keep only the `journal` folder. The rest of the repository is all rights reserved.
@@ -186,7 +186,7 @@ Supported in current versions of Chrome, Edge, Firefox and Safari, on desktop an
 
 ## Contributing
 
-Bug reports and ideas are welcome. [Open an issue](https://github.com/AhndreWalters/eQuant/issues) and include your browser and device.
+Bug reports and ideas are welcome. [Open an issue](https://github.com/AhndreWalters/WALTST/issues) and include your browser and device.
 
 Pull requests should keep to plain HTML, CSS and JavaScript, with no build step and nothing that sends a user's journal off their device.
 
